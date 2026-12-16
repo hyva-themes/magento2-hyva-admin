@@ -34,7 +34,6 @@ class GenericObjectDataType implements DataTypeInterface
         return $this->toString($value);
     }
 
-
     private function objectToString($value): string
     {
         return method_exists($value, '__toString')
