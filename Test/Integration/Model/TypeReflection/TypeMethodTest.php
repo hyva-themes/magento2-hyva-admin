@@ -16,7 +16,6 @@ use Magento\Customer\Api\CustomerRepositoryInterface;
 use Magento\Customer\Api\Data\CustomerInterface;
 use Magento\Customer\Model\Customer as CustomerModel;
 use Magento\Customer\Model\ResourceModel\Customer as CustomerResourceModel;
-use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\TestFramework\ObjectManager;
 use PHPUnit\Framework\TestCase;
 
@@ -223,52 +222,5 @@ class TypeMethodTest extends TestCase
         );
         $this->assertInstanceOf(CustomerInterface::class, $result);
         $this->assertEquals(1, $result->getId());
-    }
-}
-
-class TypeMethodTestClass
-{
-    public function returnEmptyArray(): array
-    {
-        return [];
-    }
-
-    public function returnZero(): int
-    {
-        return 0;
-    }
-
-    public function returnOne(): int
-    {
-        return 1;
-    }
-
-    public function throwNoSuchEntityException(): void
-    {
-        throw new NoSuchEntityException();
-    }
-
-    public function expectsSecondArgToBeZero($foo, $bar): bool
-    {
-        if ($bar !== 0) {
-            $this->fail('Expected $bar to be zero, got "' . $bar . '"');
-        }
-        return true;
-    }
-
-    public function expectsFirstArgToBeNull($foo, $bar): bool
-    {
-        if (!is_null($foo)) {
-            $this->fail('Expected $foo to be null, got "' . $foo . '"');
-        }
-        return true;
-    }
-
-    public function expectsFirstArgToBeDefault($foo = 'default', $bar = 0): bool
-    {
-        if ($foo !== 'default') {
-            $this->fail('Expected $foo to be "default", got "' . $foo . '"');
-        }
-        return true;
     }
 }

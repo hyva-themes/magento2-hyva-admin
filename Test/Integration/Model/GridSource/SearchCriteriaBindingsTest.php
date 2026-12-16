@@ -343,14 +343,3 @@ class SearchCriteriaBindingsTest extends TestCase
         $this->assertHasFilter($field, 'fine :)', 'eq', $searchCriteria);
     }
 }
-
-class SearchCriteriaBindingsTestClass
-{
-    /**
-     * This method is used as a getter in tests
-     */
-    public function getTestMethodValue($arg = 'no argument')
-    {
-        return $arg;
-    }
-}
