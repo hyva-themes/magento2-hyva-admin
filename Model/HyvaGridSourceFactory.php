@@ -10,7 +10,6 @@ use Magento\Framework\ObjectManagerInterface;
 use function array_filter as filter;
 use function array_merge as merge;
 
-
 class HyvaGridSourceFactory
 {
     /**
