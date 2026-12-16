@@ -33,7 +33,10 @@ class GridSourcePrefetchEventDispatcher
             function (
                 SearchCriteriaInterface $searchCriteria,
                 string $eventName
-            ) use ($recordType, $gridName): SearchCriteriaInterface {
+            ) use (
+                $recordType,
+                $gridName
+): SearchCriteriaInterface {
                 return $this->dispatchEvent($gridName, $recordType, $eventName, $searchCriteria);
             },
             $searchCriteria

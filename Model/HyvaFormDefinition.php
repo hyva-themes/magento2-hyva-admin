@@ -127,7 +127,8 @@ class HyvaFormDefinition implements HyvaFormDefinitionInterface
         $groupIds     = map(function (array $groupConfig): string {
             return $groupConfig['id'];
         }, $groupsConfig);
-        $dupeGroupIds = keys(filter($this->frequencies($groupIds), function(int $n): bool { return $n > 1; }));
+        $dupeGroupIds = keys(filter($this->frequencies($groupIds), function (int $n): bool {
+ return $n > 1; }));
         if (count($dupeGroupIds) > 0) {
             $this->throwGroupIdInMultipleSectionsException($dupeGroupIds);
         }

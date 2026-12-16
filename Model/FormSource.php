@@ -129,7 +129,8 @@ class FormSource
 
     private function getSaveFormDataArgument(): ?string
     {
-        $isFormDataArgument    = function(array $arg): bool { return ($arg['formData'] ?? false) === 'true'; };
+        $isFormDataArgument    = function (array $arg): bool {
+ return ($arg['formData'] ?? false) === 'true'; };
         $formDataArguments     = filter($this->getSaveBindArgumentConfig(), $isFormDataArgument);
         $formDataArgumentNames = keys($formDataArguments);
         // TODO: ignore optional arguments, see \Hyva\Admin\Model\TypeReflection\MethodsMap::isMethodValidSetter
