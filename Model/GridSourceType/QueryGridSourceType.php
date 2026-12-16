@@ -300,7 +300,7 @@ class QueryGridSourceType implements GridSourceTypeInterface
             $schema . '.' . $column
             : (string) $column;
 
-        return $idx !== false  && is_string($column) ? $expression : $maybeAlias;
+        return $idx !== false && is_string($column) ? $expression : $maybeAlias;
     }
 
     public function getGridName(): string
