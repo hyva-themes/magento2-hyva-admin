@@ -38,7 +38,7 @@ class ExtensionAttributeTypeExtractor
         return values(filter($methods, function (string $method) use ($type): bool {
                 $returnType = $this->getMethodReturnType($type, $method);
                 return $this->isExtensionAttributesType($returnType);
-            }))[0] ?? null;
+        }))[0] ?? null;
     }
 
     private function isExtensionAttributesType(string $returnType): bool

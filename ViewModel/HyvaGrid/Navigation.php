@@ -451,7 +451,7 @@ class Navigation implements NavigationInterface
     {
         return values(filter($this->navigationConfig['filters'] ?? [], function (array $filterConfig) use ($key) {
                 return ($filterConfig['key'] ?? null) === $key;
-            }))[0] ?? null;
+        }))[0] ?? null;
     }
 
     public function getFilterFormUrl(): string

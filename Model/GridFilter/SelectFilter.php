@@ -59,7 +59,7 @@ class SelectFilter implements ColumnDefinitionMatchingFilterInterface
     {
         return values(filter($options, function (FilterOptionInterface $option) use ($value): bool {
                 return $option->getValueId() === $value;
-            }))[0] ?? null;
+        }))[0] ?? null;
     }
 
     private function buildSelectValueFilter(string $key, $value): Filter

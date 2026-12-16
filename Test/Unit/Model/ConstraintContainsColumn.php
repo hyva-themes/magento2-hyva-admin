@@ -46,7 +46,7 @@ class ConstraintContainsColumn extends Constraint
     {
         return values(filter($this->actualColumns, function (ColumnDefinitionInterface $columnDefinition) use ($key): bool {
                 return $columnDefinition->getKey() === $key;
-            }))[0] ?? null;
+        }))[0] ?? null;
     }
 
     public function toString(): string
