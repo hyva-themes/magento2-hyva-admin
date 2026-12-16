@@ -229,8 +229,7 @@ class ExportTypesTest extends TestCase
 
     public function testExportsXlsx(): void
     {
-        if (
-            !class_exists(\ZipArchive::class) ||
+        if (!class_exists(\ZipArchive::class) ||
             !function_exists('simplexml_load_string') ||
             !function_exists('json_encode')
         ) {

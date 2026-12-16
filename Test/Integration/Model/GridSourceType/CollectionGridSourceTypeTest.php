@@ -42,8 +42,7 @@ class CollectionGridSourceTypeTest extends TestCase
     public static function removeFixtureColumn()
     {
         $db = ObjectManager::getInstance()->get(ResourceConnection::class)->getConnection();
-        if (
-            0 === $db->getTransactionLevel() &&
+        if (0 === $db->getTransactionLevel() &&
             $db->tableColumnExists(self::TEST_FIELD['table'], self::TEST_FIELD['name'])
         ) {
             $db->dropColumn(self::TEST_FIELD['table'], self::TEST_FIELD['name']);
