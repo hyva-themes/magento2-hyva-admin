@@ -306,7 +306,7 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
             case 'notnull':
                 return isset($fieldValue);
             case 'null':
-                return is_null($fieldValue);
+                return $fieldValue === null;
             case 'finset':
                 return (bool) preg_match($this->findInSetFilterToRegex($filterValue), $fieldValue);
             default:

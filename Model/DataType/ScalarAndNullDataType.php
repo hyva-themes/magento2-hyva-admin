@@ -19,7 +19,7 @@ class ScalarAndNullDataType implements DataTypeInterface
 
     public function valueToTypeCode($value): ?string
     {
-        return is_scalar($value) || is_null($value) ?
+        return is_scalar($value) || $value === null ?
             self::TYPE_SCALAR_NULL :
             null;
     }

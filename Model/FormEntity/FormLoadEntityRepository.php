@@ -52,7 +52,7 @@ class FormLoadEntityRepository
         if (is_scalar($value)) {
             return gettype($value);
         }
-        if (is_null($value)) {
+        if ($value === null) {
             return 'NULL';
         }
         if (is_object($value)) {

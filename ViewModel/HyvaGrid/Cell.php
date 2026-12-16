@@ -94,7 +94,7 @@ class Cell implements CellInterface
 
     public function getTextValue(): string
     {
-        if (is_null($value = $this->getRawValue())) {
+        if (($value = $this->getRawValue()) === null) {
             return '';
         }
         return $this->getOptionText($value) ?? $this->convertToString($value, false);

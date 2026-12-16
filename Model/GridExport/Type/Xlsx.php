@@ -202,7 +202,7 @@ class Xlsx extends AbstractExportType
 
     public function getCellName(int $rowNumber, int $columnNumber): string
     {
-        for ($n = $columnNumber, $r = ''; $n >= 0; $n = intval($n / 26) - 1) {
+        for ($n = $columnNumber, $r = ''; $n >= 0; $n = (int) ($n / 26) - 1) {
             $r = chr($n % 26 + 0x41) . $r;
         }
         return $r . ($rowNumber + 1);

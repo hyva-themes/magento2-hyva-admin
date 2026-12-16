@@ -36,7 +36,7 @@ class TypeMethodTestClass
 
     public function expectsFirstArgToBeNull($foo, $bar): bool
     {
-        if (!is_null($foo)) {
+        if ($foo !== null) {
             $this->fail('Expected $foo to be null, got "' . $foo . '"');
         }
         return true;
