@@ -19,7 +19,6 @@ use PHPUnit\Framework\TestCase;
  * @method null getTestMethodAnnotationWithOnlyNullReturn()
  * @method void getTestMethodAnnotationWithVoidReturn()
  * @see The above method annotations are used in tests
- * @author Someone called Vinai
  */
 class MethodsMapTest extends TestCase
 {
