@@ -542,7 +542,6 @@ class Navigation implements NavigationInterface
         return $request instanceof HttpRequest
             ? $this->buildCurrentRoute($request)
             : '';
-
     }
 
     private function buildCurrentRoute(HttpRequest $request): string

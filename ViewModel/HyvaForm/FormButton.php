@@ -6,11 +6,9 @@ class FormButton implements FormButtonInterface
 {
     public function getHtml(): string
     {
-
     }
 
     public function getLabel(): string
     {
-
     }
 }

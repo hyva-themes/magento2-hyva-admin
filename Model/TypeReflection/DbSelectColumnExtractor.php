@@ -63,7 +63,6 @@ class DbSelectColumnExtractor
         return $columnEntries
             ? $this->extractColumnType($select, values($columnEntries)[0])
             : 'unknown';
-
     }
 
     private function extractColumnType(Select $select, array $columnEntry): ?string

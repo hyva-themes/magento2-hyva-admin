@@ -22,7 +22,6 @@ class ProductLinkDataType implements DataTypeInterface
         return $this->isProductLinkClassName($type)
             ? self::TYPE_MAGENTO_PRODUCT_LINK
             : null;
-
     }
 
     private function isProductLinkInstance($value): bool

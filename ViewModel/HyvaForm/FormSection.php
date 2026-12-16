@@ -28,7 +28,6 @@ class FormSection implements FormSectionInterface
 
     public function getId(): string
     {
-
     }
 
     public function getGroups(): array
@@ -38,7 +37,6 @@ class FormSection implements FormSectionInterface
 
     public function getHtml(): string
     {
-
     }
 
     public function getLabel(): ?string

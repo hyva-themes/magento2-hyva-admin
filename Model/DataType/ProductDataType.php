@@ -21,7 +21,6 @@ class ProductDataType implements DataTypeInterface
         return $this->isProductClassName($type)
             ? self::MAGENTO_PRODUCT
             : null;
-
     }
 
     private function isProductInstance($value): bool

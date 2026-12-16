@@ -99,7 +99,6 @@ class FormFieldDefinition implements FormFieldDefinitionInterface
 
     public function getHtml(): string
     {
-
     }
 
     public function getOptions(): array

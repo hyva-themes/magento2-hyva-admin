@@ -8,12 +8,10 @@ class StubMethodParameterReflection extends StubMethodParameterReflectionParent
 {
     public function noType($arg)
     {
-
     }
 
     public function signatureType(string $arg)
     {
-
     }
 
     /**
@@ -21,37 +19,30 @@ class StubMethodParameterReflection extends StubMethodParameterReflectionParent
      */
     public function annotatedType($arg)
     {
-
     }
 
     public function nullableType(?string $arg)
     {
-
     }
 
     public function optionalType(?string $arg = null)
     {
-
     }
 
     public function nullableOptionalType(?string $arg = null)
     {
-
     }
 
     public function inheritedAnnotation($arg)
     {
-
     }
 
     public function relativeType(StubReflectionTargetChild $arg)
     {
-
     }
 
     public function importedType(MethodsMap $arg)
     {
-
     }
 
     /**
@@ -59,7 +50,6 @@ class StubMethodParameterReflection extends StubMethodParameterReflectionParent
      */
     public function annotatedRelative($arg)
     {
-
     }
 
     /**
@@ -67,6 +57,5 @@ class StubMethodParameterReflection extends StubMethodParameterReflectionParent
      */
     public function annotatedImportedType($arg)
     {
-
     }
 }

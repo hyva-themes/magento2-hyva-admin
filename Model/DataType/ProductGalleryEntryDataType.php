@@ -32,7 +32,6 @@ class ProductGalleryEntryDataType implements DataTypeInterface
         return $this->isProductMediaGalleryEntryClassName($type)
             ? self::TYPE_MAGENTO_PRODUCT_GALLERY_ENTRY
             : null;
-
     }
 
     private function isProductMediaGalleryEntryInstance($value): bool

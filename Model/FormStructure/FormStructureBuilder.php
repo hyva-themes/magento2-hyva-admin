@@ -50,7 +50,6 @@ class FormStructureBuilder
         $groupToSectionMap = $this->buildGroupToSectionMap($sectionsFromConfig, $groupToFieldsMap);
 
         $sectionToGroupsMap = $this->buildSectionToGroupsMap($groupToSectionMap);
-
     }
 
     /**

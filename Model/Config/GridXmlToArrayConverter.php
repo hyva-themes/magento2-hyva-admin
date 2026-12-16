@@ -483,7 +483,6 @@ class GridXmlToArrayConverter
         return $entityConfigElement
             ? filter(['label' => $this->convertEntityLabelConfig($entityConfigElement)])
             : [];
-
     }
 
     private function convertEntityLabelConfig(\DOMElement $entityConfigElement): array

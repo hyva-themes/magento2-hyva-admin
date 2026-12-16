@@ -16,7 +16,6 @@ abstract class AbstractGridSourceProcessor implements HyvaGridSourceProcessorInt
 {
     public function beforeLoad($source, SearchCriteriaInterface $searchCriteria, string $gridName): void
     {
-
     }
 
     public function afterLoad($rawResult, SearchCriteriaInterface $searchCriteria, string $gridName)

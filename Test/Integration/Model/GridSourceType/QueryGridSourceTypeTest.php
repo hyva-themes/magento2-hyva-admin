@@ -67,7 +67,6 @@ class QueryGridSourceTypeTest extends TestCase
 
         $this->getConnection()->createTable($table);
         $this->getConnection()->insertMultiple($tableName, $tableData);
-
     }
 
     private function getConnection(): DbAdapter

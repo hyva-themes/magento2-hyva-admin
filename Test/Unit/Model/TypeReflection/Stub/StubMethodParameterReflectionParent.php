@@ -9,6 +9,5 @@ class StubMethodParameterReflectionParent
      */
     public function inheritedAnnotation($arg)
     {
-
     }
 }

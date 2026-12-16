@@ -49,7 +49,6 @@ class ExtensionAttributeTypeExtractor
     private function getMethodReturnType(string $type, string $method): ?string
     {
         return $this->methodsMap->getMethodReturnType($type, $method);
-
     }
 
     public function getExtensionAttributeType(string $type, string $key): string

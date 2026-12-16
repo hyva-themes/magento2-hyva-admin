@@ -40,7 +40,6 @@ class StockItemDataType implements DataTypeInterface
         return $this->isStockItemClassName($type)
             ? self::TYPE_MAGENTO_STOCK_ITEM
             : null;
-
     }
 
     private function isStockItemInstance($value): bool
