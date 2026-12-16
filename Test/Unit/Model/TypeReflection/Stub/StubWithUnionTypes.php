@@ -12,7 +12,7 @@ class StubWithUnionTypes
         return 1;
     }
 
-    public function getObjectOrFalse(): \ArrayObject|false
+    public function getObjectOrFalse(): \ArrayIterator|false
     {
         return false;
     }
