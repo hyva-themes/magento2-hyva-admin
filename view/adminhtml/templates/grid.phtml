@@ -213,15 +213,14 @@ foreach ($grid->getColumnDefinitions() as $column) {
                             } ?>
                             <tr class="table-content">
                                 <?php if ($massActions): ?>
+                                    <?php $massActionId = $row->getCell($grid->getMassActionIdColumn())->getRawValue() ?>
                                     <td class="px-3 border border-gray-100">
                                         <label
                                                 class="inline-flex items-center justify-between px-2 py-2 text-teal-500
                                             rounded-lg cursor-pointer hover:bg-gray-200">
                                             <input form="<?= $escaper->escapeHtmlAttr($massActionFormId) ?>"
                                                    type="checkbox"
-                                                   value="<?= $escaper->escapeHtmlAttr(
-                                                       $row->getCell($grid->getMassActionIdColumn())->getRawValue()
-                                                   ) ?>"
+                                                   value="<?= $escaper->escapeHtmlAttr($massActionId) ?>"
                                                    name="<?= $escaper->escapeHtmlAttr($grid->getMassActionIdsParam()) ?>[]"
                                                    class="form-checkbox rowCheckbox focus:outline-none focus:shadow-outline"
                                                    :checked="isRowSelected"
