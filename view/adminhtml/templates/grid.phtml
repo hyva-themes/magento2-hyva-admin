@@ -221,7 +221,7 @@ foreach ($grid->getColumnDefinitions() as $column) {
                                                    type="checkbox"
                                                    value="<?= $escaper->escapeHtmlAttr(
                                                        $row->getCell($grid->getMassActionIdColumn())->getRawValue()
-                                                   ) ?>"
+                                                          ) ?>"
                                                    name="<?= $escaper->escapeHtmlAttr($grid->getMassActionIdsParam()) ?>[]"
                                                    class="form-checkbox rowCheckbox focus:outline-none focus:shadow-outline"
                                                    :checked="isRowSelected"
