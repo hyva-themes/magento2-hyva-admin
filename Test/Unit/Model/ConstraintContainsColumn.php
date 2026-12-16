@@ -32,7 +32,7 @@ class ConstraintContainsColumn extends Constraint
         return false;
     }
 
-    final protected function hasColumnWithKey(string $key): bool
+    protected function hasColumnWithKey(string $key): bool
     {
         foreach ($this->actualColumns as $actual) {
             if ($actual->getKey() === $key) {

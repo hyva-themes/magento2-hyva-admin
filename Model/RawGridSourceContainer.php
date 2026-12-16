@@ -22,7 +22,7 @@ class RawGridSourceContainer
     /**
      * @return mixed
      */
-    final protected function getRawGridSourceData()
+    protected function getRawGridSourceData()
     {
         return $this->rawGridSourceData;
     }
