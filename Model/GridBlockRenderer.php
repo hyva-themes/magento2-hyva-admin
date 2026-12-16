@@ -17,12 +17,23 @@ class GridBlockRenderer
      */
     private $gridClass;
 
+    /**
+     * Initialize the instance
+     *
+     * @param LayoutInterface $layout
+     * @param string $gridClass
+     */
     public function __construct(LayoutInterface $layout, string $gridClass = HyvaGrid::class)
     {
         $this->layout    = $layout;
         $this->gridClass = $gridClass;
     }
 
+    /**
+     * Render grid
+     *
+     * @param string $gridName
+     */
     public function renderGrid(string $gridName): string
     {
         $this->layout->getUpdate()->load('formkey');

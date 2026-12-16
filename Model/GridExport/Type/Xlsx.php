@@ -33,6 +33,13 @@ class Xlsx extends AbstractExportType
      */
     private $fileSystem;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Filesystem $filesystem
+     * @param HyvaGridExportInterface $grid
+     * @param string $fileName
+     */
     public function __construct(
         Filesystem $filesystem,
         HyvaGridExportInterface $grid,
@@ -44,6 +51,9 @@ class Xlsx extends AbstractExportType
         $this->fileSystem = $filesystem;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function createFileToDownload(): void
     {
         $filename = $this->getFileName();
@@ -67,6 +77,9 @@ class Xlsx extends AbstractExportType
         }
     }
 
+    /**
+     * Get workbook xml
+     */
     private function getWorkbookXml(): string
     {
         // refactor: heredoc?
@@ -80,6 +93,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get content types xml
+     */
     private function getContentTypesXml(): string
     {
         // refactor: heredoc?
@@ -97,6 +113,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get shared strings xml
+     */
     private function getSharedStringsXml(): string
     {
         $sharedStrings = map(function (string $string) {
@@ -117,6 +136,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get workbook rels xml
+     */
     private function getWorkbookRelsXml(): string
     {
         // refactor: heredoc?
@@ -129,6 +151,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get app xml
+     */
     private function getAppXml(): string
     {
         // refactor: heredoc?
@@ -140,6 +165,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get core xml
+     */
     private function getCoreXml(): string
     {
         return sprintf(
@@ -152,6 +180,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get rels xml
+     */
     private function getRelsXml(): string
     {
         // refactor: heredoc?
@@ -165,6 +196,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get sheet
+     */
     private function getSheet(): string
     {
         $rows[] = $this->buildRow(values($this->getHeaderData()), 0);
@@ -187,6 +221,11 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get shared string no
+     *
+     * @param string $string
+     */
     public function getSharedStringNo(string $string): int
     {
         static $stringPos = [];
@@ -200,6 +239,12 @@ class Xlsx extends AbstractExportType
         return $stringPos[$string];
     }
 
+    /**
+     * Get cell name
+     *
+     * @param int $rowNumber
+     * @param int $columnNumber
+     */
     public function getCellName(int $rowNumber, int $columnNumber): string
     {
         for ($n = $columnNumber, $r = ''; $n >= 0; $n = (int) ($n / 26) - 1) {
@@ -208,6 +253,12 @@ class Xlsx extends AbstractExportType
         return $r . ($rowNumber + 1);
     }
 
+    /**
+     * Build row
+     *
+     * @param array $row
+     * @param int $rowNumber
+     */
     private function buildRow(array $row, int $rowNumber): string
     {
         $cells = [];
@@ -230,6 +281,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Validate zip extension installed
+     */
     private function validateZipExtensionInstalled(): void
     {
         if (!class_exists(\ZipArchive::class)) {

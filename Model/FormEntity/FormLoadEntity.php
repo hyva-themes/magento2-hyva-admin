@@ -73,6 +73,18 @@ class FormLoadEntity
      */
     private $formFieldDefinitionFactory;
 
+    /**
+     * Initialize the instance
+     *
+     * @param mixed $value
+     * @param string $valueType
+     * @param CustomAttributesExtractor $customAttributesExtractor
+     * @param ExtensionAttributeTypeExtractor $extensionAttributeTypeExtractor
+     * @param GetterMethodsExtractor $getterMethodsExtractor
+     * @param ArrayValueExtractor $arrayValueExtractor
+     * @param EavAttributeGroups $eavAttributeGroups
+     * @param FormFieldDefinitionInterfaceFactory $formFieldDefinitionFactory
+     */
     public function __construct(
         $value,
         string $valueType,
@@ -93,12 +105,17 @@ class FormLoadEntity
         $this->formFieldDefinitionFactory      = $formFieldDefinitionFactory;
     }
 
+    /**
+     * Get value
+     */
     public function getValue()
     {
         return $this->value;
     }
 
     /**
+     * Get field definitions
+     *
      * @return FormFieldDefinitionInterface[]
      */
     public function getFieldDefinitions(): array
@@ -108,6 +125,11 @@ class FormLoadEntity
         return zip($fieldCodes, map([$this, 'buildFieldDefinitionForAttribute'], $fieldCodes));
     }
 
+    /**
+     * Build field definition for attribute
+     *
+     * @param string $code
+     */
     private function buildFieldDefinitionForAttribute(string $code): FormFieldDefinitionInterface
     {
         return $this->formFieldDefinitionFactory->create([
@@ -122,6 +144,9 @@ class FormLoadEntity
         ]);
     }
 
+    /**
+     * Get field codes
+     */
     private function getFieldCodes(): array
     {
         return merge(
@@ -132,6 +157,9 @@ class FormLoadEntity
         );
     }
 
+    /**
+     * Get extension attributes as field names
+     */
     private function getExtensionAttributesAsFieldNames(): array
     {
         $extensionAttributesType = $this->extensionAttributeTypeExtractor->forType($this->valueType);
@@ -140,6 +168,11 @@ class FormLoadEntity
             : [];
     }
 
+    /**
+     * Get field options
+     *
+     * @param string $code
+     */
     private function getFieldOptions(string $code): ?array
     {
         return $this->isCustomAttribute($code)
@@ -147,6 +180,11 @@ class FormLoadEntity
             : null;
     }
 
+    /**
+     * Get field input type
+     *
+     * @param string $code
+     */
     private function getFieldInputType(string $code): ?string
     {
         return $this->isCustomAttribute($code)
@@ -154,6 +192,11 @@ class FormLoadEntity
             : null;
     }
 
+    /**
+     * Get field group
+     *
+     * @param string $code
+     */
     private function getFieldGroup(string $code): ?string
     {
         return $this->isCustomAttribute($code)
@@ -161,6 +204,9 @@ class FormLoadEntity
             : null;
     }
 
+    /**
+     * Init fields
+     */
     private function initFields(): void
     {
         if (!isset($this->customAttributes)) {
@@ -182,6 +228,11 @@ class FormLoadEntity
         }
     }
 
+    /**
+     * Is custom attribute
+     *
+     * @param string $code
+     */
     private function isCustomAttribute(string $code): bool
     {
         return in_array($code, $this->customAttributes, true);

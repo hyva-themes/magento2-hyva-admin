@@ -40,6 +40,13 @@ class GridAuthorization
      */
     private $memoizedAclResources = [];
 
+    /**
+     * Initialize the instance
+     *
+     * @param AuthorizationInterface $authorization
+     * @param HyvaGridConfigReaderInterface $gridConfigReader
+     * @param BackendSession $session
+     */
     public function __construct(
         AuthorizationInterface $authorization,
         HyvaGridConfigReaderInterface $gridConfigReader,
@@ -52,6 +59,8 @@ class GridAuthorization
 
     /**
      * Check the ACL resource declared on the grid, if any.
+     *
+     * @param string $gridName
      */
     public function isAllowed(string $gridName): bool
     {
@@ -60,6 +69,11 @@ class GridAuthorization
         return $aclResource === '' || $this->authorization->isAllowed($aclResource);
     }
 
+    /**
+     * Get acl resource
+     *
+     * @param string $gridName
+     */
     private function getAclResource(string $gridName): string
     {
         if (!isset($this->memoizedAclResources[$gridName])) {
@@ -73,6 +87,8 @@ class GridAuthorization
 
     /**
      * Record that the grid was rendered for the current admin user, so the paging and export endpoints may serve it.
+     *
+     * @param string $gridName
      */
     public function registerRenderedGrid(string $gridName): void
     {
@@ -87,6 +103,8 @@ class GridAuthorization
      * Check if the paging and export endpoints may serve the grid to the current admin user.
      *
      * This requires the grid to be allowed and to have been rendered during the current admin session.
+     *
+     * @param string $gridName
      */
     public function isAllowedForEndpoint(string $gridName): bool
     {
@@ -95,6 +113,9 @@ class GridAuthorization
             && $this->isAllowed($gridName);
     }
 
+    /**
+     * Get rendered grids
+     */
     private function getRenderedGrids(): array
     {
         $renderedGrids = $this->session->getData(self::SESSION_KEY);

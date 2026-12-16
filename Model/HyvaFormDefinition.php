@@ -36,6 +36,13 @@ class HyvaFormDefinition implements HyvaFormDefinitionInterface
      */
     private $memoizedGridConfig;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $formName
+     * @param HyvaFormConfigReaderInterface $formConfigReader
+     * @param FormFieldDefinitionInterfaceFactory $formFieldDefinitionFactory
+     */
     public function __construct(
         string $formName,
         HyvaFormConfigReaderInterface $formConfigReader,
@@ -46,21 +53,33 @@ class HyvaFormDefinition implements HyvaFormDefinitionInterface
         $this->formFieldDefinitionFactory = $formFieldDefinitionFactory;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFormName(): string
     {
         return $this->formName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getLoadConfig(): array
     {
         return $this->getFormConfig()['load'] ?? [];
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSaveConfig(): array
     {
         return $this->getFormConfig()['save'] ?? [];
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFieldDefinitions(): array
     {
         $fieldCodes = keys($this->getIncludeFieldsConfig());
@@ -74,16 +93,25 @@ class HyvaFormDefinition implements HyvaFormDefinitionInterface
         return zip($fieldCodes, $fields);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSectionsConfig(): array
     {
         return $this->getFormConfig()['sections'] ?? [];
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getNavigationConfig(): array
     {
         return $this->getFormConfig()['navigation'] ?? [];
     }
 
+    /**
+     * Get form config
+     */
     private function getFormConfig(): array
     {
         if (!isset($this->memoizedGridConfig)) {
@@ -92,16 +120,27 @@ class HyvaFormDefinition implements HyvaFormDefinitionInterface
         return $this->memoizedGridConfig;
     }
 
+    /**
+     * Get exclude fields config
+     */
     private function getExcludeFieldsConfig(): array
     {
         return $this->getFormConfig()['fields']['exclude'] ?? [];
     }
 
+    /**
+     * Get include fields config
+     */
     private function getIncludeFieldsConfig(): array
     {
         return $this->getFormConfig()['fields']['include'] ?? [];
     }
 
+    /**
+     * Frequencies
+     *
+     * @param array $a
+     */
     private function frequencies(array $a): array
     {
         return reduce($a, function (array $f, $x): array {
@@ -110,6 +149,9 @@ class HyvaFormDefinition implements HyvaFormDefinitionInterface
         }, []);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGroupsFromSections(): array
     {
         $sectionConfig = $this->getSectionsConfig();
@@ -122,6 +164,11 @@ class HyvaFormDefinition implements HyvaFormDefinitionInterface
         return $groupsConfig;
     }
 
+    /**
+     * Validate group ids are unique per section
+     *
+     * @param array $groupsConfig
+     */
     private function validateGroupIdsAreUniquePerSection(array $groupsConfig): void
     {
         $groupIds     = map(function (array $groupConfig): string {
@@ -135,6 +182,11 @@ class HyvaFormDefinition implements HyvaFormDefinitionInterface
         }
     }
 
+    /**
+     * Throw group id in multiple sections exception
+     *
+     * @param array $dupeGroupIds
+     */
     private function throwGroupIdInMultipleSectionsException(array $dupeGroupIds): void
     {
         $idPaths = reduce($this->getSectionsConfig(), function (array $acc, array $section) use ($dupeGroupIds): array {

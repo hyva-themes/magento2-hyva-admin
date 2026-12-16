@@ -14,11 +14,19 @@ class ProductCustomOptionDataType implements DataTypeInterface
      */
     private $dataTypeToStringConverterLocator;
 
+    /**
+     * Initialize the instance
+     *
+     * @param DataTypeToStringConverterLocatorInterface $dataTypeToStringConverterLocator
+     */
     public function __construct(DataTypeToStringConverterLocatorInterface $dataTypeToStringConverterLocator)
     {
         $this->dataTypeToStringConverterLocator = $dataTypeToStringConverterLocator;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return $this->isProductOptionInstance($value)
@@ -26,6 +34,9 @@ class ProductCustomOptionDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $this->isProductOptionClassName($type)
@@ -33,17 +44,29 @@ class ProductCustomOptionDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * Is product option instance
+     *
+     * @param mixed $value
+     */
     private function isProductOptionInstance($value): bool
     {
         return is_object($value) && $value instanceof ProductCustomOptionInterface;
     }
 
+    /**
+     * Is product option class name
+     *
+     * @param mixed $value
+     */
     private function isProductOptionClassName($value): bool
     {
         return is_string($value) && is_subclass_of($value, ProductCustomOptionInterface::class);
     }
 
     /**
+     * To string
+     *
      * @param ProductCustomOptionInterface|mixed $value
      * @return string|null
      */
@@ -54,6 +77,9 @@ class ProductCustomOptionDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->valueToTypeCode($value)
@@ -61,6 +87,12 @@ class ProductCustomOptionDataType implements DataTypeInterface
             : '';
     }
 
+    /**
+     * Format custom option as array
+     *
+     * @param ProductCustomOptionInterface $value
+     * @param mixed $maxRecursionDepth
+     */
     private function formatCustomOptionAsArray(ProductCustomOptionInterface $value, $maxRecursionDepth): string
     {
         $parts = [
@@ -74,6 +106,11 @@ class ProductCustomOptionDataType implements DataTypeInterface
             : '';
     }
 
+    /**
+     * Format custom option
+     *
+     * @param ProductCustomOptionInterface $value
+     */
     private function formatCustomOption(ProductCustomOptionInterface $value): string
     {
         return sprintf('Custom Option "%s"', $value->getTitle());

@@ -44,6 +44,16 @@ class Download extends Action implements HttpGetActionInterface
      */
     private $gridAuthorization;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Context $context
+     * @param RequestInterface $request
+     * @param FileFactory $fileFactory
+     * @param GridExportTypeLocator $gridExportLocator
+     * @param HyvaGridExportInterfaceFactory $gridFactory
+     * @param GridAuthorization|null $gridAuthorization
+     */
     public function __construct(
         Context $context,
         RequestInterface $request,
@@ -74,6 +84,9 @@ class Download extends Action implements HttpGetActionInterface
             && $this->gridAuthorization->isAllowedForEndpoint($gridName);
     }
 
+    /**
+     * Execute
+     */
     public function execute()
     {
         $grid   = $this->gridFactory->create(['gridName' => $this->request->getParam('gridName', '')]);

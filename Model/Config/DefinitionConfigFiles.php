@@ -12,11 +12,22 @@ abstract class DefinitionConfigFiles
      */
     private $hyvaConfigDirs;
 
+    /**
+     * Initialize the instance
+     *
+     * @param HyvaConfigDirs $hyvaConfigDirs
+     */
     public function __construct(HyvaConfigDirs $hyvaConfigDirs)
     {
         $this->hyvaConfigDirs = $hyvaConfigDirs;
     }
 
+    /**
+     * Build definition file name
+     *
+     * @param string $gridName
+     * @param string $dir
+     */
     private function buildDefinitionFileName(string $gridName, string $dir): string
     {
         $secureGridName = str_replace('/', '', $gridName);
@@ -25,6 +36,8 @@ abstract class DefinitionConfigFiles
     }
 
     /**
+     * Get config definition files
+     *
      * @param string $configFileName
      * @return string[]
      */

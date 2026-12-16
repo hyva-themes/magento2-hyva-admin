@@ -13,6 +13,9 @@ class CustomerAddressDataType implements DataTypeInterface
 {
     public const TYPE_MAGENTO_CUSTOMER_ADDRESS = 'magento_customer_address';
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return $this->isAddressInstance($value)
@@ -20,6 +23,9 @@ class CustomerAddressDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $this->isAddressClassName($type)
@@ -27,11 +33,21 @@ class CustomerAddressDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * Is address instance
+     *
+     * @param mixed $value
+     */
     private function isAddressInstance($value): bool
     {
         return is_object($value) && ($value instanceof AddressInterface || $value instanceof AddressModelInterface);
     }
 
+    /**
+     * Is address class name
+     *
+     * @param mixed $value
+     */
     private function isAddressClassName($value): bool
     {
         return is_string($value) &&
@@ -39,6 +55,8 @@ class CustomerAddressDataType implements DataTypeInterface
     }
 
     /**
+     * To string
+     *
      * @param AddressInterface|null $value
      * @return string|null
      */
@@ -49,12 +67,17 @@ class CustomerAddressDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);
     }
 
     /**
+     * Render address
+     *
      * @param AddressInterface|AddressModelInterface|null $value
      * @return string
      */

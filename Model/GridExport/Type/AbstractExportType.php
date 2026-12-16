@@ -27,32 +27,53 @@ abstract class AbstractExportType implements ExportTypeInterface
      */
     private $contentType = 'application/octet-stream';
 
+    /**
+     * Initialize the instance
+     *
+     * @param HyvaGridExportInterface $grid
+     * @param string $fileName
+     */
     public function __construct(HyvaGridExportInterface $grid, string $fileName)
     {
         $this->grid     = $grid;
         $this->fileName = $fileName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFileName(): string
     {
         return $this->fileName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getContentType(): string
     {
         return $this->contentType;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getExportDir(): string
     {
         return DirectoryList::VAR_DIR;
     }
 
+    /**
+     * Get grid
+     */
     protected function getGrid(): HyvaGridExportInterface
     {
         return $this->grid;
     }
 
+    /**
+     * Get header data
+     */
     protected function getHeaderData(): array
     {
         return map(function (ColumnDefinitionInterface $column): string {
@@ -60,6 +81,9 @@ abstract class AbstractExportType implements ExportTypeInterface
         }, $this->grid->getColumnDefinitions());
     }
 
+    /**
+     * Iterate grid
+     */
     protected function iterateGrid(): \Iterator
     {
         $searchCriteria = $this->grid->getSearchCriteria();
@@ -74,5 +98,8 @@ abstract class AbstractExportType implements ExportTypeInterface
         } while ($current < $this->grid->getTotalRowsCount());
     }
 
+    /**
+     * @inheritdoc
+     */
     abstract public function createFileToDownload(): void;
 }

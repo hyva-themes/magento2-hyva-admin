@@ -49,6 +49,16 @@ class CustomAttributesExtractor
      */
     private $eavAttributeGroups;
 
+    /**
+     * Initialize the instance
+     *
+     * @param DiConfigInterface $diConfig
+     * @param ObjectManagerInterface $objectManager
+     * @param ResourceConnection $dbResource
+     * @param EavConfig $eavConfig
+     * @param MagentoOrmReflection $magentoOrmReflection
+     * @param EavAttributeGroups $eavAttributeGroups
+     */
     public function __construct(
         DiConfigInterface $diConfig,
         ObjectManagerInterface $objectManager,
@@ -65,12 +75,19 @@ class CustomAttributesExtractor
         $this->eavAttributeGroups   = $eavAttributeGroups;
     }
 
+    /**
+     * Attributes for type as field names
+     *
+     * @param string $type
+     */
     public function attributesForTypeAsFieldNames(string $type): array
     {
         return keys($this->attributesForType($type));
     }
 
     /**
+     * Attributes for type
+     *
      * @param string $type
      * @return AbstractAttribute[]
      */
@@ -82,6 +99,12 @@ class CustomAttributesExtractor
             : [];
     }
 
+    /**
+     * Attributes for instance as field names
+     *
+     * @param mixed $eavObject
+     * @param string $type
+     */
     public function attributesForInstanceAsFieldNames($eavObject, string $type): array
     {
         $entityTypeCode = $this->getEntityTypeCodeForType($type);
@@ -90,6 +113,11 @@ class CustomAttributesExtractor
             : [];
     }
 
+    /**
+     * Select entity type code
+     *
+     * @param string $resourceModelClass
+     */
     private function selectEntityTypeCode(string $resourceModelClass): ?string
     {
         $db             = $this->dbResource->getConnection();
@@ -101,6 +129,11 @@ class CustomAttributesExtractor
         return $entityTypeCode ? $entityTypeCode : null;
     }
 
+    /**
+     * Get entity type code for type
+     *
+     * @param string $type
+     */
     private function getEntityTypeCodeForType(string $type): ?string
     {
         $resourceModelClass = $this->magentoOrmReflection->getResourceModelClassForType($type);
@@ -115,6 +148,12 @@ class CustomAttributesExtractor
         return $this->selectEntityTypeCode($resourceModelClass);
     }
 
+    /**
+     * Get attribute backend type
+     *
+     * @param mixed $type
+     * @param mixed $code
+     */
     public function getAttributeBackendType($type, $code): ?string
     {
         $entityTypeCode = $this->getEntityTypeCodeForType($type);
@@ -124,11 +163,21 @@ class CustomAttributesExtractor
             : ($attribute->getFrontendInput() === 'gallery' ? 'gallery' : $attribute->getBackendType());
     }
 
+    /**
+     * Is array attribute
+     *
+     * @param AbstractAttribute $attribute
+     */
     private function isArrayAttribute(AbstractAttribute $attribute): bool
     {
         return $this->isAttributeWithSourceModel($attribute) || $this->isAttributeWithOptionsInputRenderer($attribute);
     }
 
+    /**
+     * Is attribute with options input renderer
+     *
+     * @param AbstractAttribute $attribute
+     */
     private function isAttributeWithOptionsInputRenderer(AbstractAttribute $attribute): bool
     {
         if (!($frontendInputRenderer = $attribute->getFrontendInputRenderer())) {
@@ -139,6 +188,11 @@ class CustomAttributesExtractor
             is_subclass_of($frontendInputRenderer, Select::class);
     }
 
+    /**
+     * Is attribute with source model
+     *
+     * @param AbstractAttribute $attribute
+     */
     private function isAttributeWithSourceModel(AbstractAttribute $attribute): bool
     {
         return
@@ -146,6 +200,12 @@ class CustomAttributesExtractor
             in_array($attribute->getFrontendInput(), ['multiselect', 'select'], true);
     }
 
+    /**
+     * Get attribute label
+     *
+     * @param string $type
+     * @param string $code
+     */
     public function getAttributeLabel(string $type, string $code): ?string
     {
         $entityTypeCode = $this->getEntityTypeCodeForType($type);
@@ -154,6 +214,12 @@ class CustomAttributesExtractor
         return $attribute->getDefaultFrontendLabel();
     }
 
+    /**
+     * Get value
+     *
+     * @param mixed $record
+     * @param string $key
+     */
     public function getValue($record, string $key)
     {
         if ($record instanceof CustomAttributesDataInterface && $record->getCustomAttribute($key)) {
@@ -165,6 +231,12 @@ class CustomAttributesExtractor
         return null;
     }
 
+    /**
+     * Get attribute options
+     *
+     * @param string $type
+     * @param string $code
+     */
     public function getAttributeOptions(string $type, string $code): array
     {
         $entityTypeCode = $this->getEntityTypeCodeForType($type);
@@ -178,6 +250,8 @@ class CustomAttributesExtractor
     }
 
     /**
+     * Is eav entity
+     *
      * @param AbstractModel|mixed $object
      * @return bool
      */
@@ -186,6 +260,11 @@ class CustomAttributesExtractor
         return is_object($object) && $this->isEavModelInstance($object);
     }
 
+    /**
+     * Is eav model instance
+     *
+     * @param mixed $object
+     */
     private function isEavModelInstance($object): bool
     {
         $resourceModelClass = $this->magentoOrmReflection->getResourceModelClassForType(get_class($object));
@@ -193,6 +272,8 @@ class CustomAttributesExtractor
     }
 
     /**
+     * Get groups for entity attribute set
+     *
      * @param DataObject $eavEntity
      * @return array[]
      */
@@ -204,6 +285,11 @@ class CustomAttributesExtractor
             : [];
     }
 
+    /**
+     * Extract attribute set id
+     *
+     * @param mixed $object
+     */
     private function extractAttributeSetId($object): ?int
     {
         if (method_exists($object, 'getAttributeSetId')) {
@@ -218,6 +304,12 @@ class CustomAttributesExtractor
         return isset($attributeSetId) ? (int) $attributeSetId : null;
     }
 
+    /**
+     * Get attribute input type
+     *
+     * @param string $valueType
+     * @param string $code
+     */
     public function getAttributeInputType(string $valueType, string $code): ?string
     {
         $entityTypeCode = $this->getEntityTypeCodeForType($valueType);
@@ -226,6 +318,12 @@ class CustomAttributesExtractor
             : null;
     }
 
+    /**
+     * Get attribute group
+     *
+     * @param mixed $value
+     * @param string $code
+     */
     public function getAttributeGroup($value, string $code): ?string
     {
         $attributeSetId = $this->extractAttributeSetId($value);

@@ -48,6 +48,14 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
 
     private $mergedSchema;
 
+    /**
+     * Initialize the instance
+     *
+     * @param FormDefinitionConfigFiles $formDefinitionConfigFiles
+     * @param FormXmlToArrayConverter $formXmlToArrayConverter
+     * @param ValidationStateInterface $appValidationState
+     * @param ModuleDirReader $moduleDirReader
+     */
     public function __construct(
         FormDefinitionConfigFiles $formDefinitionConfigFiles,
         FormXmlToArrayConverter $formXmlToArrayConverter,
@@ -62,11 +70,19 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
         $this->mergedSchema              = null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFormConfiguration(string $formName): array
     {
         return $this->readFormConfiguration($formName);
     }
 
+    /**
+     * Read form configuration
+     *
+     * @param string $formName
+     */
     private function readFormConfiguration(string $formName): array
     {
         $files = $this->formDefinitionConfigFiles->getConfigDefinitionFiles($formName);
@@ -75,6 +91,11 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
             : [];
     }
 
+    /**
+     * Merge form configs
+     *
+     * @param array $files
+     */
     private function mergeFormConfigs(array $files): array
     {
         $first        = array_shift($files);
@@ -83,6 +104,12 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
         return $this->formXmlToArrayConverter->convert($mergedConfig->getDom());
     }
 
+    /**
+     * Merge file
+     *
+     * @param XmlDom $merged
+     * @param string $file
+     */
     private function mergeFile(XmlDom $merged, string $file): XmlDom
     {
         $merged->merge(file_get_contents($file));
@@ -91,6 +118,11 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
         return $merged;
     }
 
+    /**
+     * Create dom
+     *
+     * @param string $content
+     */
     private function createDom(string $content): XmlDom
     {
         return new XmlDom(
@@ -102,6 +134,11 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
         );
     }
 
+    /**
+     * Validate merged
+     *
+     * @param XmlDom $merged
+     */
     private function validateMerged(XmlDom $merged): void
     {
         if ($this->mergedSchema && $this->appValidationState->isValidationRequired()) {
@@ -112,6 +149,9 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
         }
     }
 
+    /**
+     * Get per file schema
+     */
     public function getPerFileSchema(): ?string
     {
         return $this->perFileSchema

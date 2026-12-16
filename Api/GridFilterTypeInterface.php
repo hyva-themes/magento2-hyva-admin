@@ -10,8 +10,20 @@ use Magento\Framework\View\Element\Template;
 
 interface GridFilterTypeInterface
 {
+    /**
+     * Get renderer
+     *
+     * @param ColumnDefinitionInterface $columnDefinition
+     */
     public function getRenderer(ColumnDefinitionInterface $columnDefinition): Template;
 
+    /**
+     * Apply
+     *
+     * @param SearchCriteriaBuilder $searchCriteriaBuilder
+     * @param GridFilterInterface $gridFilter
+     * @param mixed $filterValue
+     */
     public function apply(
         SearchCriteriaBuilder $searchCriteriaBuilder,
         GridFilterInterface $gridFilter,

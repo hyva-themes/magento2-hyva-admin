@@ -4,7 +4,13 @@ namespace Hyva\Admin\ViewModel\HyvaForm;
 
 interface FormButtonInterface
 {
+    /**
+     * Get html
+     */
     public function getHtml(): string;
 
+    /**
+     * Get label
+     */
     public function getLabel(): string;
 }

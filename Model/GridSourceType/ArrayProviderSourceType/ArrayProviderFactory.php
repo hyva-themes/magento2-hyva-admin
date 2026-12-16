@@ -12,11 +12,21 @@ class ArrayProviderFactory
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(ObjectManagerInterface $objectManager)
     {
         $this->objectManager = $objectManager;
     }
 
+    /**
+     * Create
+     *
+     * @param string $arrayProviderClass
+     */
     public function create(string $arrayProviderClass): HyvaGridArrayProviderInterface
     {
         return $this->objectManager->create($arrayProviderClass);

@@ -31,6 +31,14 @@ class FormSource
      */
     private $methodsMap;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $formName
+     * @param array $loadConfig
+     * @param array $saveConfig
+     * @param MethodsMap $methodsMap
+     */
     public function __construct(
         string $formName,
         array $loadConfig,
@@ -43,6 +51,9 @@ class FormSource
         $this->methodsMap = $methodsMap;
     }
 
+    /**
+     * Get load method name
+     */
     public function getLoadMethodName(): string
     {
         $this->validateMethodExists($this->loadConfig['method'] ?? null, 'load');
@@ -50,11 +61,17 @@ class FormSource
         return $this->loadConfig['method'];
     }
 
+    /**
+     * Get load bind argument config
+     */
     public function getLoadBindArgumentConfig(): array
     {
         return $this->loadConfig['bindArguments'] ?? [];
     }
 
+    /**
+     * Get load type
+     */
     public function getLoadType(): string
     {
         /*
@@ -71,6 +88,9 @@ class FormSource
             ?? 'array';
     }
 
+    /**
+     * Get save method name
+     */
     public function getSaveMethodName(): string
     {
         $this->validateMethodExists($this->saveConfig['method'] ?? null, 'save');
@@ -78,11 +98,17 @@ class FormSource
         return $this->saveConfig['method'];
     }
 
+    /**
+     * Get save bind argument config
+     */
     public function getSaveBindArgumentConfig(): array
     {
         return $this->saveConfig['bindArguments'] ?? [];
     }
 
+    /**
+     * Get save type
+     */
     public function getSaveType(): string
     {
         /*
@@ -101,6 +127,12 @@ class FormSource
             ?? 'array';
     }
 
+    /**
+     * Get return type
+     *
+     * @param string $typeAndMethod
+     * @param string $methodPurpose
+     */
     private function getReturnType(string $typeAndMethod, string $methodPurpose): ?string
     {
         [$type, $method] = $this->splitTypeAndMethod($typeAndMethod, $methodPurpose);
@@ -112,6 +144,12 @@ class FormSource
         return $returnType !== 'mixed' ? $returnType : null;
     }
 
+    /**
+     * Split type and method
+     *
+     * @param string|null $typeAndMethod
+     * @param string $methodPurpose
+     */
     private function splitTypeAndMethod(?string $typeAndMethod, string $methodPurpose): array
     {
         try {
@@ -127,6 +165,9 @@ class FormSource
         }
     }
 
+    /**
+     * Get save form data argument
+     */
     private function getSaveFormDataArgument(): ?string
     {
         $isFormDataArgument    = function (array $arg): bool {
@@ -147,6 +188,12 @@ class FormSource
         return $formDataArgumentNames[0] ?? $this->getFirstParameterName($this->getSaveMethodName(), 'save') ?? null;
     }
 
+    /**
+     * Get first parameter name
+     *
+     * @param string $typeAndMethod
+     * @param string $methodPurpose
+     */
     private function getFirstParameterName(string $typeAndMethod, string $methodPurpose): ?string
     {
         [$type, $method] = $this->splitTypeAndMethod($typeAndMethod, $methodPurpose);
@@ -155,6 +202,9 @@ class FormSource
         return $methodParameters[0] ?? null;
     }
 
+    /**
+     * Get save parameter type
+     */
     private function getSaveParameterType(): ?string
     {
         $saveFormDataArgumentName = $this->getSaveFormDataArgument();
@@ -163,6 +213,13 @@ class FormSource
             : null;
     }
 
+    /**
+     * Get parameter type
+     *
+     * @param string $typeAndMethod
+     * @param string $parameterName
+     * @param string $methodPurpose
+     */
     private function getParameterType(string $typeAndMethod, string $parameterName, string $methodPurpose): ?string
     {
         [$type, $method] = $this->splitTypeAndMethod($typeAndMethod, $methodPurpose);
@@ -170,6 +227,12 @@ class FormSource
         return $this->methodsMap->getParameterType($type, $method, $parameterName);
     }
 
+    /**
+     * Validate method exists
+     *
+     * @param string|null $typeAndMethod
+     * @param string $methodPurpose
+     */
     private function validateMethodExists(?string $typeAndMethod, string $methodPurpose): void
     {
 

@@ -21,16 +21,27 @@ class SelectFilter implements ColumnDefinitionMatchingFilterInterface
      */
     private $layout;
 
+    /**
+     * Initialize the instance
+     *
+     * @param LayoutInterface $layout
+     */
     public function __construct(LayoutInterface $layout)
     {
         $this->layout = $layout;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isMatchingFilter(GridFilterInterface $filter): bool
     {
         return (bool) $filter->getOptions();
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRenderer(ColumnDefinitionInterface $columnDefinition): Template
     {
         /** @var Template $templateBlock */
@@ -40,6 +51,9 @@ class SelectFilter implements ColumnDefinitionMatchingFilterInterface
         return $templateBlock;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function apply(
         SearchCriteriaBuilder $searchCriteriaBuilder,
         GridFilterInterface $gridFilter,
@@ -55,6 +69,12 @@ class SelectFilter implements ColumnDefinitionMatchingFilterInterface
         }
     }
 
+    /**
+     * Get selected option
+     *
+     * @param array $options
+     * @param mixed $value
+     */
     private function getSelectedOption(array $options, $value): ?FilterOptionInterface
     {
         return values(filter($options, function (FilterOptionInterface $option) use ($value): bool {
@@ -62,6 +82,12 @@ class SelectFilter implements ColumnDefinitionMatchingFilterInterface
         }))[0] ?? null;
     }
 
+    /**
+     * Build select value filter
+     *
+     * @param string $key
+     * @param mixed $value
+     */
     private function buildSelectValueFilter(string $key, $value): Filter
     {
         return new Filter([

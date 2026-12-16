@@ -12,11 +12,21 @@ class GridSourceCollectionFactory
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(ObjectManagerInterface $objectManager)
     {
         $this->objectManager = $objectManager;
     }
 
+    /**
+     * Create
+     *
+     * @param string $collectionClass
+     */
     public function create(string $collectionClass): AbstractDbCollection
     {
         return $this->objectManager->create($collectionClass);

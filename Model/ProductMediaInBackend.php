@@ -19,6 +19,12 @@ class ProductMediaInBackend
      */
     private $escaper;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ImageUrlBuilder $imageUrlBuilder
+     * @param Escaper $escaper
+     */
     public function __construct(
         ImageUrlBuilder $imageUrlBuilder,
         Escaper $escaper
@@ -27,6 +33,13 @@ class ProductMediaInBackend
         $this->escaper         = $escaper;
     }
 
+    /**
+     * Get image html element
+     *
+     * @param string $file
+     * @param string $altText
+     * @param string $productImageType
+     */
     public function getImageHtmlElement(
         string $file,
         string $altText,
@@ -39,6 +52,12 @@ class ProductMediaInBackend
         );
     }
 
+    /**
+     * Get image url
+     *
+     * @param string $file
+     * @param string $productImageType
+     */
     public function getImageUrl(string $file, string $productImageType = 'product_listing_thumbnail'): string
     {
         return $this->imageUrlBuilder->getUrl($file, $productImageType);

@@ -61,6 +61,16 @@ class GridTypeReflection
      */
     private $memoizedColumnTypes = [];
 
+    /**
+     * Initialize the instance
+     *
+     * @param TypeReflection\CustomAttributesExtractor $customAttributesExtractor
+     * @param TypeReflection\ExtensionAttributeTypeExtractor $extensionAttributeTypeExtractor
+     * @param TypeReflection\GetterMethodsExtractor $getterMethodsExtractor
+     * @param TypeReflection\TableColumnExtractor $tableReflection
+     * @param DataTypeGuesserInterface $dataTypeGuesser
+     * @param MagentoOrmReflection $magentoOrmReflection
+     */
     public function __construct(
         TypeReflection\CustomAttributesExtractor $customAttributesExtractor,
         TypeReflection\ExtensionAttributeTypeExtractor $extensionAttributeTypeExtractor,
@@ -77,6 +87,11 @@ class GridTypeReflection
         $this->magentoOrmReflection            = $magentoOrmReflection;
     }
 
+    /**
+     * Get field names
+     *
+     * @param string $type
+     */
     public function getFieldNames(string $type): array
     {
         return unique(merge(
@@ -87,6 +102,11 @@ class GridTypeReflection
         ));
     }
 
+    /**
+     * Get custom attribute keys
+     *
+     * @param string $type
+     */
     private function getCustomAttributeKeys(string $type): array
     {
         if (!isset($this->customAttributeKeys[$type])) {
@@ -95,6 +115,11 @@ class GridTypeReflection
         return $this->customAttributeKeys[$type];
     }
 
+    /**
+     * Get extension attribute keys
+     *
+     * @param string $type
+     */
     private function getExtensionAttributeKeys(string $type): array
     {
         if (!isset($this->extensionAttributeKeys[$type])) {
@@ -106,6 +131,11 @@ class GridTypeReflection
         return $this->extensionAttributeKeys[$type];
     }
 
+    /**
+     * Get get method keys
+     *
+     * @param string $type
+     */
     private function getGetMethodKeys(string $type): array
     {
         if (!isset($this->getMethodKeys[$type])) {
@@ -114,31 +144,66 @@ class GridTypeReflection
         return $this->getMethodKeys[$type];
     }
 
+    /**
+     * Get db table column keys
+     *
+     * @param string $type
+     */
     private function getDbTableColumnKeys(string $type): array
     {
         return $this->tableColumnExtractor->getTableColumns($type);
     }
 
+    /**
+     * Is system attribute
+     *
+     * @param string $type
+     * @param string $key
+     */
     public function isSystemAttribute(string $type, string $key): bool
     {
         return in_array($key, $this->getGetMethodKeys($type), true);
     }
 
+    /**
+     * Is extension attribute
+     *
+     * @param string $type
+     * @param string $key
+     */
     public function isExtensionAttribute(string $type, string $key): bool
     {
         return in_array($key, $this->getExtensionAttributeKeys($type), true);
     }
 
+    /**
+     * Is custom attribute
+     *
+     * @param string $type
+     * @param string $key
+     */
     public function isCustomAttribute(string $type, string $key): bool
     {
         return in_array($key, $this->getCustomAttributeKeys($type), true);
     }
 
+    /**
+     * Is table column attribute
+     *
+     * @param string $type
+     * @param string $key
+     */
     public function isTableColumnAttribute(string $type, string $key): bool
     {
         return in_array($key, $this->getDbTableColumnKeys($type));
     }
 
+    /**
+     * Get column type
+     *
+     * @param string $phpType
+     * @param string $key
+     */
     public function getColumnType(string $phpType, string $key): string
     {
         if (!isset($this->memoizedColumnTypes[$phpType][$key])) {
@@ -147,6 +212,12 @@ class GridTypeReflection
         return $this->memoizedColumnTypes[$phpType][$key];
     }
 
+    /**
+     * Determine column type
+     *
+     * @param string $phpType
+     * @param string $key
+     */
     private function determineColumnType(string $phpType, string $key): string
     {
         if ($this->isSystemAttribute($phpType, $key)) {
@@ -163,6 +234,13 @@ class GridTypeReflection
         return $this->dataTypeGuesser->typeToTypeCode($columnType);
     }
 
+    /**
+     * Extract value
+     *
+     * @param string $type
+     * @param string $key
+     * @param mixed $object
+     */
     public function extractValue(string $type, string $key, $object)
     {
         if ($this->isSystemAttribute($type, $key)) {
@@ -179,6 +257,13 @@ class GridTypeReflection
         return $value;
     }
 
+    /**
+     * Extract custom attribute value
+     *
+     * @param string $type
+     * @param string $key
+     * @param mixed $object
+     */
     private function extractCustomAttributeValue(string $type, string $key, $object)
     {
         $value = $this->customAttributesExtractor->getValue($object, $key);
@@ -187,6 +272,12 @@ class GridTypeReflection
             : $value;
     }
 
+    /**
+     * Extract label
+     *
+     * @param string $type
+     * @param string $key
+     */
     public function extractLabel(string $type, string $key): ?string
     {
         return $this->isCustomAttribute($type, $key)
@@ -194,6 +285,12 @@ class GridTypeReflection
             : null;
     }
 
+    /**
+     * Extract options
+     *
+     * @param string $type
+     * @param string $key
+     */
     public function extractOptions(string $type, string $key): ?array
     {
         return $this->isCustomAttribute($type, $key)
@@ -201,6 +298,12 @@ class GridTypeReflection
             : null;
     }
 
+    /**
+     * Get custom attribute options
+     *
+     * @param string $type
+     * @param string $key
+     */
     private function getCustomAttributeOptions(string $type, string $key): ?array
     {
         $options = $this->customAttributesExtractor->getAttributeOptions($type, $key);
@@ -209,6 +312,11 @@ class GridTypeReflection
         });
     }
 
+    /**
+     * Get id field name
+     *
+     * @param string $type
+     */
     public function getIdFieldName(string $type): ?string
     {
         return $this->magentoOrmReflection->getIdFieldNameForType($type);

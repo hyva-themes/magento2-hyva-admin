@@ -19,12 +19,24 @@ class GridFilterTypeLocator
      */
     private $columnTypeMatchingFilterTypeMap;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     * @param array $columnTypeMatchingFilterMap
+     */
     public function __construct(ObjectManagerInterface $objectManager, array $columnTypeMatchingFilterMap)
     {
         $this->objectManager = $objectManager;
         $this->columnTypeMatchingFilterTypeMap = $columnTypeMatchingFilterMap;
     }
 
+    /**
+     * Find filter for column
+     *
+     * @param GridFilterInterface $gridFilter
+     * @param ColumnDefinitionInterface $columnDefinition
+     */
     public function findFilterForColumn(
         GridFilterInterface $gridFilter,
         ColumnDefinitionInterface $columnDefinition
@@ -40,11 +52,21 @@ class GridFilterTypeLocator
         throw new \OutOfBoundsException($msg);
     }
 
+    /**
+     * Can match column
+     *
+     * @param HyvaGridFilterTypeInterface $filterType
+     */
     private function canMatchColumn(HyvaGridFilterTypeInterface $filterType): bool
     {
         return $filterType instanceof ColumnDefinitionMatchingFilterInterface;
     }
 
+    /**
+     * Get
+     *
+     * @param string $filterType
+     */
     public function get(string $filterType): HyvaGridFilterTypeInterface
     {
         return $this->objectManager->get($filterType);

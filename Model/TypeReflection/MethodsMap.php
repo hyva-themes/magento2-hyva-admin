@@ -43,6 +43,12 @@ class MethodsMap
      */
     private $namespaceMapper;
 
+    /**
+     * Initialize the instance
+     *
+     * @param FieldNamer $fieldNamer
+     * @param NamespaceMapper $namespaceMapper
+     */
     public function __construct(FieldNamer $fieldNamer, NamespaceMapper $namespaceMapper)
     {
         $this->fieldNamer      = $fieldNamer;
@@ -54,6 +60,8 @@ class MethodsMap
      *
      * The map includes annotated methods from the types PHPDoc block.
      * If a methods return type is unspecified, the map value is null.
+     *
+     * @param string $type
      */
     public function getMethodsReturnTypeMap(string $type): array
     {
@@ -61,6 +69,11 @@ class MethodsMap
         return zip(keys($this->memoizedMethodMaps[$type]), pick($this->memoizedMethodMaps[$type], 'return'));
     }
 
+    /**
+     * Init method map for type
+     *
+     * @param string $type
+     */
     private function initMethodMapForType(string $type): void
     {
         if (!isset($this->memoizedMethodMaps[$type])) {
@@ -68,11 +81,23 @@ class MethodsMap
         }
     }
 
+    /**
+     * Get method return type
+     *
+     * @param string $type
+     * @param string $methodName
+     */
     public function getMethodReturnType(string $type, string $methodName): ?string
     {
         return $this->getMethodsReturnTypeMap($type)[$methodName] ?? null;
     }
 
+    /**
+     * Is method valid getter
+     *
+     * @param string $type
+     * @param string $methodName
+     */
     public function isMethodValidGetter(string $type, string $methodName): bool
     {
         $this->initMethodMapForType($type);
@@ -83,6 +108,12 @@ class MethodsMap
             $this->fieldNamer->getFieldNameForMethodName($methodName);
     }
 
+    /**
+     * Is method valid setter
+     *
+     * @param string $type
+     * @param string $methodName
+     */
     public function isMethodValidSetter(string $type, string $methodName): bool
     {
         $this->initMethodMapForType($type);
@@ -94,6 +125,11 @@ class MethodsMap
             strlen($methodName) > 4;
     }
 
+    /**
+     * Build method map
+     *
+     * @param string $type
+     */
     private function buildMethodMap(string $type): array
     {
         $class             = new ClassReflection($type);
@@ -103,6 +139,11 @@ class MethodsMap
         return merge([], $realMethods, $annotationMethods);
     }
 
+    /**
+     * Get annotation methods
+     *
+     * @param ClassReflection $class
+     */
     private function getAnnotationMethods(ClassReflection $class): array
     {
         $methodAnnotations = $class->getDocBlock() ? $class->getDocBlock()->getTags('method') : [];
@@ -120,6 +161,12 @@ class MethodsMap
         }, []);
     }
 
+    /**
+     * Reduce to single type
+     *
+     * @param array $returnTypes
+     * @param string|null $default
+     */
     private function reduceToSingleType(array $returnTypes, ?string $default = 'mixed'): ?string
     {
         return count($returnTypes) === 1 && $returnTypes[0] === 'null'
@@ -129,6 +176,11 @@ class MethodsMap
             }))[0] ?? $default;
     }
 
+    /**
+     * Get real methods
+     *
+     * @param ClassReflection $class
+     */
     private function getRealMethods(ClassReflection $class): array
     {
         $publicMethods = $class->getMethods(\ReflectionMethod::IS_PUBLIC);
@@ -140,11 +192,21 @@ class MethodsMap
         }, []);
     }
 
+    /**
+     * Determine return type
+     *
+     * @param MethodReflection $method
+     */
     private function determineReturnType(MethodReflection $method): ?string
     {
         return $this->getMethodSignatureReturnType($method) ?? $this->getAnnotatedReturnType($method);
     }
 
+    /**
+     * Get method signature return type
+     *
+     * @param MethodReflection $method
+     */
     private function getMethodSignatureReturnType(MethodReflection $method): ?string
     {
         $type = $this->reflectionTypeToString($method->getReturnType());
@@ -156,7 +218,10 @@ class MethodsMap
 
     /**
      * Union and intersection types (PHP 8.0+) don't have a single type name.
+     *
      * They are reduced to their first non-null member type, the same way union types in annotations are handled.
+     *
+     * @param \ReflectionType|null $type
      */
     private function reflectionTypeToString(?\ReflectionType $type): ?string
     {
@@ -172,6 +237,11 @@ class MethodsMap
         return null;
     }
 
+    /**
+     * Detect parameter type
+     *
+     * @param ParameterReflection $parameter
+     */
     private function detectParameterType(ParameterReflection $parameter): ?string
     {
         $type = $parameter->getType();
@@ -182,6 +252,11 @@ class MethodsMap
             : $parameter->detectType();
     }
 
+    /**
+     * Get annotated array type
+     *
+     * @param MethodReflection $method
+     */
     private function getAnnotatedArrayType(MethodReflection $method): string
     {
         $annotatedReturnType = $this->getAnnotatedReturnType($method);
@@ -191,6 +266,11 @@ class MethodsMap
             : 'mixed[]';
     }
 
+    /**
+     * Get annotated return type
+     *
+     * @param MethodReflection|null $method
+     */
     private function getAnnotatedReturnType(?MethodReflection $method): ?string
     {
         if (!$method) {
@@ -203,6 +283,11 @@ class MethodsMap
             : null;
     }
 
+    /**
+     * Get parent reflection method
+     *
+     * @param MethodReflection $method
+     */
     private function getParentReflectionMethod(MethodReflection $method): ?MethodReflection
     {
         $parent = $this->determineMethodParent($method);
@@ -211,11 +296,21 @@ class MethodsMap
             : null;
     }
 
+    /**
+     * Determine method parent
+     *
+     * @param MethodReflection $method
+     */
     private function determineMethodParent(MethodReflection $method): ?ClassReflection
     {
         return $method->getDeclaringClass()->getParentClass() ?: $this->findInterfaceForMethod($method);
     }
 
+    /**
+     * Find interface for method
+     *
+     * @param MethodReflection $method
+     */
     private function findInterfaceForMethod(MethodReflection $method): ?ClassReflection
     {
         return values(filter(
@@ -226,6 +321,11 @@ class MethodsMap
         ))[0] ?? null;
     }
 
+    /**
+     * Read annotated return type from method
+     *
+     * @param MethodReflection $method
+     */
     private function readAnnotatedReturnTypeFromMethod(MethodReflection $method): ?string
     {
         return ($tag = $this->getLastReturnTypeAnnotation($method))
@@ -233,6 +333,11 @@ class MethodsMap
             : null;
     }
 
+    /**
+     * Get last return type annotation
+     *
+     * @param MethodReflection $method
+     */
     private function getLastReturnTypeAnnotation(MethodReflection $method): ?ReturnTag
     {
         return ($method->getDocBlock() && ($tags = $method->getDocBlock()->getTags('return')))
@@ -240,6 +345,11 @@ class MethodsMap
             : null;
     }
 
+    /**
+     * Is qualified type name
+     *
+     * @param string|null $type
+     */
     private function isQualifiedTypeName(?string $type): bool
     {
         $nonArrayType = rtrim((string) $type, '[]');
@@ -247,6 +357,12 @@ class MethodsMap
         return in_array($nonArrayType, $pseudoTypes) || class_exists($nonArrayType) || interface_exists($nonArrayType);
     }
 
+    /**
+     * Qualify namespace
+     *
+     * @param string|null $type
+     * @param ClassReflection $class
+     */
     private function qualifyNamespace(?string $type, ClassReflection $class): string
     {
         return $this->isQualifiedTypeName($type)
@@ -254,6 +370,12 @@ class MethodsMap
             : $this->namespaceMapper->forFile($class->getFileName())->qualify($type);
     }
 
+    /**
+     * Get real method parameters
+     *
+     * @param string $type
+     * @param string $method
+     */
     public function getRealMethodParameters(string $type, string $method): array
     {
         return map(function (array $p): ?string {
@@ -261,6 +383,12 @@ class MethodsMap
         }, $this->getRealMethodParametersMap($type, $method));
     }
 
+    /**
+     * Get real method parameters map
+     *
+     * @param string $type
+     * @param string $method
+     */
     private function getRealMethodParametersMap(string $type, string $method): array
     {
         if (!isset($this->memoizedParameterTypes[$type][$method])) {
@@ -269,6 +397,12 @@ class MethodsMap
         return $this->memoizedParameterTypes[$type][$method];
     }
 
+    /**
+     * Build real method parameters map
+     *
+     * @param string $type
+     * @param string $method
+     */
     private function buildRealMethodParametersMap(string $type, string $method): array
     {
         $class      = new ClassReflection($type);
@@ -286,6 +420,13 @@ class MethodsMap
         }, []);
     }
 
+    /**
+     * Reflect param type
+     *
+     * @param ClassReflection|null $class
+     * @param string $methodName
+     * @param string $paramName
+     */
     private function reflectParamType(?ClassReflection $class, string $methodName, string $paramName): ?string
     {
         if (!$class || !$class->hasMethod($methodName)) {
@@ -303,17 +444,38 @@ class MethodsMap
             : null;
     }
 
+    /**
+     * Get parameter type
+     *
+     * @param mixed $type
+     * @param mixed $method
+     * @param string $parameterName
+     */
     public function getParameterType($type, $method, string $parameterName): ?string
     {
         $parameters = $this->getRealMethodParameters($type, $method);
         return $parameters[$parameterName] ?? null;
     }
 
+    /**
+     * Parameter has default value
+     *
+     * @param string $type
+     * @param string $method
+     * @param string $parameter
+     */
     public function parameterHasDefaultValue(string $type, string $method, string $parameter): bool
     {
         return $this->getRealMethodParametersMap($type, $method)[$parameter]['hasDefault'] ?? false;
     }
 
+    /**
+     * Get parameter default value
+     *
+     * @param string $type
+     * @param string $method
+     * @param string $parameter
+     */
     public function getParameterDefaultValue(string $type, string $method, string $parameter)
     {
         $map = $this->getRealMethodParametersMap($type, $method);

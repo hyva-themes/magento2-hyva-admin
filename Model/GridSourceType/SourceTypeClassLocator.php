@@ -11,6 +11,12 @@ class SourceTypeClassLocator
         'array'      => ArrayProviderGridSourceType::class,
     ];
 
+    /**
+     * Get for
+     *
+     * @param string $gridName
+     * @param array $gridSourceConfiguration
+     */
     public function getFor(string $gridName, array $gridSourceConfiguration): string
     {
         $sourceType = $this->getType($gridSourceConfiguration);
@@ -26,6 +32,11 @@ class SourceTypeClassLocator
         return $class;
     }
 
+    /**
+     * Get type
+     *
+     * @param array $gridSourceConfiguration
+     */
     private function getType(array $gridSourceConfiguration): string
     {
         if (isset($gridSourceConfiguration['@type'])) {

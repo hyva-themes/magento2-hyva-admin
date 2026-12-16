@@ -51,6 +51,19 @@ class FormFieldDefinition implements FormFieldDefinitionInterface
      */
     private $formFieldDefinitionFactory;
 
+    /**
+     * Initialize the instance
+     *
+     * @param FormFieldDefinitionInterfaceFactory $formFieldDefinitionFactory
+     * @param string $name
+     * @param array|null $options
+     * @param string|null $inputType
+     * @param string|null $groupId
+     * @param string|null $template
+     * @param bool|null $isEnabled
+     * @param bool|null $isExcluded
+     * @param string|null $valueProcessor
+     */
     public function __construct(
         FormFieldDefinitionInterfaceFactory $formFieldDefinitionFactory,
         string $name,
@@ -73,6 +86,9 @@ class FormFieldDefinition implements FormFieldDefinitionInterface
         $this->valueProcessor             = $valueProcessor;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toArray(): array
     {
         return [
@@ -87,35 +103,56 @@ class FormFieldDefinition implements FormFieldDefinitionInterface
         ];
     }
 
+    /**
+     * @inheritdoc
+     */
     public function merge(FormFieldDefinitionInterface $field): FormFieldDefinitionInterface
     {
         return $this->formFieldDefinitionFactory->create(merge($this->toArray(), $field->toArray()));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getName(): string
     {
         return $this->name;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getHtml(): string
     {
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getOptions(): array
     {
         return $this->options;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGroupId(): string
     {
         return $this->groupId;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getInputType(): string
     {
         return $this->inputType;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isEnabled(): bool
     {
         return (bool) $this->enabled;

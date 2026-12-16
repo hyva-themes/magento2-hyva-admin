@@ -8,6 +8,13 @@ use Magento\Framework\Module\ModuleListInterface;
 
 class HyvaGridDirs extends HyvaConfigDirs
 {
+    /**
+     * Initialize the instance
+     *
+     * @param ModuleListInterface $moduleList
+     * @param ComponentRegistrarInterface $componentRegistrar
+     * @param AppState $appState
+     */
     public function __construct(
         ModuleListInterface $moduleList,
         ComponentRegistrarInterface $componentRegistrar,

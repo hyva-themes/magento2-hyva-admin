@@ -20,6 +20,12 @@ class DateTimeDataType implements DataTypeInterface
      */
     private $scopeConfig;
 
+    /**
+     * Initialize the instance
+     *
+     * @param DateTimeFormatterInterface $dateTimeFormatter
+     * @param ScopeConfigInterface $scopeConfig
+     */
     public function __construct(
         DateTimeFormatterInterface $dateTimeFormatter,
         ScopeConfigInterface $scopeConfig
@@ -28,6 +34,9 @@ class DateTimeDataType implements DataTypeInterface
         $this->scopeConfig = $scopeConfig;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return is_string($value) && preg_match('/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d(?:\+\d\d:\d\d)?/', $value)
@@ -35,11 +44,17 @@ class DateTimeDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $type === self::TYPE_DATETIME ? self::TYPE_DATETIME : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return $this->valueToTypeCode($value)
@@ -51,6 +66,9 @@ class DateTimeDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);

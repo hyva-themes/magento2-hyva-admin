@@ -20,11 +20,24 @@ class SecureHtmlRenderer implements ArgumentInterface
      */
     private $escaper;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Escaper $escaper
+     */
     public function __construct(Escaper $escaper)
     {
         $this->escaper = $escaper;
     }
 
+    /**
+     * Render tag
+     *
+     * @param string $tagName
+     * @param array $attributes
+     * @param string|null $content
+     * @param bool $isTextContent
+     */
     public function renderTag(
         string $tagName,
         array $attributes,

@@ -22,12 +22,21 @@ class StoreIdDataType implements DataTypeValueToStringConverterInterface
      */
     private $escaper;
 
+    /**
+     * Initialize the instance
+     *
+     * @param SystemStore $systemStore
+     * @param Escaper $escaper
+     */
     public function __construct(SystemStore $systemStore, Escaper $escaper)
     {
         $this->systemStore = $systemStore;
         $this->escaper     = $escaper;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         $storeIds = is_array($value) ? $value : [$value];
@@ -39,6 +48,9 @@ class StoreIdDataType implements DataTypeValueToStringConverterInterface
             }, $storeIds));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         $storeIds = is_array($value) ? $value : [$value];
@@ -48,6 +60,12 @@ class StoreIdDataType implements DataTypeValueToStringConverterInterface
             : $this->formatHierarchy($this->systemStore->getStoresStructure(/* isAll: */ false, $storeIds));
     }
 
+    /**
+     * Format hierarchy
+     *
+     * @param array $level
+     * @param int $depth
+     */
     private function formatHierarchy(array $level, int $depth = 0): string
     {
         return implode('<br/>', map(function (array $child) use ($depth): string {
@@ -56,11 +74,20 @@ class StoreIdDataType implements DataTypeValueToStringConverterInterface
         }, $level));
     }
 
+    /**
+     * Indent label
+     *
+     * @param int $n
+     * @param string $label
+     */
     private function indentLabel(int $n, string $label): string
     {
         return str_repeat('&nbsp;', $n) . $this->escaper->escapeHtml($label);
     }
 
+    /**
+     * Get all store views label
+     */
     private function getAllStoreViewsLabel(): string
     {
         return (string) __('All Store Views');

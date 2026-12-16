@@ -16,17 +16,32 @@ class EavAttributeGroups
      */
     private $db;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ResourceConnection $resourceConnection
+     */
     public function __construct(ResourceConnection $resourceConnection)
     {
         $this->db = $resourceConnection->getConnection();
     }
 
+    /**
+     * Get attribute to group code map for set
+     *
+     * @param int $attributeSetId
+     */
     public function getAttributeToGroupCodeMapForSet(int $attributeSetId): array
     {
         $attributeToGroupMap = $this->buildAttributeToGroupConfigMapForSet($attributeSetId);
         return map([$this, 'getGroupCode'], $attributeToGroupMap);
     }
 
+    /**
+     * Get groups for attribute set
+     *
+     * @param int $attributeSetId
+     */
     public function getGroupsForAttributeSet(int $attributeSetId): array
     {
         $attributeToGroupMap = $this->buildAttributeToGroupConfigMapForSet($attributeSetId);
@@ -43,11 +58,21 @@ class EavAttributeGroups
         }, []);
     }
 
+    /**
+     * Get group code
+     *
+     * @param array $group
+     */
     private function getGroupCode(array $group): string
     {
         return $group['group_code'] ?? str_replace(' ', '_', strtolower($group['group_name']));
     }
 
+    /**
+     * Build attribute to group config map for set
+     *
+     * @param int $attributeSetId
+     */
     private function buildAttributeToGroupConfigMapForSet(int $attributeSetId): array
     {
         $entityAttributeTable   = $this->db->getTableName('eav_entity_attribute');

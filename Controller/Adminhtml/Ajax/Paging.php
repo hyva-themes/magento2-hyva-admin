@@ -45,6 +45,17 @@ class Paging extends Action implements HttpGetActionInterface
      */
     private $logger;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Context $context
+     * @param RequestInterface $request
+     * @param JsonResultFactory $jsonResultFactory
+     * @param GridBlockRenderer $gridBlockRenderer
+     * @param GridAuthorization|null $gridAuthorization
+     * @param AppState|null $appState
+     * @param LoggerInterface|null $logger
+     */
     public function __construct(
         Context $context,
         RequestInterface $request,
@@ -65,6 +76,9 @@ class Paging extends Action implements HttpGetActionInterface
         $this->logger            = $logger ?? ObjectManager::getInstance()->get(LoggerInterface::class);
     }
 
+    /**
+     * Execute
+     */
     public function execute()
     {
         $json     = $this->jsonResultFactory->create();
@@ -98,6 +112,11 @@ class Paging extends Action implements HttpGetActionInterface
         return $json->setData($result);
     }
 
+    /**
+     * Set orig route
+     *
+     * @param RequestInterface $request
+     */
     private function setOrigRoute(RequestInterface $request): void
     {
         if ($request instanceof \Magento\Framework\App\Request\Http) {

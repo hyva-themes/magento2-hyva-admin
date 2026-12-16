@@ -17,12 +17,19 @@ class GridSourceProcessorBuilder
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(ObjectManagerInterface $objectManager)
     {
         $this->objectManager = $objectManager;
     }
 
     /**
+     * Build
+     *
      * @param array[] $processorsConfig
      * @return HyvaGridSourceProcessorInterface[]
      */
@@ -34,6 +41,11 @@ class GridSourceProcessorBuilder
         return values(map([$this, 'createProcessor'], $activeProcessors));
     }
 
+    /**
+     * Create processor
+     *
+     * @param string $type
+     */
     private function createProcessor(string $type): HyvaGridSourceProcessorInterface
     {
         return $this->objectManager->create($type);

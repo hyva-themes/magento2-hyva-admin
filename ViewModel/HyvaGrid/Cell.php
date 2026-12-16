@@ -45,6 +45,16 @@ class Cell implements CellInterface
      */
     private $escaper;
 
+    /**
+     * Initialize the instance
+     *
+     * @param mixed $value
+     * @param ColumnDefinitionInterface $columnDefinition
+     * @param DataTypeToStringConverterLocatorInterface $dataTypeToStringConverter
+     * @param LayoutInterface $layout
+     * @param Escaper $escaper
+     * @param RowInterface|null $row
+     */
     public function __construct(
         $value,
         ColumnDefinitionInterface $columnDefinition,
@@ -61,6 +71,9 @@ class Cell implements CellInterface
         $this->escaper                          = $escaper;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getHtml(): string
     {
         $renderer = $this->getRenderer();
@@ -69,6 +82,9 @@ class Cell implements CellInterface
             : $this->renderAsHtml();
     }
 
+    /**
+     * Render as html
+     */
     private function renderAsHtml(): string
     {
         try {
@@ -82,16 +98,25 @@ class Cell implements CellInterface
         }
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnDefinition(): ColumnDefinitionInterface
     {
         return $this->columnDefinition;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRawValue()
     {
         return $this->value;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getTextValue(): string
     {
         if (($value = $this->getRawValue()) === null) {
@@ -100,6 +125,12 @@ class Cell implements CellInterface
         return $this->getOptionText($value) ?? $this->convertToString($value, false);
     }
 
+    /**
+     * Convert to string
+     *
+     * @param mixed $value
+     * @param bool $useRecursion
+     */
     private function convertToString($value, bool $useRecursion): string
     {
         $columnType = $this->columnDefinition->getType();
@@ -114,11 +145,22 @@ class Cell implements CellInterface
         return $stringValue ?? $this->mismatch($columnType, $value);
     }
 
+    /**
+     * Mismatch
+     *
+     * @param string|null $columnType
+     * @param mixed $value
+     */
     private function mismatch(?string $columnType, $value): string
     {
         return sprintf('Column Type "%s" and value of type "%s" do not match', $columnType, gettype($value));
     }
 
+    /**
+     * Get option text
+     *
+     * @param mixed $value
+     */
     private function getOptionText($value): ?string
     {
         if (!($options = $this->columnDefinition->getOptionArray())) {
@@ -138,6 +180,9 @@ class Cell implements CellInterface
             : null;
     }
 
+    /**
+     * Get renderer
+     */
     private function getRenderer(): ?AbstractBlock
     {
         if ($template = $this->columnDefinition->getTemplate()) {
@@ -148,6 +193,11 @@ class Cell implements CellInterface
         return $renderer ?? null;
     }
 
+    /**
+     * Create template block
+     *
+     * @param string $template
+     */
     private function createTemplateBlock(string $template): AbstractBlock
     {
         /** @var Template $renderer */
@@ -158,6 +208,11 @@ class Cell implements CellInterface
         return $renderer;
     }
 
+    /**
+     * Get block from layout
+     *
+     * @param string $blockName
+     */
     private function getBlockFromLayout(string $blockName): ?AbstractBlock
     {
         $renderer = $this->layout->getBlock($blockName);
@@ -169,11 +224,17 @@ class Cell implements CellInterface
         return $renderer;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRow(): ?RowInterface
     {
         return $this->row;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isVisible(): bool
     {
         return $this->getColumnDefinition()->isVisible();

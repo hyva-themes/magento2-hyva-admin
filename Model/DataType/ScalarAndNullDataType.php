@@ -17,6 +17,9 @@ class ScalarAndNullDataType implements DataTypeInterface
         self::TYPE_SCALAR_NULL
     ];
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return is_scalar($value) || $value === null ?
@@ -24,6 +27,9 @@ class ScalarAndNullDataType implements DataTypeInterface
             null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return in_array($type, self::SCALAR_TYPES, true)
@@ -31,6 +37,9 @@ class ScalarAndNullDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return $this->valueToTypeCode($value)
@@ -38,6 +47,9 @@ class ScalarAndNullDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);

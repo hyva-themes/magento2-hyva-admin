@@ -16,12 +16,19 @@ class TrackTemplateDirectiveProcessing
      */
     private $templateDirectiveState;
 
+    /**
+     * Initialize the instance
+     *
+     * @param TemplateDirectiveState $templateDirectiveState
+     */
     public function __construct(TemplateDirectiveState $templateDirectiveState)
     {
         $this->templateDirectiveState = $templateDirectiveState;
     }
 
     /**
+     * Around filter
+     *
      * @param TemplateFilter $subject
      * @param callable $proceed
      * @param mixed $value

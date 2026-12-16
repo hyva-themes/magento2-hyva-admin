@@ -28,6 +28,14 @@ class Xml extends AbstractExportType
      */
     private $excelFactory;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Filesystem $filesystem
+     * @param ExcelFactory $excelFactory
+     * @param HyvaGridExportInterface $grid
+     * @param string $fileName
+     */
     public function __construct(
         Filesystem $filesystem,
         ExcelFactory $excelFactory,
@@ -39,6 +47,9 @@ class Xml extends AbstractExportType
         $this->excelFactory = $excelFactory;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function createFileToDownload(): void
     {
         $file      = $this->getFileName();
@@ -60,6 +71,11 @@ class Xml extends AbstractExportType
         $stream->close();
     }
 
+    /**
+     * Get row data
+     *
+     * @param RowInterface $row
+     */
     private function getRowData(RowInterface $row): array
     {
         return map(function (CellInterface $column): string {

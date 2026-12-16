@@ -15,11 +15,23 @@ class GridSourcePrefetchEventDispatcher
      */
     private $eventManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param EventManagerInterface $eventManager
+     */
     public function __construct(EventManagerInterface $eventManager)
     {
         $this->eventManager = $eventManager;
     }
 
+    /**
+     * Dispatch
+     *
+     * @param string $gridName
+     * @param string $recordType
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     public function dispatch(
         string $gridName,
         string $recordType,
@@ -43,6 +55,14 @@ class GridSourcePrefetchEventDispatcher
         );
     }
 
+    /**
+     * Dispatch event
+     *
+     * @param string $gridName
+     * @param string $recordType
+     * @param string $eventName
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function dispatchEvent(
         string $gridName,
         string $recordType,
@@ -59,6 +79,11 @@ class GridSourcePrefetchEventDispatcher
         return $container->getSearchCriteria();
     }
 
+    /**
+     * Get grid name event suffix
+     *
+     * @param string $gridName
+     */
     private function getGridNameEventSuffix(string $gridName): string
     {
         return strtolower(preg_replace('/[^[:alpha:]]+/', '_', $gridName));

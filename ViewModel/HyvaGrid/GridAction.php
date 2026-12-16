@@ -36,6 +36,16 @@ class GridAction implements GridActionInterface
      */
     private $events;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $label
+     * @param string $url
+     * @param array|null $events
+     * @param string|null $id
+     * @param string|null $idParam
+     * @param string|null $idColumn
+     */
     public function __construct(
         string $label,
         string $url,
@@ -52,21 +62,33 @@ class GridAction implements GridActionInterface
         $this->idColumn = $idColumn;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getUrl(): string
     {
         return $this->url;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getLabel(): string
     {
         return $this->label;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getEvents(): array
     {
         return $this->events ?? [];
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getParams(RowInterface $row): array
     {
         $paramName = $this->idParam ?? $this->idColumn ?? $this->getFirstColumnKey($row);
@@ -74,6 +96,11 @@ class GridAction implements GridActionInterface
         return [$paramName => (string) $row->getCell($paramCol)->getRawValue()];
     }
 
+    /**
+     * Get first column key
+     *
+     * @param RowInterface $row
+     */
     private function getFirstColumnKey(RowInterface $row): string
     {
         $first = values($row->getCells())[0] ?? null;
@@ -83,6 +110,9 @@ class GridAction implements GridActionInterface
         return $first->getColumnDefinition()->getKey();
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getId(): string
     {
         return $this->id ?? $this->idParam ?? $this->idColumn ?? uniqid('undefined');

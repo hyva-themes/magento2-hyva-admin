@@ -4,5 +4,8 @@ namespace Hyva\Admin\ViewModel\HyvaGrid;
 
 interface EntityDefinitionInterface
 {
+    /**
+     * Get label plural
+     */
     public function getLabelPlural(): string;
 }

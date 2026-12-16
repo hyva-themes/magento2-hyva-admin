@@ -48,6 +48,18 @@ class GridButton implements GridButtonInterface
      */
     private $urlBuilder;
 
+    /**
+     * Initialize the instance
+     *
+     * @param LayoutInterface $layout
+     * @param UrlBuilder $urlBuilder
+     * @param string $id
+     * @param string|null $label
+     * @param string|null $url
+     * @param string|null $onclick
+     * @param string|null $enabled
+     * @param string|null $template
+     */
     public function __construct(
         LayoutInterface $layout,
         UrlBuilder $urlBuilder,
@@ -68,6 +80,9 @@ class GridButton implements GridButtonInterface
         $this->template   = $template;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getHtml(): string
     {
         return $this->enabled !== 'false'
@@ -75,6 +90,9 @@ class GridButton implements GridButtonInterface
             : '';
     }
 
+    /**
+     * Create template block
+     */
     private function createTemplateBlock(): Template
     {
         /** @var Template $block */
@@ -85,27 +103,42 @@ class GridButton implements GridButtonInterface
         return $block;
     }
 
+    /**
+     * Get template
+     */
     private function getTemplate(): ?string
     {
         return $this->template;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getId(): string
     {
         return $this->id;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getLabel(): string
     {
         $label = (string) $this->label;
         return $label !== '' ? $label : ucfirst($this->id);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getUrl(): string
     {
         return isset($this->url) ? $this->urlBuilder->getUrl($this->url) : '';
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getOnClick(): ?string
     {
         return $this->onclick;

@@ -20,12 +20,23 @@ class MagentoOrmReflection
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param DiConfigInterface $diConfig
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(DiConfigInterface $diConfig, ObjectManagerInterface $objectManager)
     {
         $this->diConfig      = $diConfig;
         $this->objectManager = $objectManager;
     }
 
+    /**
+     * Get entity model class for type
+     *
+     * @param string $type
+     */
     public function getEntityModelClassForType(string $type): string
     {
         $class = $this->diConfig->getPreference($type);
@@ -33,6 +44,11 @@ class MagentoOrmReflection
         return $this->removeProxySuffix($this->removeInterceptorSuffix($class));
     }
 
+    /**
+     * Get resource model class for type
+     *
+     * @param string $type
+     */
     public function getResourceModelClassForType(string $type): string
     {
         $class = $this->getEntityModelClassForType($type);
@@ -41,11 +57,21 @@ class MagentoOrmReflection
             : $this->modelClassToResourceModel($class);
     }
 
+    /**
+     * Is resource model class
+     *
+     * @param string $type
+     */
     private function isResourceModelClass(string $type): bool
     {
         return strpos($type, 'ResourceModel') !== false;
     }
 
+    /**
+     * Model class to resource model
+     *
+     * @param string $type
+     */
     private function modelClassToResourceModel(string $type): string
     {
         if (is_subclass_of($type, \Magento\Framework\Model\AbstractModel::class)) {
@@ -59,16 +85,32 @@ class MagentoOrmReflection
             : preg_replace('#\\\Model\\\\#', '\Model\ResourceModel\\', $type);
     }
 
+    /**
+     * Remove proxy suffix
+     *
+     * @param string $type
+     */
     private function removeProxySuffix(string $type): string
     {
         return $this->removeGeneratedClassSuffix($type, '\Proxy');
     }
 
+    /**
+     * Remove interceptor suffix
+     *
+     * @param string $type
+     */
     private function removeInterceptorSuffix(string $type): string
     {
         return $this->removeGeneratedClassSuffix($type, '\Interceptor');
     }
 
+    /**
+     * Remove generated class suffix
+     *
+     * @param string $class
+     * @param string $suffix
+     */
     private function removeGeneratedClassSuffix(string $class, string $suffix): string
     {
         $suffixLength = strlen($suffix);
@@ -77,6 +119,11 @@ class MagentoOrmReflection
             : $class;
     }
 
+    /**
+     * Get id field name for type
+     *
+     * @param string $type
+     */
     public function getIdFieldNameForType(string $type): ?string
     {
         $class              = $this->diConfig->getPreference($type);
@@ -88,6 +135,11 @@ class MagentoOrmReflection
             : null;
     }
 
+    /**
+     * Get id field from resource model
+     *
+     * @param string $resourceModelClass
+     */
     private function getIdFieldFromResourceModel(string $resourceModelClass): string
     {
         /** @var AbstractFlatTableResourceModel|AbstractEavResourceModel $resourceModel */
@@ -96,6 +148,11 @@ class MagentoOrmReflection
         return $resourceModel->getIdFieldName();
     }
 
+    /**
+     * Extends abstract resource model
+     *
+     * @param string $class
+     */
     public function extendsAbstractResourceModel(string $class): bool
     {
         return is_subclass_of($class, AbstractResource::class);

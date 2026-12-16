@@ -9,6 +9,11 @@ class NamespaceMapper
      */
     private $memizedNamespaceMaps = [];
 
+    /**
+     * For file
+     *
+     * @param string $file
+     */
     public function forFile(string $file): NamespaceMap
     {
         if (! isset($this->memizedNamespaceMaps[$file])) {

@@ -27,6 +27,13 @@ class HyvaGridSourceFactory
      */
     private $gridSourceProcessorBuilder;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     * @param SourceTypeClassLocator $sourceTypeClassLocator
+     * @param GridSourceProcessorBuilder $gridSourceProcessorBuilder
+     */
     public function __construct(
         ObjectManagerInterface $objectManager,
         SourceTypeClassLocator $sourceTypeClassLocator,
@@ -37,6 +44,11 @@ class HyvaGridSourceFactory
         $this->gridSourceProcessorBuilder = $gridSourceProcessorBuilder;
     }
 
+    /**
+     * Create for
+     *
+     * @param HyvaGridDefinitionInterface $gridDefinition
+     */
     public function createFor(HyvaGridDefinitionInterface $gridDefinition): HyvaGridSourceInterface
     {
         $gridSourceConfiguration = $gridDefinition->getSourceConfig();
@@ -69,7 +81,9 @@ class HyvaGridSourceFactory
     }
 
     /**
-     * @param array[] $gridSourceProcessorsConfig
+     * Build processors
+     *
+     * @param array $gridSourceConfiguration
      * @return HyvaGridSourceProcessorInterface[]
      */
     private function buildProcessors(array $gridSourceConfiguration): array

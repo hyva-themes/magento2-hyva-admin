@@ -7,12 +7,19 @@ use function array_values as values;
 
 class XmlToArray
 {
+    /**
+     * Get root element
+     *
+     * @param \DOMDocument $document
+     */
     public static function getRootElement(\DOMDocument $document): \DOMElement
     {
         return self::getAllChildElements($document)[0];
     }
 
     /**
+     * Get all child elements
+     *
      * @param \DOMNode $parent
      * @return \DOMElement[]
      */
@@ -27,6 +34,8 @@ class XmlToArray
     }
 
     /**
+     * Get children by name
+     *
      * @param \DOMElement $parent
      * @param string $name
      * @return \DOMElement[]
@@ -39,8 +48,11 @@ class XmlToArray
     }
 
     /**
+     * Get attribute config
+     *
      * @param \DOMElement $element
      * @param string $name
+     * @param string|null $withIndexKey
      * @return string[]
      */
     public static function getAttributeConfig(\DOMElement $element, string $name, ?string $withIndexKey = null): array
@@ -52,12 +64,20 @@ class XmlToArray
             : [];
     }
 
+    /**
+     * Get child by name
+     *
+     * @param \DOMElement $parent
+     * @param string $name
+     */
     public static function getChildByName(\DOMElement $parent, string $name): ?\DOMElement
     {
         return self::getChildrenByName($parent, $name)[0] ?? null;
     }
 
     /**
+     * Get element config
+     *
      * @param \DOMElement $parent
      * @param string $name
      * @return string[]

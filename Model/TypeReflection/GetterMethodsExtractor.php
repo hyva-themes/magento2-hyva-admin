@@ -27,12 +27,24 @@ class GetterMethodsExtractor
      */
     private $fieldNamer;
 
+    /**
+     * Initialize the instance
+     *
+     * @param MethodsMap $methodsMap
+     * @param FieldNamer $fieldNamer
+     */
     public function __construct(MethodsMap $methodsMap, FieldNamer $fieldNamer)
     {
         $this->methodsMap = $methodsMap;
         $this->fieldNamer = $fieldNamer;
     }
 
+    /**
+     * Remove generic parent class methods
+     *
+     * @param string $type
+     * @param array $methods
+     */
     private function removeGenericParentClassMethods(string $type, array $methods): array
     {
         return reduce(
@@ -46,6 +58,11 @@ class GetterMethodsExtractor
         );
     }
 
+    /**
+     * Get generic parent class methods
+     *
+     * @param string $class
+     */
     private function getGenericParentClassMethods(string $class): array
     {
         $methods = keys($this->methodsMap->getMethodsReturnTypeMap($class));
@@ -55,11 +72,22 @@ class GetterMethodsExtractor
         });
     }
 
+    /**
+     * Is method valid getter
+     *
+     * @param string $type
+     * @param string $method
+     */
     private function isMethodValidGetter(string $type, string $method): bool
     {
         return (bool) $this->methodsMap->isMethodValidGetter($type, $method);
     }
 
+    /**
+     * From type
+     *
+     * @param string $type
+     */
     private function fromType(string $type): array
     {
         return class_exists($type) || interface_exists($type)
@@ -67,6 +95,11 @@ class GetterMethodsExtractor
             : [];
     }
 
+    /**
+     * Build method list
+     *
+     * @param string $type
+     */
     private function buildMethodList(string $type): array
     {
         $allMethods       = keys($this->methodsMap->getMethodsReturnTypeMap($type));
@@ -81,6 +114,12 @@ class GetterMethodsExtractor
         }));
     }
 
+    /**
+     * Is field getter
+     *
+     * @param string $method
+     * @param string $returnType
+     */
     private function isFieldGetter(string $method, string $returnType): bool
     {
         $hasGetterPrefix = in_array(substr($method, 0, 3), ['get', 'has'], true) || substr($method, 0, 2) === 'is';
@@ -90,22 +129,40 @@ class GetterMethodsExtractor
             && !$this->isExtensionAttributesType($returnType);
     }
 
+    /**
+     * Is extension attributes type
+     *
+     * @param string $returnType
+     */
     private function isExtensionAttributesType(string $returnType): bool
     {
         return is_subclass_of($returnType, ExtensionAttributesInterface::class);
     }
 
+    /**
+     * From type as field names
+     *
+     * @param string $type
+     */
     public function fromTypeAsFieldNames(string $type): array
     {
         return map([$this->fieldNamer, 'getFieldNameForMethodName'], $this->fromType($type));
     }
 
+    /**
+     * Get method return type
+     *
+     * @param string $type
+     * @param string $method
+     */
     private function getMethodReturnType(string $type, string $method): ?string
     {
         return $this->methodsMap->getMethodReturnType($type, $method);
     }
 
     /**
+     * Get method name from key
+     *
      * @param string|object $type
      * @param string $key
      * @param string[] $prefixes
@@ -123,6 +180,12 @@ class GetterMethodsExtractor
             : $this->getMethodNameFromKey($type, $key, $prefixes);
     }
 
+    /**
+     * Get field type
+     *
+     * @param string $type
+     * @param string $key
+     */
     public function getFieldType(string $type, string $key): string
     {
         $method     = $this->getMethodNameFromKey($type, $key);
@@ -133,6 +196,12 @@ class GetterMethodsExtractor
             : $returnType;
     }
 
+    /**
+     * Get value
+     *
+     * @param mixed $object
+     * @param string $key
+     */
     public function getValue($object, string $key)
     {
         $method = $this->getMethodNameFromKey($object, $key);

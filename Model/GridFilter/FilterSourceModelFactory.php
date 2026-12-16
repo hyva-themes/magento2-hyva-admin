@@ -12,22 +12,40 @@ class FilterSourceModelFactory
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(ObjectManagerInterface $objectManager)
     {
         $this->objectManager = $objectManager;
     }
 
+    /**
+     * Create
+     *
+     * @param string $sourceModelType
+     */
     public function create(string $sourceModelType): OptionSourceInterface
     {
         $sourceModel = $this->instantiate($sourceModelType);
         return new class($sourceModel) implements OptionSourceInterface {
             private $sourceModel;
 
+            /**
+             * Initialize the instance
+             *
+             * @param mixed $sourceModel
+             */
             public function __construct($sourceModel)
             {
                 $this->sourceModel = $sourceModel;
             }
 
+            /**
+             * To option array
+             */
             public function toOptionArray()
             {
                 return $this->sourceModel->toOptionArray();
@@ -35,6 +53,11 @@ class FilterSourceModelFactory
         };
     }
 
+    /**
+     * Instantiate
+     *
+     * @param string $sourceModelType
+     */
     private function instantiate(string $sourceModelType)
     {
         $sourceModel = $this->objectManager->create($sourceModelType);

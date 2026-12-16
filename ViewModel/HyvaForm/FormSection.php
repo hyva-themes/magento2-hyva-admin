@@ -19,6 +19,13 @@ class FormSection implements FormSectionInterface
      */
     private $label;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $formName
+     * @param array $groups
+     * @param string|null $label
+     */
     public function __construct(string $formName, array $groups, ?string $label)
     {
         $this->formName = $formName;
@@ -26,19 +33,31 @@ class FormSection implements FormSectionInterface
         $this->label = $label;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getId(): string
     {
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGroups(): array
     {
         return $this->groups;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getHtml(): string
     {
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getLabel(): ?string
     {
         return $this->label;

@@ -80,6 +80,18 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
      */
     private $processors;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $gridName
+     * @param array $sourceConfiguration
+     * @param RawGridSourceDataAccessor $gridSourceDataAccessor
+     * @param ArrayProviderSourceType\ArrayProviderFactory $arrayProviderFactory
+     * @param ColumnDefinitionInterfaceFactory $columnDefinitionFactory
+     * @param DataTypeGuesserInterface $dataTypeGuesser
+     * @param SearchCriteriaBuilder $searchCriteriaBuilder
+     * @param array $processors
+     */
     public function __construct(
         string $gridName,
         array $sourceConfiguration,
@@ -103,11 +115,19 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         $this->validateArrayProviderConfiguration($sourceConfiguration);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRecordType(): string
     {
         return 'array';
     }
 
+    /**
+     * Validate array provider configuration
+     *
+     * @param array $sourceConfiguration
+     */
     private function validateArrayProviderConfiguration(array $sourceConfiguration): void
     {
         $providerClass = $sourceConfiguration['arrayProvider'] ?? '';
@@ -119,16 +139,25 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         // No check if the provider class exists happens here so virtual types can be used.
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnKeys(): array
     {
         return keys($this->getFirstRow());
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractValue($record, string $key)
     {
         return $record[$key] ?? null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnDefinition(string $key): ColumnDefinitionInterface
     {
         $firstRecord = $this->getFirstRow()[$key] ?? null;
@@ -151,6 +180,7 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
      * on every call, because the column reflection fetches the first row before the grid records are fetched with
      * the actual search criteria.
      *
+     * @param SearchCriteriaInterface $searchCriteria
      * @return RawGridSourceContainer
      */
     public function fetchData(SearchCriteriaInterface $searchCriteria): RawGridSourceContainer
@@ -177,6 +207,9 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         ]);
     }
 
+    /**
+     * Get provider
+     */
     private function getProvider(): HyvaGridArrayProviderInterface
     {
         if (!isset($this->memoizedProvider)) {
@@ -185,6 +218,11 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         return $this->memoizedProvider;
     }
 
+    /**
+     * Get provider data
+     *
+     * @param HyvaGridArrayProviderInterface $provider
+     */
     private function getProviderData(HyvaGridArrayProviderInterface $provider): array
     {
         if (!isset($this->memoizedProviderData)) {
@@ -193,17 +231,29 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         return $this->memoizedProviderData;
     }
 
+    /**
+     * Apply pagination
+     *
+     * @param array $gridData
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function applyPagination(array $gridData, SearchCriteriaInterface $searchCriteria): array
     {
         $sorted = $this->applySortOrders($gridData, $searchCriteria->getSortOrders() ?? []);
         return $this->selectPage($sorted, $searchCriteria);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractRecords(RawGridSourceContainer $rawGridData): array
     {
         return $this->gridSourceDataAccessor->unbox($rawGridData)['records'];
     }
 
+    /**
+     * Get first row
+     */
     private function getFirstRow(): array
     {
         if (!isset($this->memoizedFirstRow)) {
@@ -213,16 +263,31 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         return $this->memoizedFirstRow;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractTotalRowCount(RawGridSourceContainer $rawGridData): int
     {
         return $this->gridSourceDataAccessor->unbox($rawGridData)['count'];
     }
 
+    /**
+     * Apply sort orders
+     *
+     * @param array $gridData
+     * @param array $sortOrders
+     */
     private function applySortOrders(array $gridData, array $sortOrders): array
     {
         return reduce($sortOrders, [$this, 'applySortOrder'], $gridData);
     }
 
+    /**
+     * Apply sort order
+     *
+     * @param array $gridData
+     * @param SortOrder $sortOrder
+     */
     private function applySortOrder(array $gridData, SortOrder $sortOrder): array
     {
         if (!($column = $sortOrder->getField())) {
@@ -237,6 +302,12 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         return $gridData;
     }
 
+    /**
+     * Select page
+     *
+     * @param array $gridData
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function selectPage(array $gridData, SearchCriteriaInterface $searchCriteria): array
     {
         $count = count($gridData);
@@ -251,6 +322,8 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
     }
 
     /**
+     * Apply filter groups
+     *
      * @param array[] $gridData
      * @param FilterGroup[] $filterGroups
      * @return array[]
@@ -260,6 +333,12 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         return values(filter(reduce($filterGroups, [$this, 'applyFilterGroup'], $gridData)));
     }
 
+    /**
+     * Apply filter group
+     *
+     * @param array $gridData
+     * @param FilterGroup $filterGroup
+     */
     private function applyFilterGroup(array $gridData, FilterGroup $filterGroup): array
     {
         return filter($gridData, function (array $record) use ($filterGroup): bool {
@@ -267,6 +346,12 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         });
     }
 
+    /**
+     * Has any matching filter
+     *
+     * @param array $record
+     * @param array $filters
+     */
     private function hasAnyMatchingFilter(array $record, array $filters): bool
     {
         return reduce($filters, function (bool $hasMatch, Filter $filter) use ($record): bool {
@@ -274,6 +359,12 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         }, false);
     }
 
+    /**
+     * Is matching filter
+     *
+     * @param array $record
+     * @param Filter $filter
+     */
     private function isMatchingFilter(array $record, Filter $filter): bool
     {
         $fieldValue  = $record[$filter->getField()] ?? null;
@@ -317,6 +408,11 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         }
     }
 
+    /**
+     * Like expression to regex
+     *
+     * @param string $filterValue
+     */
     private function likeExpressionToRegex(string $filterValue): string
     {
         $percentWildcards              = preg_replace('#(?<!\\\)%#', '.*', $filterValue);
@@ -325,6 +421,11 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         return '/^' . $percentAndUnderscoreWildcards . '$/i';
     }
 
+    /**
+     * Find in set filter to regex
+     *
+     * @param string $filterValue
+     */
     private function findInSetFilterToRegex(string $filterValue): string
     {
         $matchOptions = [
@@ -337,6 +438,9 @@ class ArrayProviderGridSourceType implements GridSourceTypeInterface
         return '/^(?:' . implode('|', $matchOptions) . ')$/i';
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGridName(): string
     {
         return $this->gridName;

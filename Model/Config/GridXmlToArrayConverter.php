@@ -9,6 +9,11 @@ use function array_values as values;
 
 class GridXmlToArrayConverter
 {
+    /**
+     * Convert
+     *
+     * @param \DOMDocument $dom
+     */
     public function convert(\DOMDocument $dom): array
     {
         $root = XmlToArray::getRootElement($dom);
@@ -24,6 +29,11 @@ class GridXmlToArrayConverter
         ]);
     }
 
+    /**
+     * Convert source config
+     *
+     * @param \DOMElement $root
+     */
     private function convertSourceConfig(\DOMElement $root): array
     {
         $sourceElement = XmlToArray::getChildByName($root, 'source');
@@ -40,18 +50,34 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get type attribute
+     *
+     * @param \DOMElement $source
+     */
     private function getTypeAttribute(\DOMElement $source): array
     {
         $typeAttribute = $source->getAttribute('type');
         return $typeAttribute !== '' ? ['@type' => $typeAttribute] : [];
     }
 
+    /**
+     * Get source config
+     *
+     * @param \DOMElement $source
+     * @param string $name
+     */
     private function getSourceConfig(\DOMElement $source, string $name): array
     {
         $repositoryElement = XmlToArray::getChildByName($source, $name);
         return $repositoryElement ? [$name => $repositoryElement->nodeValue] : [];
     }
 
+    /**
+     * Get array provider source config
+     *
+     * @param \DOMElement $source
+     */
     private function getArrayProviderSourceConfig(\DOMElement $source): array
     {
         /* <source type="array">
@@ -61,6 +87,11 @@ class GridXmlToArrayConverter
         return $this->getSourceConfig($source, 'arrayProvider');
     }
 
+    /**
+     * Get repository provider source config
+     *
+     * @param \DOMElement $source
+     */
     private function getRepositoryProviderSourceConfig(\DOMElement $source): array
     {
         /*
@@ -71,6 +102,11 @@ class GridXmlToArrayConverter
         return $this->getSourceConfig($source, 'repositoryListMethod');
     }
 
+    /**
+     * Get collection source config
+     *
+     * @param \DOMElement $source
+     */
     private function getCollectionSourceConfig(\DOMElement $source): array
     {
         /*
@@ -81,6 +117,11 @@ class GridXmlToArrayConverter
         return $this->getSourceConfig($source, 'collection');
     }
 
+    /**
+     * Get query source config
+     *
+     * @param \DOMElement|null $source
+     */
     private function getQuerySourceConfig(?\DOMElement $source): array
     {
         /*
@@ -126,6 +167,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get query select config
+     *
+     * @param \DOMElement|null $selectElement
+     */
     private function getQuerySelectConfig(?\DOMElement $selectElement): array
     {
         return $selectElement
@@ -138,6 +184,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get query from config
+     *
+     * @param \DOMElement|null $fromElement
+     */
     private function getQueryFromConfig(?\DOMElement $fromElement): array
     {
         /* <from table="catalog_product" as="main_table"/> */
@@ -149,6 +200,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get query columns config
+     *
+     * @param \DOMElement|null $columnsElement
+     */
     private function getQueryColumnsConfig(?\DOMElement $columnsElement): array
     {
         /*
@@ -166,6 +222,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get query select column
+     *
+     * @param \DOMElement $columnElement
+     */
     private function getQuerySelectColumn(\DOMElement $columnElement): array
     {
         return merge(
@@ -174,6 +235,11 @@ class GridXmlToArrayConverter
         );
     }
 
+    /**
+     * Get query select expression
+     *
+     * @param \DOMElement $expressionElement
+     */
     private function getQuerySelectExpression(\DOMElement $expressionElement): array
     {
         return filter(merge(
@@ -182,6 +248,11 @@ class GridXmlToArrayConverter
         ));
     }
 
+    /**
+     * Get query join config
+     *
+     * @param \DOMElement $joinElement
+     */
     private function getQueryJoinConfig(\DOMElement $joinElement): array
     {
         /*
@@ -205,6 +276,11 @@ class GridXmlToArrayConverter
         ));
     }
 
+    /**
+     * Get query group by config
+     *
+     * @param \DOMElement|null $groupByElement
+     */
     private function getQueryGroupByConfig(?\DOMElement $groupByElement): array
     {
         /*
@@ -222,6 +298,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get query union select config
+     *
+     * @param \DOMElement $unionSelectConfig
+     */
     private function getQueryUnionSelectConfig(\DOMElement $unionSelectConfig): array
     {
         /*
@@ -232,6 +313,11 @@ class GridXmlToArrayConverter
         return $this->getQuerySelectConfig($unionSelectConfig);
     }
 
+    /**
+     * Get default source criteria bindings config
+     *
+     * @param \DOMElement $sourceElement
+     */
     private function getDefaultSourceCriteriaBindingsConfig(\DOMElement $sourceElement): array
     {
         $bindingsElement = XmlToArray::getChildByName($sourceElement, 'defaultSearchCriteriaBindings');
@@ -240,6 +326,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get default source criteria binding fields config
+     *
+     * @param \DOMElement $bindingsElement
+     */
     private function getDefaultSourceCriteriaBindingFieldsConfig(\DOMElement $bindingsElement): array
     {
         /*
@@ -266,6 +357,11 @@ class GridXmlToArrayConverter
         return filter(merge($combineConditionsWith, ['fields' => $fields]));
     }
 
+    /**
+     * Get source processors config
+     *
+     * @param \DOMElement $sourceElement
+     */
     private function getSourceProcessorsConfig(\DOMElement $sourceElement): array
     {
         /*
@@ -288,6 +384,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get source processor config
+     *
+     * @param \DOMElement $processorElement
+     */
     private function getSourceProcessorConfig(\DOMElement $processorElement): array
     {
         return filter(merge(
@@ -296,6 +397,11 @@ class GridXmlToArrayConverter
         ));
     }
 
+    /**
+     * Convert columns config
+     *
+     * @param \DOMElement $root
+     */
     private function convertColumnsConfig(\DOMElement $root): array
     {
         $columnsElement = XmlToArray::getChildByName($root, 'columns');
@@ -304,6 +410,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Build columns config
+     *
+     * @param \DOMElement $columnsElement
+     */
     private function buildColumnsConfig(\DOMElement $columnsElement): array
     {
         /*
@@ -334,6 +445,11 @@ class GridXmlToArrayConverter
         ));
     }
 
+    /**
+     * Get columns include config
+     *
+     * @param \DOMElement $columnsElement
+     */
     private function getColumnsIncludeConfig(\DOMElement $columnsElement): array
     {
         $includesElement = XmlToArray::getChildByName($columnsElement, 'include');
@@ -348,6 +464,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Build include column config
+     *
+     * @param \DOMElement $columnElement
+     */
     private function buildIncludeColumnConfig(\DOMElement $columnElement): array
     {
         return filter(merge(
@@ -365,6 +486,11 @@ class GridXmlToArrayConverter
         ));
     }
 
+    /**
+     * Get column options config
+     *
+     * @param \DOMElement $columnElement
+     */
     private function getColumnOptionsConfig(\DOMElement $columnElement): array
     {
         /*
@@ -380,6 +506,11 @@ class GridXmlToArrayConverter
         return ['options' => $options];
     }
 
+    /**
+     * Get columns exclude config
+     *
+     * @param \DOMElement $columnsElement
+     */
     private function getColumnsExcludeConfig(\DOMElement $columnsElement): array
     {
         /*
@@ -397,6 +528,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert navigation config
+     *
+     * @param \DOMElement $root
+     */
     private function convertNavigationConfig(\DOMElement $root): array
     {
         /*
@@ -446,6 +582,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get pager config
+     *
+     * @param \DOMElement $navigationElement
+     */
     private function getPagerConfig(\DOMElement $navigationElement): array
     {
         $pagerElement = XmlToArray::getChildByName($navigationElement, 'pager');
@@ -458,6 +599,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get sorting config
+     *
+     * @param \DOMElement $navigationElement
+     */
     private function getSortingConfig(\DOMElement $navigationElement): array
     {
         $sortingElement = XmlToArray::getChildByName($navigationElement, 'sorting');
@@ -469,6 +615,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert entity config
+     *
+     * @param \DOMElement $root
+     */
     private function convertEntityConfig(\DOMElement $root): array
     {
         /*
@@ -485,6 +636,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert entity label config
+     *
+     * @param \DOMElement $entityConfigElement
+     */
     private function convertEntityLabelConfig(\DOMElement $entityConfigElement): array
     {
         $labelElement = XmlToArray::getChildByName($entityConfigElement, 'label');
@@ -496,6 +652,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert actions config
+     *
+     * @param \DOMElement $root
+     */
     private function convertActionsConfig(\DOMElement $root): array
     {
         /*
@@ -516,6 +677,11 @@ class GridXmlToArrayConverter
         }
     }
 
+    /**
+     * Convert action config
+     *
+     * @param \DOMElement $actionElement
+     */
     private function convertActionConfig(\DOMElement $actionElement): array
     {
         return filter(merge(
@@ -527,6 +693,11 @@ class GridXmlToArrayConverter
         ));
     }
 
+    /**
+     * Convert js events config
+     *
+     * @param \DOMElement $parent
+     */
     private function convertJsEventsConfig(\DOMElement $parent): array
     {
         $eventElements = XmlToArray::getChildrenByName($parent, 'event');
@@ -535,6 +706,11 @@ class GridXmlToArrayConverter
         }, $eventElements));
     }
 
+    /**
+     * Convert mass actions config
+     *
+     * @param \DOMElement $root
+     */
     private function convertMassActionsConfig(\DOMElement $root)
     {
         /*
@@ -556,6 +732,11 @@ class GridXmlToArrayConverter
         }
     }
 
+    /**
+     * Convert mass action config
+     *
+     * @param \DOMElement $actionElement
+     */
     private function convertMassActionConfig(\DOMElement $actionElement): array
     {
         return filter(merge(
@@ -568,6 +749,11 @@ class GridXmlToArrayConverter
         ));
     }
 
+    /**
+     * Get buttons config
+     *
+     * @param \DOMElement $navigationElement
+     */
     private function getButtonsConfig(\DOMElement $navigationElement): ?array
     {
         /*
@@ -583,6 +769,11 @@ class GridXmlToArrayConverter
             : null;
     }
 
+    /**
+     * Get exports config
+     *
+     * @param \DOMElement $navigationElement
+     */
     private function getExportsConfig(\DOMElement $navigationElement): ?array
     {
         /*
@@ -597,6 +788,11 @@ class GridXmlToArrayConverter
             : null;
     }
 
+    /**
+     * Get export config
+     *
+     * @param \DOMElement $exportElement
+     */
     private function getExportConfig(\DOMElement $exportElement): array
     {
         return filter(merge(
@@ -610,6 +806,11 @@ class GridXmlToArrayConverter
         ));
     }
 
+    /**
+     * Get button config
+     *
+     * @param \DOMElement $buttonsElement
+     */
     private function getButtonConfig(\DOMElement $buttonsElement): ?array
     {
         return merge(
@@ -623,6 +824,11 @@ class GridXmlToArrayConverter
         );
     }
 
+    /**
+     * Get filters config
+     *
+     * @param \DOMElement $navigationElement
+     */
     private function getFiltersConfig(\DOMElement $navigationElement): ?array
     {
         /*
@@ -647,6 +853,11 @@ class GridXmlToArrayConverter
             : null;
     }
 
+    /**
+     * Get filter config
+     *
+     * @param \DOMElement $filterElement
+     */
     private function getFilterConfig(\DOMElement $filterElement): ?array
     {
         return merge(
@@ -659,6 +870,11 @@ class GridXmlToArrayConverter
         );
     }
 
+    /**
+     * Get filter options config
+     *
+     * @param \DOMElement $filterElement
+     */
     private function getFilterOptionsConfig(\DOMElement $filterElement): array
     {
         /*
@@ -681,6 +897,11 @@ class GridXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Get filter option values config
+     *
+     * @param \DOMElement $optionElement
+     */
     private function getFilterOptionValuesConfig(\DOMElement $optionElement): array
     {
         return map(function (\DOMElement $valueElement): string {

@@ -9,16 +9,25 @@ class UnknownDataType implements DataTypeInterface
 {
     public const TYPE_UNKNOWN = 'unknown';
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return self::TYPE_UNKNOWN;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return self::TYPE_UNKNOWN;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         try {
@@ -32,6 +41,9 @@ class UnknownDataType implements DataTypeInterface
         }
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);

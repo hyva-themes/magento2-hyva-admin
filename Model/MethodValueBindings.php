@@ -17,16 +17,31 @@ class MethodValueBindings
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(ObjectManagerInterface $objectManager)
     {
         $this->objectManager = $objectManager;
     }
 
+    /**
+     * Resolve all
+     *
+     * @param array $bindingsConfig
+     */
     public function resolveAll(array $bindingsConfig): array
     {
         return map([$this, 'resolveBindValue'], $bindingsConfig);
     }
 
+    /**
+     * Resolve bind value
+     *
+     * @param array $binding
+     */
     public function resolveBindValue(array $binding)
     {
         return array_key_exists('value', $binding)
@@ -34,6 +49,11 @@ class MethodValueBindings
             : $this->resolveBindMethod($binding);
     }
 
+    /**
+     * Resolve bind method
+     *
+     * @param array $binding
+     */
     private function resolveBindMethod(array $binding)
     {
         $typeAndMethod = $binding['method'] ?? (isset($binding['requestParam']) ? RequestInterface::class . '::getParam' : null);
@@ -50,6 +70,12 @@ class MethodValueBindings
             : $value;
     }
 
+    /**
+     * Fetch property
+     *
+     * @param mixed $value
+     * @param string $property
+     */
     private function fetchProperty($value, string $property)
     {
         if (is_object($value)) {
@@ -62,6 +88,12 @@ class MethodValueBindings
         throw new UnableToFetchPropertyFromValueException($msg);
     }
 
+    /**
+     * Fetch object property
+     *
+     * @param string $property
+     * @param mixed $value
+     */
     private function fetchObjectProperty(string $property, $value)
     {
         $getter = 'get' . SimpleDataObjectConverter::snakeCaseToCamelCase($property);
@@ -81,6 +113,12 @@ class MethodValueBindings
         throw new UnableToFetchPropertyFromValueException($msg);
     }
 
+    /**
+     * Split type and method
+     *
+     * @param string|null $typeAndMethod
+     * @param string $field
+     */
     private function splitTypeAndMethod(?string $typeAndMethod, string $field): array
     {
         try {

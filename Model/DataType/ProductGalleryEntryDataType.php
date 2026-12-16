@@ -15,11 +15,19 @@ class ProductGalleryEntryDataType implements DataTypeInterface
      */
     private $productMedia;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ProductMediaInBackend $productMedia
+     */
     public function __construct(ProductMediaInBackend $productMedia)
     {
         $this->productMedia = $productMedia;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return $this->isProductMediaGalleryEntryInstance($value)
@@ -27,6 +35,9 @@ class ProductGalleryEntryDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $this->isProductMediaGalleryEntryClassName($type)
@@ -34,17 +45,29 @@ class ProductGalleryEntryDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * Is product media gallery entry instance
+     *
+     * @param mixed $value
+     */
     private function isProductMediaGalleryEntryInstance($value): bool
     {
         return is_object($value) && $value instanceof ProductAttributeMediaGalleryEntryInterface;
     }
 
+    /**
+     * Is product media gallery entry class name
+     *
+     * @param mixed $value
+     */
     private function isProductMediaGalleryEntryClassName($value): bool
     {
         return is_string($value) && is_subclass_of($value, ProductAttributeMediaGalleryEntryInterface::class);
     }
 
     /**
+     * To string
+     *
      * @param ProductAttributeMediaGalleryEntryInterface|mixed $value
      * @return string|null
      */
@@ -55,6 +78,9 @@ class ProductGalleryEntryDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->valueToTypeCode($value)

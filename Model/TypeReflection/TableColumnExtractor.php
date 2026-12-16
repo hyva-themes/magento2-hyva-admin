@@ -18,11 +18,21 @@ class TableColumnExtractor
      */
     private $memoizedTableDescriptions = [];
 
+    /**
+     * Initialize the instance
+     *
+     * @param ResourceConnection $resourceConnection
+     */
     public function __construct(ResourceConnection $resourceConnection)
     {
         $this->resourceConnection = $resourceConnection;
     }
 
+    /**
+     * Describe table
+     *
+     * @param string $tableName
+     */
     private function describeTable(string $tableName): array
     {
         if (! isset($this->memoizedTableDescriptions[$tableName])) {
@@ -34,11 +44,22 @@ class TableColumnExtractor
         return $this->memoizedTableDescriptions[$tableName];
     }
 
+    /**
+     * Get table columns
+     *
+     * @param string $tableName
+     */
     public function getTableColumns(string $tableName): array
     {
         return keys($this->describeTable($tableName));
     }
 
+    /**
+     * Get column type
+     *
+     * @param string $tableName
+     * @param string $key
+     */
     public function getColumnType(string $tableName, string $key): ?string
     {
         $tableDescription = $this->describeTable($tableName);
@@ -47,6 +68,13 @@ class TableColumnExtractor
             : null;
     }
 
+    /**
+     * Extract column value
+     *
+     * @param string $type
+     * @param string $key
+     * @param mixed $object
+     */
     public function extractColumnValue(string $type, string $key, $object)
     {
         if (method_exists($object, 'getData')) {

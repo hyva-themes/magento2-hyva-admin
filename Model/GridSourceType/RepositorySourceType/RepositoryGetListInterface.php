@@ -7,6 +7,11 @@ use Magento\Framework\Api\SearchResultsInterface;
 
 interface RepositoryGetListInterface
 {
+    /**
+     * Invoke
+     *
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     public function __invoke(SearchCriteriaInterface $searchCriteria): SearchResultsInterface;
 
     /**

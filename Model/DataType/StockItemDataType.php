@@ -20,6 +20,12 @@ class StockItemDataType implements DataTypeInterface
      */
     private $toStringConverterLocator;
 
+    /**
+     * Initialize the instance
+     *
+     * @param DataObjectProcessor $dataObjectProcessor
+     * @param DataTypeToStringConverterLocatorInterface $toStringConverterLocator
+     */
     public function __construct(
         DataObjectProcessor $dataObjectProcessor,
         DataTypeToStringConverterLocatorInterface $toStringConverterLocator
@@ -28,6 +34,9 @@ class StockItemDataType implements DataTypeInterface
         $this->toStringConverterLocator = $toStringConverterLocator;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return $this->isStockItemInstance($value)
@@ -35,6 +44,9 @@ class StockItemDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $this->isStockItemClassName($type)
@@ -42,17 +54,29 @@ class StockItemDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * Is stock item instance
+     *
+     * @param mixed $value
+     */
     private function isStockItemInstance($value): bool
     {
         return is_object($value) && $value instanceof StockItemInterface;
     }
 
+    /**
+     * Is stock item class name
+     *
+     * @param mixed $value
+     */
     private function isStockItemClassName($value): bool
     {
         return is_string($value) && is_subclass_of($value, StockItemInterface::class);
     }
 
     /**
+     * To string
+     *
      * @param StockItemInterface|mixed $value
      * @return string|null
      */
@@ -63,6 +87,9 @@ class StockItemDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->valueToTypeCode($value)
@@ -73,6 +100,11 @@ class StockItemDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * Format stock item
+     *
+     * @param StockItemInterface $stockItem
+     */
     private function formatStockItem(StockItemInterface $stockItem): string
     {
         return sprintf('Stock: %s', $stockItem->getQty());

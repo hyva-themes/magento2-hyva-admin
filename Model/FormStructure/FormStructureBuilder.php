@@ -21,11 +21,22 @@ class FormStructureBuilder
      */
     private $formFieldDefinitionFactory;
 
+    /**
+     * Initialize the instance
+     *
+     * @param FormFieldDefinitionInterfaceFactory $formFieldDefinitionFactory
+     */
     public function __construct(FormFieldDefinitionInterfaceFactory $formFieldDefinitionFactory)
     {
         $this->formFieldDefinitionFactory = $formFieldDefinitionFactory;
     }
 
+    /**
+     * Build structure
+     *
+     * @param HyvaFormDefinitionInterface $formDefinition
+     * @param FormLoadEntity $formEntity
+     */
     public function buildStructure(
         HyvaFormDefinitionInterface $formDefinition,
         FormLoadEntity $formEntity
@@ -53,6 +64,8 @@ class FormStructureBuilder
     }
 
     /**
+     * Merge field definitions
+     *
      * @param FieldDefinition[] $fieldsFromEntity
      * @param FieldDefinition[] $fieldsFromConfig
      * @return FieldDefinition[]
@@ -78,11 +91,22 @@ class FormStructureBuilder
         );
     }
 
+    /**
+     * Merge field definition
+     *
+     * @param FieldDefinition $entityField
+     * @param FieldDefinition $configField
+     */
     private function mergeFieldDefinition(FieldDefinition $entityField, FieldDefinition $configField): FieldDefinition
     {
         return $entityField->merge($configField);
     }
 
+    /**
+     * Get group ids from sections
+     *
+     * @param array $sectionsConfig
+     */
     private function getGroupIdsFromSections(array $sectionsConfig): array
     {
         return merge([], ...values(map(function (array $section): array {

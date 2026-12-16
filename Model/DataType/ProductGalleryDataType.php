@@ -16,16 +16,27 @@ class ProductGalleryDataType implements DataTypeInterface
      */
     private $productMedia;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ProductMediaInBackend $productMedia
+     */
     public function __construct(ProductMediaInBackend $productMedia)
     {
         $this->productMedia = $productMedia;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $type === 'gallery'
@@ -33,16 +44,27 @@ class ProductGalleryDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return implode('', map([$this, 'buildImageTag'], $value['images'] ?? []));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);
     }
 
+    /**
+     * Build image tag
+     *
+     * @param array $galleryImage
+     */
     private function buildImageTag(array $galleryImage): string
     {
         $file = $galleryImage['file'] ?? '';
