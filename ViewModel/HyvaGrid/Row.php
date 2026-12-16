@@ -14,7 +14,7 @@ class Row implements RowInterface
     /**
      * Initialize the instance
      *
-     * @param array $cells
+     * @param CellInterface[] $cells
      */
     public function __construct(array $cells)
     {

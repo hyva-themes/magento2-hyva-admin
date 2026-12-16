@@ -83,7 +83,7 @@ class HyvaGridSourceFactory
     /**
      * Build processors
      *
-     * @param array $gridSourceConfiguration
+     * @param array[] $gridSourceConfiguration
      * @return HyvaGridSourceProcessorInterface[]
      */
     private function buildProcessors(array $gridSourceConfiguration): array
