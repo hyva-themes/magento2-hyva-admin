@@ -7,5 +7,8 @@
 /** @var \Magento\Framework\Escaper $escaper */
 /** @var \Hyva\Admin\ViewModel\HyvaGrid\CellInterface $cell */
 
+$escaper = $escaper ?? $block;
+$value   = sprintf('%s::%.2f', $cell->getRawValue()['currency'], $cell->getRawValue()['amount']);
+
 ?>
-<div>Test: <?= sprintf('%s::%.2f', $cell->getRawValue()['currency'], $cell->getRawValue()['amount']) ?></div>
+<div>Test: <?= $escaper->escapeHtml($value) ?></div>

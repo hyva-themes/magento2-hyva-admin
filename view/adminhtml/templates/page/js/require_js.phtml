@@ -22,5 +22,5 @@ $scriptString = '
     var require = {
         \'baseUrl\': \'' . /* @noEscape */ $block->getViewFileUrl('/') . '\'
     };';
-
-echo /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false);
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>

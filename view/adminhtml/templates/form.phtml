@@ -31,7 +31,7 @@ $buttons    = $navigation->getButtons();
 
         <div>
             <?php foreach ($form->getSections() as $section): ?>
-                <div class="section-<?= $section->getId() ?>">
+                <div class="section-<?= $escaper->escapeHtmlAttr($section->getId()) ?>">
                     <?= $section->getHtml() ?>
                 </div>
             <?php endforeach; ?>

@@ -7,4 +7,7 @@
 $escaper = $escaper ?? $block;
 
 ?>
-<input id="<?= $escaper->escapeHtmlAttr($field->getName()) ?>" type="text" value="" form="<?= $field->getFormName() ?>"/>
+<input id="<?= $escaper->escapeHtmlAttr($field->getName()) ?>"
+       type="text"
+       value=""
+       form="<?= $escaper->escapeHtmlAttr($field->getFormName()) ?>"/>
