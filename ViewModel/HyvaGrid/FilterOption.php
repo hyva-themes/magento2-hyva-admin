@@ -32,6 +32,6 @@ class FilterOption implements FilterOptionInterface
 
     public function getValueId(): string
     {
-        return md5(json_encode($this->getValues()));
+        return hash('sha256', json_encode($this->getValues()));
     }
 }

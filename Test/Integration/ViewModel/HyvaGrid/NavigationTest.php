@@ -420,7 +420,7 @@ class NavigationTest extends TestCase
             ['label' => 'rose', 'values' => ['100']],
         ];
         $stubRequest  = $this->createMock(RequestInterface::class);
-        $this->stubParams($stubRequest, ['_filter' => ['id' => md5(json_encode($optionValues))]]);
+        $this->stubParams($stubRequest, ['_filter' => ['id' => hash('sha256', json_encode($optionValues))]]);
 
         $gridData         = [['id' => 'a', 'name' => 'a'], ['id' => 'b', 'name' => 'b'], ['id' => 'c', 'name' => 'c']];
         $navigationConfig = ['filters' => [['key' => 'id', 'options' => $options]]];

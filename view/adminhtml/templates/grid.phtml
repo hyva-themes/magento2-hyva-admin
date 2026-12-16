@@ -7,7 +7,7 @@ $escaper = $escaper ?? $block;
 
 $grid       = $block->getGrid();
 $navigation = $grid->getNavigation();
-$uniqueId   = '_' . md5($grid->getGridName());
+$uniqueId   = '_' . hash('sha256', $grid->getGridName());
 $rows       = $grid->getRows();
 $cols       = [];
 $hiddenCols = [];

@@ -6,7 +6,7 @@
 $escaper = $escaper ?? $block;
 
 $form       = $block->getForm();
-$uniqueId   = '_' . md5($form->getFormName());
+$uniqueId   = '_' . hash('sha256', $form->getFormName());
 $navigation = $form->getNavigation();
 $buttons    = $navigation->getButtons();
 ?>
