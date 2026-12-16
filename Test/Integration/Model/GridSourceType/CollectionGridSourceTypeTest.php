@@ -259,6 +259,9 @@ class CollectionGridSourceTypeTest extends TestCase
 
         $processor = new class($spy) implements HyvaGridSourceProcessorInterface {
 
+            /**
+             * @var \stdClass
+             */
             private $spy;
 
             public function __construct(\stdClass $spy)

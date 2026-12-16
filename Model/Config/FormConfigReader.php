@@ -31,6 +31,9 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
      */
     private $moduleDirReader;
 
+    /**
+     * @var array
+     */
     private $idAttributes = [
         '/form/load/bindArguments/argument' => 'name',
         '/form/save/bindArguments/argument' => 'name',
@@ -46,6 +49,9 @@ class FormConfigReader implements HyvaFormConfigReaderInterface
      */
     private $perFileSchema;
 
+    /**
+     * @var string|null
+     */
     private $mergedSchema;
 
     /**

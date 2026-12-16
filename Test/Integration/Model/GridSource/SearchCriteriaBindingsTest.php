@@ -331,6 +331,9 @@ class SearchCriteriaBindingsTest extends TestCase
                 'field'    => $field,
                 'method'   => __CLASS__ . 'Class::getTestMethodValue',
                 'param'    => new class() {
+                    /**
+                     * @var string
+                     */
                     public $prop = 'fine :)';
                 },
                 'property' => 'prop',

@@ -31,6 +31,9 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
      */
     private $moduleDirReader;
 
+    /**
+     * @var array
+     */
     private $idAttributes = [
         '/grid/source/defaultSearchCriteriaBindings/field' => 'name',
         '/grid/source/processors/processor' => 'class',

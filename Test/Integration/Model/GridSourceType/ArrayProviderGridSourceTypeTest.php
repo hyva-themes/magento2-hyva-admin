@@ -279,8 +279,17 @@ class ArrayProviderGridSourceTypeTest extends TestCase
         $testGridData = [['id' => 1], ['id' => 2]];
 
         $processor = new class() implements HyvaGridSourceProcessorInterface {
+            /**
+             * @var array
+             */
             public $beforeLoadCriteria = [];
+            /**
+             * @var array
+             */
             public $afterLoadCriteria = [];
+            /**
+             * @var array
+             */
             public $afterLoadRecords = [];
 
             public function beforeLoad($source, SearchCriteriaInterface $searchCriteria, string $gridName): void
@@ -311,6 +320,9 @@ class ArrayProviderGridSourceTypeTest extends TestCase
     public function testReflectsColumnsAddedByProcessorsOnFirstRowOnlyOnce(): void
     {
         $processor = new class() implements HyvaGridSourceProcessorInterface {
+            /**
+             * @var int
+             */
             public $afterLoadCount = 0;
 
             public function beforeLoad($source, SearchCriteriaInterface $searchCriteria, string $gridName): void

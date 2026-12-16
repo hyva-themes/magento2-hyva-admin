@@ -16,6 +16,9 @@ use function array_merge as merge;
 
 class FormLoadEntity
 {
+    /**
+     * @var mixed
+     */
     private $value;
 
     /**

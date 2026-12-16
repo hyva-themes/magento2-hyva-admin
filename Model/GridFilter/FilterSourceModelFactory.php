@@ -31,6 +31,9 @@ class FilterSourceModelFactory
     {
         $sourceModel = $this->instantiate($sourceModelType);
         return new class($sourceModel) implements OptionSourceInterface {
+            /**
+             * @var object
+             */
             private $sourceModel;
 
             /**

@@ -6,8 +6,14 @@ use Hyva\Admin\Api\HyvaGridArrayProviderInterface;
 
 class TestingGridDataProvider implements HyvaGridArrayProviderInterface
 {
+    /**
+     * @var array
+     */
     private static $testGridData = [];
 
+    /**
+     * @var int
+     */
     private static $loadCount = 0;
 
     public static function withArray(array $testGridData): string

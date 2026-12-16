@@ -27,6 +27,9 @@ use PHPUnit\Framework\TestCase;
  */
 class ExportTypesTest extends TestCase
 {
+    /**
+     * @var array
+     */
     private $testFilesToRemove = [];
 
     /**

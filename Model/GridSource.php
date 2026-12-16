@@ -28,6 +28,9 @@ class GridSource implements HyvaGridSourceInterface
      */
     private $rawGridData;
 
+    /**
+     * @var string
+     */
     private $rawGridDataSearchCriteriaHash = '';
 
     /**

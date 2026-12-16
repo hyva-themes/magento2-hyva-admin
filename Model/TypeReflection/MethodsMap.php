@@ -34,8 +34,14 @@ class MethodsMap
      */
     private $fieldNamer;
 
+    /**
+     * @var array
+     */
     private $memoizedMethodMaps = [];
 
+    /**
+     * @var array
+     */
     private $memoizedParameterTypes = [];
 
     /**

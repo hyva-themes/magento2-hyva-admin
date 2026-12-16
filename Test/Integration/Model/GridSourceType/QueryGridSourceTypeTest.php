@@ -28,6 +28,9 @@ use function array_values as values;
  */
 class QueryGridSourceTypeTest extends TestCase
 {
+    /**
+     * @var array
+     */
     private $fixtureTables = [];
 
     /**

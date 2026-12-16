@@ -4,6 +4,9 @@ namespace Hyva\Admin\Model\GridSourceType;
 
 class SourceTypeClassLocator
 {
+    /**
+     * @var array
+     */
     private $typeToGridSourceClassMap = [
         'repository' => RepositoryGridSourceType::class,
         'collection' => CollectionGridSourceType::class,

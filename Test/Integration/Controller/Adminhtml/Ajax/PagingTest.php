@@ -20,8 +20,14 @@ use Magento\TestFramework\TestCase\AbstractBackendController;
  */
 class PagingTest extends AbstractBackendController
 {
+    /**
+     * @var string
+     */
     protected $resource = 'Magento_Backend::admin';
 
+    /**
+     * @var string
+     */
     protected $uri = 'backend/hyva-admin/ajax/paging/gridName/' . TestingGridConfig::GRID;
 
     protected function setUp(): void

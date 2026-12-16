@@ -97,8 +97,14 @@ class RepositorySourceFactory
         $repo   = $this->objectManager->create($class);
 
         return new class($repo, $method) implements RepositoryGetListInterface {
+            /**
+             * @var object
+             */
             private $repo;
 
+            /**
+             * @var string
+             */
             private $method;
 
             /**

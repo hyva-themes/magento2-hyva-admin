@@ -94,6 +94,9 @@ class HyvaFormDefinitionTest extends TestCase
 
         $stubFormConfigReader = new class($sectionsConfig) implements HyvaFormConfigReaderInterface {
 
+            /**
+             * @var array
+             */
             private $sectionsConfig;
 
             public function __construct(array $sectionsConfig)
