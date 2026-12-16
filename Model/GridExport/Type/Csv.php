@@ -66,5 +66,4 @@ class Csv extends AbstractExportType
 
         return "'" . $value;
     }
-
 }

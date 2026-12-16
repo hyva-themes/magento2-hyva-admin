@@ -66,5 +66,4 @@ class Xml extends AbstractExportType
             return $column->getTextValue();
         }, $row->getCells());
     }
-
 }

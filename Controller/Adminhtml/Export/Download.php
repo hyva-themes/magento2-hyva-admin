@@ -91,5 +91,4 @@ class Download extends Action implements HttpGetActionInterface
         );
         return $response;
     }
-
 }

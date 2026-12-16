@@ -8,5 +8,4 @@ class GridDefinitionConfigFiles extends DefinitionConfigFiles
     {
         parent::__construct($hyvaConfigDirs);
     }
-
 }

@@ -49,5 +49,4 @@ class SourceTypeLocatorTest extends TestCase
             ],
         ];
     }
-
 }

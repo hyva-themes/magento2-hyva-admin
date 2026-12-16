@@ -89,5 +89,4 @@ class FormStructureBuilder
             return pick($section['groups'] ?? [], 'id');
         }, $sectionsConfig)));
     }
-
 }

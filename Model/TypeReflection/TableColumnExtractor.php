@@ -57,5 +57,4 @@ class TableColumnExtractor
         }
         return null;
     }
-
 }
