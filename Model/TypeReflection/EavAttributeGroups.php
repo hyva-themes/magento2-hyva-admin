@@ -62,7 +62,8 @@ class EavAttributeGroups
                            ->joinLeft(
                                ['eea' => $entityAttributeTable],
                                'ea.attribute_id = eea.attribute_id',
-                               ['attribute_sort_order' => 'eea.sort_order'])
+                               ['attribute_sort_order' => 'eea.sort_order']
+                           )
                            ->joinInner(
                                ['eag' => $eavAttributeGroupTable],
                                'eea.attribute_group_id = eag.attribute_group_id',
@@ -70,7 +71,8 @@ class EavAttributeGroups
                                    'group_name'       => 'eag.attribute_group_name',
                                    'group_code'       => 'eag.attribute_group_code',
                                    'group_sort_order' => 'eag.sort_order',
-                               ])
+                               ]
+                           )
                            ->where('eea.attribute_set_id=?', $attributeSetId)
                            ->order('group_sort_order')
                            ->order('eea.attribute_group_id')

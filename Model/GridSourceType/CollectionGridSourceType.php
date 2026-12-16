@@ -226,7 +226,8 @@ class CollectionGridSourceType implements GridSourceTypeInterface
                 }
                 return $collection;
             },
-            $this->gridSourceCollectionFactory->create($this->getCollectionConfig()));
+            $this->gridSourceCollectionFactory->create($this->getCollectionConfig())
+        );
     }
 
     private function isTypeReflectionField(string $key): bool

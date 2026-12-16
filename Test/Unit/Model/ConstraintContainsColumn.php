@@ -59,7 +59,8 @@ class ConstraintContainsColumn extends Constraint
         $actual = $this->findActualColumnByKey($other->getKey());
         return $actual
             ? sprintf(
-                "column '%s' properties match expected\n%s\nActual %s", $other->getKey(),
+                "column '%s' properties match expected\n%s\nActual %s",
+                $other->getKey(),
                 $this->exporter()->export($other->toArray()),
                 $this->exporter()->export($actual->toArray())
             )

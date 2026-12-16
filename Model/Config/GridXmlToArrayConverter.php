@@ -606,7 +606,7 @@ class GridXmlToArrayConverter
             XmlToArray::getAttributeConfig($exportElement, 'enabled'),
             XmlToArray::getAttributeConfig($exportElement, 'class'),
             XmlToArray::getAttributeConfig($exportElement, 'sortOrder')
-        // refactor: add class attribute as it is defined in xsd
+            // refactor: add class attribute as it is defined in xsd
         ));
     }
 

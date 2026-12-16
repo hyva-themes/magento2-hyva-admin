@@ -54,8 +54,10 @@ class ExtensionAttributeTypeExtractor
     public function getExtensionAttributeType(string $type, string $key): string
     {
         $extensionAttributesType = $this->forType($type);
-        $returnType              = $this->getMethodReturnType($extensionAttributesType,
-            $this->getMethodNameForKey($key));
+        $returnType              = $this->getMethodReturnType(
+            $extensionAttributesType,
+            $this->getMethodNameForKey($key)
+        );
         return substr($returnType, -2) === '[]'
             ? 'array'
             : $returnType;

@@ -175,7 +175,8 @@ class FormSource
             throw new \RuntimeException(sprintf(
                 'No %s method specified on form "%s"',
                 $methodPurpose,
-                $this->formName));
+                $this->formName
+            ));
         }
         [$type, $method] = $this->splitTypeAndMethod($typeAndMethod, $methodPurpose);
         if (!method_exists($type, $method)) {
