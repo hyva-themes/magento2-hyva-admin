@@ -30,7 +30,7 @@ use PHPUnit\Framework\TestCase;
  */
 class CollectionGridSourceTypeTest extends TestCase
 {
-    const TEST_FIELD = [
+    public const TEST_FIELD = [
         'table' => 'sales_order',
         'name'  => 'test_field_foo',
     ];

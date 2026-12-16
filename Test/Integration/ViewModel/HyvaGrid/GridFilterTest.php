@@ -19,7 +19,7 @@ use function array_merge as merge;
  */
 class GridFilterTest extends TestCase
 {
-    const TEST_GRID = 'test-grid';
+    public const TEST_GRID = 'test-grid';
 
     private function createFilter(array $filterArguments, array $columnArguments = []): GridFilter
     {

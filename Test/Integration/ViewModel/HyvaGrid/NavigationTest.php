@@ -27,7 +27,7 @@ use PHPUnit\Framework\TestCase;
  */
 class NavigationTest extends TestCase
 {
-    const TEST_GRID = 'test-grid';
+    public const TEST_GRID = 'test-grid';
 
     private function createArrayGridSource(array $gridData): HyvaGridSourceInterface
     {
