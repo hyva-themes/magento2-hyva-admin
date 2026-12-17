@@ -7,6 +7,7 @@
 $escaper = $escaper ?? $block;
 
 $value = $filter->getValue();
+$isNo  = isset($value) && !$value && $value !== '';
 
 ?>
 <select name="<?= $escaper->escapeHtmlAttr($filter->getInputName()) ?>"
@@ -16,6 +17,5 @@ $value = $filter->getValue();
 >
     <option value=""> </option>
     <option value="1"<?= isset($value) && $value ? ' selected' : '' ?>><?= $escaper->escapeHtml(__('Yes')) ?></option>
-    <option value="0"<?= isset($value) && !$value && $value !== '' ? ' selected' : '' ?>
-    ><?= $escaper->escapeHtml(__('No')) ?></option>
+    <option value="0"<?= $isNo ? ' selected' : '' ?>><?= $escaper->escapeHtml(__('No')) ?></option>
 </select>
