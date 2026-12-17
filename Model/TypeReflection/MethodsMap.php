@@ -446,7 +446,8 @@ class MethodsMap
         /** @var ParameterReflection $parameter */
         $parameter = values(filter($method->getParameters(), $isMatchingParameter))[0] ?? null;
         return $parameter
-            ? ($this->detectParameterType($parameter) ?? $this->reflectParamType($parent ?: null, $methodName, $paramName))
+            ? ($this->detectParameterType($parameter)
+                ?? $this->reflectParamType($parent ?: null, $methodName, $paramName))
             : null;
     }
 

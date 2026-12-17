@@ -70,7 +70,10 @@ class HyvaGridSourceFactory
         $andOr = $gridSourceConfiguration['defaultSearchCriteriaBindings']['combineConditionsWith'] ?? null;
         $searchCriteriaBindings     = $this->objectManager->create(
             SearchCriteriaBindings::class,
-            filter(merge(['bindingsConfig' => $defaultBindingsConfig, 'combineConditionsWith' => $andOr], $sharedConstructorArguments))
+            filter(merge(
+                ['bindingsConfig' => $defaultBindingsConfig, 'combineConditionsWith' => $andOr],
+                $sharedConstructorArguments
+            ))
         );
 
         $dependencies = ['gridSourceType' => $gridSourceType, 'searchCriteriaBindings' => $searchCriteriaBindings];

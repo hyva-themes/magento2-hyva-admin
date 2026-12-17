@@ -246,7 +246,10 @@ class ArrayProviderGridSourceTypeTest extends TestCase
         $sut->getColumnKeys();
         $rawDataContainer = $sut->fetchData($searchCriteria);
 
-        $this->assertSame([['id' => 3, 'type' => 'x'], ['id' => 1, 'type' => 'x']], $sut->extractRecords($rawDataContainer));
+        $this->assertSame(
+            [['id' => 3, 'type' => 'x'], ['id' => 1, 'type' => 'x']],
+            $sut->extractRecords($rawDataContainer)
+        );
         $this->assertSame(2, $sut->extractTotalRowCount($rawDataContainer));
     }
 

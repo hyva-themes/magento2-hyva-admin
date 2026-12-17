@@ -106,7 +106,11 @@ class SearchCriteriaBindings
     private function applyAsAlternatives(SearchCriteriaInterface $searchCriteria): SearchCriteriaInterface
     {
         $filterGroups   = $searchCriteria->getFilterGroups();
-        $filterGroups[] = reduce($this->bindingsConfig, [$this, 'applyBindingUsingOr'], $this->filterGroupBuilder)->create();
+        $filterGroups[] = reduce(
+            $this->bindingsConfig,
+            [$this, 'applyBindingUsingOr'],
+            $this->filterGroupBuilder
+        )->create();
 
         return $searchCriteria->setFilterGroups($filterGroups);
     }

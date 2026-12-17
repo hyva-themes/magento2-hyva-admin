@@ -56,7 +56,8 @@ class MethodValueBindings
      */
     private function resolveBindMethod(array $binding)
     {
-        $typeAndMethod = $binding['method'] ?? (isset($binding['requestParam']) ? RequestInterface::class . '::getParam' : null);
+        $typeAndMethod = $binding['method']
+            ?? (isset($binding['requestParam']) ? RequestInterface::class . '::getParam' : null);
 
         [$type, $method] = $this->splitTypeAndMethod($typeAndMethod, $binding['field'] ?? '- not specified -');
 

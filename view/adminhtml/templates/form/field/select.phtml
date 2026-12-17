@@ -10,6 +10,7 @@ $escaper = $escaper ?? $block;
 <select id="<?= $escaper->escapeHtmlAttr($field->getName()) ?>"
         form="<?= $escaper->escapeHtmlAttr($field->getFormName()) ?>">
     <?php foreach ($field->getOptions() as $option): ?>
-    <option value="<?= $escaper->escapeHtmlAttr($option->getValue()) ?>"><?= $escaper->escapeHtml($option->getLabel()) ?></option>
+    <option value="<?= $escaper->escapeHtmlAttr($option->getValue()) ?>"
+    ><?= $escaper->escapeHtml($option->getLabel()) ?></option>
     <?php endforeach; ?>
 </select>

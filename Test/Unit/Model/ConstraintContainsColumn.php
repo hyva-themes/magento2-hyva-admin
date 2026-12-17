@@ -44,9 +44,10 @@ class ConstraintContainsColumn extends Constraint
 
     private function findActualColumnByKey(string $key): ?ColumnDefinitionInterface
     {
-        return values(filter($this->actualColumns, function (ColumnDefinitionInterface $columnDefinition) use ($key): bool {
-                return $columnDefinition->getKey() === $key;
-        }))[0] ?? null;
+        $hasKey = function (ColumnDefinitionInterface $columnDefinition) use ($key): bool {
+            return $columnDefinition->getKey() === $key;
+        };
+        return values(filter($this->actualColumns, $hasKey))[0] ?? null;
     }
 
     public function toString(): string

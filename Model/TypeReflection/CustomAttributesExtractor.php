@@ -327,7 +327,9 @@ class CustomAttributesExtractor
     public function getAttributeGroup($value, string $code): ?string
     {
         $attributeSetId = $this->extractAttributeSetId($value);
-        $groups         = $attributeSetId ? $this->eavAttributeGroups->getAttributeToGroupCodeMapForSet($attributeSetId) : null;
+        $groups         = $attributeSetId
+            ? $this->eavAttributeGroups->getAttributeToGroupCodeMapForSet($attributeSetId)
+            : null;
         return $attributeSetId
             ? $this->eavAttributeGroups->getAttributeToGroupCodeMapForSet($attributeSetId)[$code] ?? null
             : null;

@@ -36,7 +36,10 @@ class SourceTypeLocatorTest extends TestCase
     public static function sourceTypeProvider(): array
     {
         return [
-            'repo'                  => [['repositoryListMethod' => 'FooRepositoryInterface'], RepositoryGridSourceType::class],
+            'repo'                  => [
+                ['repositoryListMethod' => 'FooRepositoryInterface'],
+                RepositoryGridSourceType::class,
+            ],
             'collection'            => [['collection' => 'BarCollection'], CollectionGridSourceType::class],
             'query'                 => [['query' => []], QueryGridSourceType::class],
             'array'                 => [
