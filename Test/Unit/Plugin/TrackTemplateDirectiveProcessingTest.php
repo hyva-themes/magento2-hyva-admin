@@ -47,7 +47,7 @@ class TrackTemplateDirectiveProcessingTest extends TestCase
 
         try {
             $plugin->aroundFilter($this->createStub(TemplateFilter::class), function () {
-                throw new \RuntimeException('test');
+                $this->failFiltering();
             }, 'value');
             $this->fail('Expected exception');
         } catch (\RuntimeException $exception) {
@@ -55,5 +55,10 @@ class TrackTemplateDirectiveProcessingTest extends TestCase
         }
 
         $this->assertFalse($state->isProcessingDirectives());
+    }
+
+    private function failFiltering(): void
+    {
+        throw new \RuntimeException('test');
     }
 }
