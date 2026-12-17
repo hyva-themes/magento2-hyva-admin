@@ -4,17 +4,31 @@ namespace Hyva\Admin\ViewModel\HyvaGrid;
 
 interface CellInterface
 {
+    /**
+     * Get html
+     */
     public function getHtml(): string;
 
+    /**
+     * Get column definition
+     */
     public function getColumnDefinition(): ColumnDefinitionInterface;
 
     /**
+     * Get raw value
+     *
      * @return mixed
      */
     public function getRawValue();
 
+    /**
+     * Get text value
+     */
     public function getTextValue(): string;
 
+    /**
+     * Is visible
+     */
     public function isVisible(): bool;
 
     /**

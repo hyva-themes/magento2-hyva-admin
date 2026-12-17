@@ -32,7 +32,7 @@ class ConstraintContainsColumn extends Constraint
         return false;
     }
 
-    final protected function hasColumnWithKey(string $key): bool
+    protected function hasColumnWithKey(string $key): bool
     {
         foreach ($this->actualColumns as $actual) {
             if ($actual->getKey() === $key) {
@@ -44,9 +44,10 @@ class ConstraintContainsColumn extends Constraint
 
     private function findActualColumnByKey(string $key): ?ColumnDefinitionInterface
     {
-        return values(filter($this->actualColumns, function (ColumnDefinitionInterface $columnDefinition) use ($key): bool {
-                return $columnDefinition->getKey() === $key;
-            }))[0] ?? null;
+        $hasKey = function (ColumnDefinitionInterface $columnDefinition) use ($key): bool {
+            return $columnDefinition->getKey() === $key;
+        };
+        return values(filter($this->actualColumns, $hasKey))[0] ?? null;
     }
 
     public function toString(): string
@@ -59,7 +60,8 @@ class ConstraintContainsColumn extends Constraint
         $actual = $this->findActualColumnByKey($other->getKey());
         return $actual
             ? sprintf(
-                "column '%s' properties match expected\n%s\nActual %s", $other->getKey(),
+                "column '%s' properties match expected\n%s\nActual %s",
+                $other->getKey(),
                 $this->exporter()->export($other->toArray()),
                 $this->exporter()->export($actual->toArray())
             )

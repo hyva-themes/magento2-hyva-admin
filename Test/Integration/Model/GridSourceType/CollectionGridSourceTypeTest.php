@@ -30,7 +30,7 @@ use PHPUnit\Framework\TestCase;
  */
 class CollectionGridSourceTypeTest extends TestCase
 {
-    const TEST_FIELD = [
+    public const TEST_FIELD = [
         'table' => 'sales_order',
         'name'  => 'test_field_foo',
     ];
@@ -42,8 +42,7 @@ class CollectionGridSourceTypeTest extends TestCase
     public static function removeFixtureColumn()
     {
         $db = ObjectManager::getInstance()->get(ResourceConnection::class)->getConnection();
-        if (
-            0 === $db->getTransactionLevel() &&
+        if (0 === $db->getTransactionLevel() &&
             $db->tableColumnExists(self::TEST_FIELD['table'], self::TEST_FIELD['name'])
         ) {
             $db->dropColumn(self::TEST_FIELD['table'], self::TEST_FIELD['name']);
@@ -260,6 +259,9 @@ class CollectionGridSourceTypeTest extends TestCase
 
         $processor = new class($spy) implements HyvaGridSourceProcessorInterface {
 
+            /**
+             * @var \stdClass
+             */
             private $spy;
 
             public function __construct(\stdClass $spy)

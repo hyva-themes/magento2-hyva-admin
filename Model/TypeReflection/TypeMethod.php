@@ -33,6 +33,14 @@ class TypeMethod
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param MethodValueBindings $methodValueBindings
+     * @param MethodsMap $methodsMap
+     * @param MagentoOrmReflection $magentoOrmReflection
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(
         MethodValueBindings $methodValueBindings,
         MethodsMap $methodsMap,
@@ -82,6 +90,13 @@ class TypeMethod
         }
     }
 
+    /**
+     * Get default value
+     *
+     * @param string $type
+     * @param string $method
+     * @param string $parameter
+     */
     private function getDefaultValue(string $type, string $method, string $parameter)
     {
         return $this->methodsMap->parameterHasDefaultValue($type, $method, $parameter)
@@ -89,11 +104,22 @@ class TypeMethod
             : null;
     }
 
+    /**
+     * Is resource model load method
+     *
+     * @param string $type
+     * @param string $method
+     */
     private function isResourceModelLoadMethod(string $type, string $method): bool
     {
         return $method === 'load' && $this->magentoOrmReflection->extendsAbstractResourceModel($type);
     }
 
+    /**
+     * Create orm model instance for resource mode
+     *
+     * @param string $type
+     */
     private function createOrmModelInstanceForResourceMode(string $type): ?AbstractModel
     {
         $modelClass = str_replace('\Model\ResourceModel\\', '\Model\\', $type);
@@ -102,6 +128,11 @@ class TypeMethod
             : null;
     }
 
+    /**
+     * Split
+     *
+     * @param string $typeAndMethod
+     */
     public static function split(string $typeAndMethod): array
     {
         if (!$typeAndMethod || !preg_match('/^.+::.+$/', $typeAndMethod)) {

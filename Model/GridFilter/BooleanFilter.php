@@ -22,6 +22,12 @@ class BooleanFilter implements ColumnDefinitionMatchingFilterInterface
      */
     private $filterBuilder;
 
+    /**
+     * Initialize the instance
+     *
+     * @param LayoutInterface $layout
+     * @param FilterBuilder $filterBuilder
+     */
     public function __construct(
         LayoutInterface $layout,
         FilterBuilder $filterBuilder
@@ -30,11 +36,17 @@ class BooleanFilter implements ColumnDefinitionMatchingFilterInterface
         $this->filterBuilder = $filterBuilder;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isMatchingFilter(GridFilterInterface $filter): bool
     {
         return $filter->getColumnDefinition()->getType() === BooleanDataType::TYPE_BOOL;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRenderer(ColumnDefinitionInterface $columnDefinition): Template
     {
         /** @var Template $templateBlock */
@@ -44,6 +56,9 @@ class BooleanFilter implements ColumnDefinitionMatchingFilterInterface
         return $templateBlock;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function apply(
         SearchCriteriaBuilder $searchCriteriaBuilder,
         GridFilterInterface $gridFilter,
@@ -68,6 +83,11 @@ class BooleanFilter implements ColumnDefinitionMatchingFilterInterface
         }
     }
 
+    /**
+     * Is value
+     *
+     * @param mixed $value
+     */
     private function isValue($value): bool
     {
         return isset($value) && '' !== $value;

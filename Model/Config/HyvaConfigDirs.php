@@ -34,6 +34,14 @@ abstract class HyvaConfigDirs
      */
     private $configDirName;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ModuleListInterface $moduleList
+     * @param ComponentRegistrarInterface $componentRegistrar
+     * @param AppState $appState
+     * @param string $configDirName
+     */
     public function __construct(
         ModuleListInterface $moduleList,
         ComponentRegistrarInterface $componentRegistrar,
@@ -46,6 +54,11 @@ abstract class HyvaConfigDirs
         $this->configDirName      = $configDirName;
     }
 
+    /**
+     * Module dir
+     *
+     * @param string $module
+     */
     private function moduleDir(string $module): string
     {
         // The component registrar might be asked for a module that is enabled in app/etc/config.php
@@ -54,11 +67,17 @@ abstract class HyvaConfigDirs
         return (string) $this->componentRegistrar->getPath(ComponentRegistrar::MODULE, $module);
     }
 
+    /**
+     * Get active modules
+     */
     private function getActiveModules(): array
     {
         return $this->moduleList->getNames();
     }
 
+    /**
+     * List
+     */
     public function list(): array
     {
         $potentialHyvaGridDirs = merge(...map([$this, 'getHyvaConfigDirNames'], $this->getActiveModules()));
@@ -66,6 +85,11 @@ abstract class HyvaConfigDirs
         return values(filter($potentialHyvaGridDirs, 'is_dir'));
     }
 
+    /**
+     * Get hyva config dir names
+     *
+     * @param string $module
+     */
     private function getHyvaConfigDirNames(string $module): array
     {
         $areaDirs              = ['base', $this->appState->getAreaCode()];

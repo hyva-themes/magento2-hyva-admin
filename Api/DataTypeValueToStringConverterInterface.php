@@ -4,9 +4,20 @@ namespace Hyva\Admin\Api;
 
 interface DataTypeValueToStringConverterInterface
 {
-    const UNLIMITED_RECURSION = -1;
+    public const UNLIMITED_RECURSION = -1;
 
+    /**
+     * To string
+     *
+     * @param mixed $value
+     */
     public function toString($value): ?string;
 
+    /**
+     * To html recursive
+     *
+     * @param mixed $value
+     * @param mixed $maxRecursionDepth
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string;
 }

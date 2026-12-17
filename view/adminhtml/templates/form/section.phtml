@@ -11,7 +11,7 @@ $escaper = $escaper ?? $block;
     <?php foreach ($section->getGroups() as $group): ?>
         <?php if ($group->hasLabel()): ?>
             <!-- When it grows this up is supposed to render as a collapsable field group -->
-            <div class="group-<?= $group->getId() ?>">
+            <div class="group-<?= $escaper->escapeHtmlAttr($group->getId()) ?>">
                 <?= $escaper->escapeHtml($group->getLabel()) ?>
             </div>
         <?php endif; ?>

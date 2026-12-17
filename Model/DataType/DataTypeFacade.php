@@ -24,6 +24,13 @@ class DataTypeFacade implements TypeGuesser, DataTypeToStringConverterLocatorInt
      */
     private $dataTypeValueToStringConverterFactory;
 
+    /**
+     * Initialize the instance
+     *
+     * @param array $dataTypeClassMap
+     * @param DataTypeGuesserFactory $dataTypeGuesserFactory
+     * @param DataTypeValueToStringConverterFactory $dataTypeValueToStringConverterFactory
+     */
     public function __construct(
         array $dataTypeClassMap,
         DataTypeGuesserFactory $dataTypeGuesserFactory,
@@ -34,6 +41,9 @@ class DataTypeFacade implements TypeGuesser, DataTypeToStringConverterLocatorInt
         $this->dataTypeValueToStringConverterFactory = $dataTypeValueToStringConverterFactory;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return reduce($this->dataTypeClassMap, function (?string $type, string $class) use ($value): ?string {
@@ -41,6 +51,12 @@ class DataTypeFacade implements TypeGuesser, DataTypeToStringConverterLocatorInt
         }, null);
     }
 
+    /**
+     * Class and value to type code
+     *
+     * @param string $class
+     * @param mixed $value
+     */
     private function classAndValueToTypeCode(string $class, $value): ?string
     {
         $dataTypeGuesser = $this->dataTypeGuesserFactory->get($class);
@@ -49,6 +65,9 @@ class DataTypeFacade implements TypeGuesser, DataTypeToStringConverterLocatorInt
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return reduce($this->dataTypeClassMap, function (?string $typeCode, string $class) use ($type): ?string {
@@ -56,6 +75,12 @@ class DataTypeFacade implements TypeGuesser, DataTypeToStringConverterLocatorInt
         }, null);
     }
 
+    /**
+     * Class and type to type code
+     *
+     * @param string $class
+     * @param string $type
+     */
     private function classAndTypeToTypeCode(string $class, string $type): ?string
     {
         $dataTypeGuesser = $this->dataTypeGuesserFactory->get($class);
@@ -64,6 +89,9 @@ class DataTypeFacade implements TypeGuesser, DataTypeToStringConverterLocatorInt
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function forTypeCode(string $typeCode): ?DataTypeValueToStringConverterInterface
     {
         return isset($this->dataTypeClassMap[$typeCode])

@@ -12,11 +12,21 @@ class DataTypeValueToStringConverterFactory
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(ObjectManagerInterface $objectManager)
     {
         $this->objectManager = $objectManager;
     }
 
+    /**
+     * Get
+     *
+     * @param string $class
+     */
     public function get(string $class): DataTypeValueToStringConverterInterface
     {
         return $this->objectManager->get($class);

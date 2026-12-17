@@ -10,7 +10,7 @@ use Magento\Framework\View\Element\Template;
 
 class StubTestFilterType implements HyvaGridFilterTypeInterface
 {
-    const STUB_OUTPUT = 'This is the output of the dummy filter type';
+    public const STUB_OUTPUT = 'This is the output of the dummy filter type';
 
     public function getRenderer(ColumnDefinitionInterface $columnDefinition): Template
     {

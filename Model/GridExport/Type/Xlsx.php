@@ -33,6 +33,13 @@ class Xlsx extends AbstractExportType
      */
     private $fileSystem;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Filesystem $filesystem
+     * @param HyvaGridExportInterface $grid
+     * @param string $fileName
+     */
     public function __construct(
         Filesystem $filesystem,
         HyvaGridExportInterface $grid,
@@ -44,6 +51,9 @@ class Xlsx extends AbstractExportType
         $this->fileSystem = $filesystem;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function createFileToDownload(): void
     {
         $filename = $this->getFileName();
@@ -67,12 +77,16 @@ class Xlsx extends AbstractExportType
         }
     }
 
+    /**
+     * Get workbook xml
+     */
     private function getWorkbookXml(): string
     {
         // refactor: heredoc?
         return sprintf(
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-			<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+			<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+				xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
 			<sheets>
 				<sheet name="Data" sheetId="1" r:id="rId1" />
 			</sheets>
@@ -80,6 +94,9 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get content types xml
+     */
     private function getContentTypesXml(): string
     {
         // refactor: heredoc?
@@ -88,15 +105,23 @@ class Xlsx extends AbstractExportType
 			<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
 				<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
 				<Default Extension="xml" ContentType="application/xml"/>
-				<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
-				<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-				<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
-				<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
-				<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
+				<Override PartName="/xl/workbook.xml"
+					ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+				<Override PartName="/xl/worksheets/sheet1.xml"
+					ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+				<Override PartName="/xl/sharedStrings.xml"
+					ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
+				<Override PartName="/docProps/core.xml"
+					ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+				<Override PartName="/docProps/app.xml"
+					ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
 			</Types>'
         );
     }
 
+    /**
+     * Get shared strings xml
+     */
     private function getSharedStringsXml(): string
     {
         $sharedStrings = map(function (string $string) {
@@ -117,34 +142,53 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get workbook rels xml
+     */
     private function getWorkbookRelsXml(): string
     {
         // refactor: heredoc?
         return sprintf(
             '<?xml version="1.0" encoding="UTF-8"?>
 			<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-				<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
-				<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>
+				<Relationship Id="rId1"
+					Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
+					Target="worksheets/sheet1.xml"/>
+				<Relationship Id="rId4"
+					Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings"
+					Target="sharedStrings.xml"/>
 			</Relationships>'
         );
     }
 
+    /**
+     * Get app xml
+     */
     private function getAppXml(): string
     {
         // refactor: heredoc?
         return sprintf(
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-			<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
+			<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"
+				xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
 				<Application>Microsoft Excel</Application>
 			</Properties>'
         );
     }
 
+    /**
+     * Get core xml
+     */
     private function getCoreXml(): string
     {
         return sprintf(
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-			<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+			<cp:coreProperties
+				xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
+				xmlns:dc="http://purl.org/dc/elements/1.1/"
+				xmlns:dcterms="http://purl.org/dc/terms/"
+				xmlns:dcmitype="http://purl.org/dc/dcmitype/"
+				xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 				<dcterms:created xsi:type="dcterms:W3CDTF">%s</dcterms:created>
 				<dc:creator>Preseto</dc:creator>
 			</cp:coreProperties>',
@@ -152,19 +196,31 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get rels xml
+     */
     private function getRelsXml(): string
     {
         // refactor: heredoc?
         return sprintf(
             '<?xml version="1.0" encoding="UTF-8"?>
 			<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-				<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
-				<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
-				<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
+				<Relationship Id="rId1"
+					Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
+					Target="xl/workbook.xml"/>
+				<Relationship Id="rId2"
+					Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties"
+					Target="docProps/core.xml"/>
+				<Relationship Id="rId3"
+					Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties"
+					Target="docProps/app.xml"/>
 			</Relationships>'
         );
     }
 
+    /**
+     * Get sheet
+     */
     private function getSheet(): string
     {
         $rows[] = $this->buildRow(values($this->getHeaderData()), 0);
@@ -178,7 +234,8 @@ class Xlsx extends AbstractExportType
 
         return sprintf(
             '<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-			<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+			<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+				xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
 				<sheetData>
 					%s
 				</sheetData>
@@ -187,6 +244,11 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Get shared string no
+     *
+     * @param string $string
+     */
     public function getSharedStringNo(string $string): int
     {
         static $stringPos = [];
@@ -200,14 +262,26 @@ class Xlsx extends AbstractExportType
         return $stringPos[$string];
     }
 
+    /**
+     * Get cell name
+     *
+     * @param int $rowNumber
+     * @param int $columnNumber
+     */
     public function getCellName(int $rowNumber, int $columnNumber): string
     {
-        for ($n = $columnNumber, $r = ''; $n >= 0; $n = intval($n / 26) - 1) {
+        for ($n = $columnNumber, $r = ''; $n >= 0; $n = (int) ($n / 26) - 1) {
             $r = chr($n % 26 + 0x41) . $r;
         }
         return $r . ($rowNumber + 1);
     }
 
+    /**
+     * Build row
+     *
+     * @param array $row
+     * @param int $rowNumber
+     */
     private function buildRow(array $row, int $rowNumber): string
     {
         $cells = [];
@@ -230,10 +304,15 @@ class Xlsx extends AbstractExportType
         );
     }
 
+    /**
+     * Validate zip extension installed
+     */
     private function validateZipExtensionInstalled(): void
     {
         if (!class_exists(\ZipArchive::class)) {
-            throw new \RuntimeException(sprintf('Unable to use Xlsx export type because the required PHP extension ext-zip is not installed.'));
+            throw new \RuntimeException(
+                'Unable to use Xlsx export type because the required PHP extension ext-zip is not installed.'
+            );
         }
     }
 }

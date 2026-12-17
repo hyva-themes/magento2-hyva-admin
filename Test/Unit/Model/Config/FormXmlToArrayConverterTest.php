@@ -197,7 +197,6 @@ EOXML;
     </section>
 </sections>
 EOXML;
-
     }
 
     private static function getSectionsExpected(): array

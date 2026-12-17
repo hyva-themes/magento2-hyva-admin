@@ -19,7 +19,6 @@ use PHPUnit\Framework\TestCase;
  * @method null getTestMethodAnnotationWithOnlyNullReturn()
  * @method void getTestMethodAnnotationWithVoidReturn()
  * @see The above method annotations are used in tests
- * @author Someone called Vinai
  */
 class MethodsMapTest extends TestCase
 {
@@ -132,7 +131,7 @@ class MethodsMapTest extends TestCase
         $class = Stub\StubWithUnionTypes::class;
 
         $this->assertContains($sut->getMethodReturnType($class, 'getIntOrString'), ['int', 'string']);
-        $this->assertSame(\ArrayObject::class, $sut->getMethodReturnType($class, 'getObjectOrFalse'));
+        $this->assertSame(\ArrayIterator::class, $sut->getMethodReturnType($class, 'getObjectOrFalse'));
         $this->assertSame('mixed[]', $sut->getMethodReturnType($class, 'getArrayOrNull'));
         $this->assertTrue($sut->isMethodValidGetter($class, 'getIntOrString'));
     }

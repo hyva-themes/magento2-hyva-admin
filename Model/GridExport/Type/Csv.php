@@ -25,6 +25,13 @@ class Csv extends AbstractExportType
      */
     private $filesystem;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Filesystem $filesystem
+     * @param HyvaGridExportInterface $grid
+     * @param string $fileName
+     */
     public function __construct(
         Filesystem $filesystem,
         HyvaGridExportInterface $grid,
@@ -34,6 +41,9 @@ class Csv extends AbstractExportType
         $this->filesystem = $filesystem;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function createFileToDownload(): void
     {
         $file      = $this->getFileName();
@@ -54,6 +64,8 @@ class Csv extends AbstractExportType
      * Prefix values that a spreadsheet app would evaluate as a formula with a single quote.
      *
      * Numbers like -5 or +1.5 are not formulas, so they are written unchanged.
+     *
+     * @param string $value
      */
     private function neutralizeFormula(string $value): string
     {
@@ -66,5 +78,4 @@ class Csv extends AbstractExportType
 
         return "'" . $value;
     }
-
 }

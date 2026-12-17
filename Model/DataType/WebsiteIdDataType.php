@@ -17,11 +17,19 @@ class WebsiteIdDataType implements DataTypeValueToStringConverterInterface
      */
     private $systemStore;
 
+    /**
+     * Initialize the instance
+     *
+     * @param SystemStore $systemStore
+     */
     public function __construct(SystemStore $systemStore)
     {
         $this->systemStore = $systemStore;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         $websiteIds = is_array($value) ? $value : [$value];
@@ -33,11 +41,17 @@ class WebsiteIdDataType implements DataTypeValueToStringConverterInterface
             }, $websiteIds));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);
     }
 
+    /**
+     * Get all websites label
+     */
     private function getAllWebsitesLabel(): string
     {
         return (string) __('All Websites');

@@ -22,5 +22,4 @@ class ConstraintNotContainsColumnWithKey extends ConstraintContainsColumn
     {
         return sprintf('column "%s" ', $other) . $this->toString();
     }
-
 }

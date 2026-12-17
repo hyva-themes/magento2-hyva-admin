@@ -28,6 +28,16 @@ abstract class BaseHyvaGrid extends Template
      */
     private $templateDirectiveState;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Template\Context $context
+     * @param string $gridTemplate
+     * @param HyvaGridInterfaceFactory $gridFactory
+     * @param array $data
+     * @param GridAuthorization|null $gridAuthorization
+     * @param TemplateDirectiveState|null $templateDirectiveState
+     */
     public function __construct(
         Template\Context $context,
         string $gridTemplate,
@@ -45,6 +55,7 @@ abstract class BaseHyvaGrid extends Template
 
     /**
      * Grids are never rendered through template directives like {{block}} or {{layout}} or in emulated areas.
+     *
      * Otherwise, admin users with access to email template previews, the CMS WYSIWYG editor or Page Builder could
      * render any grid, or have it recorded for the ajax paging and export endpoints.
      *
@@ -75,6 +86,9 @@ abstract class BaseHyvaGrid extends Template
         return $html;
     }
 
+    /**
+     * Get grid
+     */
     public function getGrid(): HyvaGridInterface
     {
         $gridName = $this->getSanitizedGridName();
@@ -86,11 +100,17 @@ abstract class BaseHyvaGrid extends Template
         return $this->gridFactory->create(['gridName' => $gridName]);
     }
 
+    /**
+     * Get sanitized grid name
+     */
     protected function getSanitizedGridName(): string
     {
         return str_replace(['/', '\\', '.'], '', $this->_getData('grid_name') ?? $this->getNameInLayout() ?? '');
     }
 
+    /**
+     * Is admin area
+     */
     private function isAdminArea(): bool
     {
         try {
@@ -102,6 +122,9 @@ abstract class BaseHyvaGrid extends Template
 
     // The dependencies are optional constructor arguments for backward compatibility with classes extending this block
 
+    /**
+     * Get grid authorization
+     */
     private function getGridAuthorization(): GridAuthorization
     {
         if (!$this->gridAuthorization) {
@@ -110,6 +133,9 @@ abstract class BaseHyvaGrid extends Template
         return $this->gridAuthorization;
     }
 
+    /**
+     * Get template directive state
+     */
     private function getTemplateDirectiveState(): TemplateDirectiveState
     {
         if (!$this->templateDirectiveState) {

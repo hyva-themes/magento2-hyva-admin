@@ -4,13 +4,17 @@ namespace Hyva\Admin\ViewModel\HyvaForm;
 
 class FormButton implements FormButtonInterface
 {
+    /**
+     * @inheritdoc
+     */
     public function getHtml(): string
     {
-
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getLabel(): string
     {
-
     }
 }

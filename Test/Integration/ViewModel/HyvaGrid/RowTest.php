@@ -2,12 +2,10 @@
 
 namespace Hyva\Admin\Test\Integration\ViewModel\HyvaGrid;
 
-use Hyva\Admin\ViewModel\HyvaGrid\CellInterfaceFactory;
-use Hyva\Admin\ViewModel\HyvaGrid\ColumnDefinition;
-use Hyva\Admin\ViewModel\HyvaGrid\ColumnDefinitionInterfaceFactory;
+use Hyva\Admin\ViewModel\HyvaGrid\CellInterface;
+use Hyva\Admin\ViewModel\HyvaGrid\ColumnDefinitionInterface;
 use Hyva\Admin\ViewModel\HyvaGrid\Row;
 use Hyva\Admin\ViewModel\HyvaGrid\RowInterface;
-use Hyva\Admin\ViewModel\HyvaGrid\RowInterfaceFactory;
 use Magento\TestFramework\ObjectManager;
 use PHPUnit\Framework\TestCase;
 
@@ -24,15 +22,17 @@ class RowTest extends TestCase
 
     public function testReturnsArrayWithCells(): void
     {
-        $columnDefinitionFactory = ObjectManager::getInstance()->create(ColumnDefinitionInterfaceFactory::class);
-        $cellFactory             = ObjectManager::getInstance()->create(CellInterfaceFactory::class);
-        $rowFactory              = ObjectManager::getInstance()->create(RowInterfaceFactory::class);
+        $objectManager = ObjectManager::getInstance();
 
-        /** @var ColumnDefinition $columnDefinition */
-        $columnDefinition = $columnDefinitionFactory->create(['key' => 'foo', 'isVisible' => true]);
-        $cells            = [$cellFactory->create(['value' => true, 'columnDefinition' => $columnDefinition])];
+        $columnDefinition = $objectManager->create(
+            ColumnDefinitionInterface::class,
+            ['key' => 'foo', 'isVisible' => true]
+        );
+        $cells = [
+            $objectManager->create(CellInterface::class, ['value' => true, 'columnDefinition' => $columnDefinition]),
+        ];
         /** @var RowInterface $row */
-        $row = $rowFactory->create(['cells' => $cells]);
+        $row = $objectManager->create(RowInterface::class, ['cells' => $cells]);
 
         $actualCells = $row->getCells();
         $this->assertCount(1, $actualCells);

@@ -14,11 +14,16 @@ use Magento\Framework\Api\SearchCriteriaInterface;
  */
 abstract class AbstractGridSourceProcessor implements HyvaGridSourceProcessorInterface
 {
+    /**
+     * @inheritdoc
+     */
     public function beforeLoad($source, SearchCriteriaInterface $searchCriteria, string $gridName): void
     {
-
     }
 
+    /**
+     * @inheritdoc
+     */
     public function afterLoad($rawResult, SearchCriteriaInterface $searchCriteria, string $gridName)
     {
         return $rawResult;

@@ -9,6 +9,11 @@ use function array_values as values;
 
 class FormXmlToArrayConverter
 {
+    /**
+     * Convert
+     *
+     * @param \DOMDocument $dom
+     */
     public function convert(\DOMDocument $dom): array
     {
         $root = XmlToArray::getRootElement($dom);
@@ -22,6 +27,11 @@ class FormXmlToArrayConverter
         ]);
     }
 
+    /**
+     * Convert method
+     *
+     * @param \DOMElement|null $methodElement
+     */
     private function convertMethod(?\DOMElement $methodElement): array
     {
         /*
@@ -51,6 +61,11 @@ class FormXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert bind arguments
+     *
+     * @param \DOMElement $parent
+     */
     private function convertBindArguments(\DOMElement $parent): ?array
     {
         $callback = function (\DOMElement $argumentElement): array {
@@ -72,6 +87,11 @@ class FormXmlToArrayConverter
             : null;
     }
 
+    /**
+     * Convert fields
+     *
+     * @param \DOMElement|null $fieldsElement
+     */
     private function convertFields(?\DOMElement $fieldsElement): array
     {
         $includeElement      = $fieldsElement ? XmlToArray::getChildByName($fieldsElement, 'include') : null;
@@ -87,6 +107,11 @@ class FormXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert include fields
+     *
+     * @param \DOMElement|null $includeElement
+     */
     private function convertIncludeFields(?\DOMElement $includeElement): array
     {
         /*
@@ -108,6 +133,11 @@ class FormXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert include field
+     *
+     * @param \DOMElement $fieldElement
+     */
     private function convertIncludeField(\DOMElement $fieldElement): array
     {
         return filter(merge(
@@ -121,6 +151,11 @@ class FormXmlToArrayConverter
         ));
     }
 
+    /**
+     * Convert exclude fields
+     *
+     * @param \DOMElement|null $excludeElement
+     */
     private function convertExcludeFields(?\DOMElement $excludeElement): array
     {
         /*
@@ -138,6 +173,11 @@ class FormXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert sections
+     *
+     * @param \DOMElement|null $sectionsElement
+     */
     private function convertSections(?\DOMElement $sectionsElement): array
     {
         /*
@@ -156,6 +196,11 @@ class FormXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert section
+     *
+     * @param \DOMElement $sectionElement
+     */
     private function convertSection(\DOMElement $sectionElement): array
     {
         return filter(merge(
@@ -166,6 +211,11 @@ class FormXmlToArrayConverter
         ));
     }
 
+    /**
+     * Convert section group
+     *
+     * @param \DOMElement $groupElement
+     */
     private function convertSectionGroup(\DOMElement $groupElement): array
     {
         return filter(merge(
@@ -175,6 +225,11 @@ class FormXmlToArrayConverter
         ));
     }
 
+    /**
+     * Convert navigation
+     *
+     * @param \DOMElement|null $navigationElement
+     */
     private function convertNavigation(?\DOMElement $navigationElement): array
     {
         /*
@@ -193,6 +248,11 @@ class FormXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert buttons
+     *
+     * @param \DOMElement|null $buttonsElement
+     */
     private function convertButtons(?\DOMElement $buttonsElement): array
     {
         return $buttonsElement
@@ -200,6 +260,11 @@ class FormXmlToArrayConverter
             : [];
     }
 
+    /**
+     * Convert button
+     *
+     * @param \DOMElement $buttonElement
+     */
     private function convertButton(\DOMElement $buttonElement): array
     {
         return filter(merge(

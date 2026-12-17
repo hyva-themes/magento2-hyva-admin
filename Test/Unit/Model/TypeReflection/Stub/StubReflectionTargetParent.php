@@ -14,7 +14,7 @@ class StubReflectionTargetParent implements IdentityInterface
         return '';
     }
 
-    final public function getMethodWithSignatureFromParent(): int
+    public function getMethodWithSignatureFromParent(): int
     {
         return 0;
     }
@@ -22,7 +22,7 @@ class StubReflectionTargetParent implements IdentityInterface
     /**
      * @return int
      */
-    final public function getMethodWithReturnAnnotationFromParent()
+    public function getMethodWithReturnAnnotationFromParent()
     {
         return 0;
     }
@@ -30,7 +30,7 @@ class StubReflectionTargetParent implements IdentityInterface
     /**
      * @return int
      */
-    final public function getMethodWithAnnotationAndSignatureFromParent(): string
+    public function getMethodWithAnnotationAndSignatureFromParent(): string
     {
         return "0";
     }

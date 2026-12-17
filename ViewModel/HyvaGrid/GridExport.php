@@ -29,6 +29,15 @@ class GridExport implements GridExportInterface
      */
     private $class;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $type
+     * @param string|null $label
+     * @param string|null $fileName
+     * @param string|null $class
+     * @param string|null $sortOrder
+     */
     public function __construct(
         string $type,
         ?string $label = null,
@@ -43,21 +52,33 @@ class GridExport implements GridExportInterface
         $this->class     = $class;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getType(): string
     {
         return $this->type;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getLabel(): string
     {
         return $this->label ?? (string) __('Export as %1', mb_strtoupper($this->getType()));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFileName(): ?string
     {
         return $this->fileName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getClass(): ?string
     {
         return $this->class;

@@ -17,11 +17,19 @@ class ProductImageDataType implements DataTypeValueToStringConverterInterface
      */
     private $productMedia;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ProductMediaInBackend $productMedia
+     */
     public function __construct(ProductMediaInBackend $productMedia)
     {
         $this->productMedia = $productMedia;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return $value
@@ -29,6 +37,9 @@ class ProductImageDataType implements DataTypeValueToStringConverterInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $value

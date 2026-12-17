@@ -8,6 +8,9 @@ class GenericObjectDataType implements DataTypeInterface
 {
     public const TYPE_GENERIC_OBJECT = 'object';
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return is_object($value)
@@ -15,6 +18,9 @@ class GenericObjectDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $type === self::TYPE_GENERIC_OBJECT || class_exists($type) || interface_exists($type)
@@ -22,6 +28,9 @@ class GenericObjectDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return $this->valueToTypeCode($value)
@@ -29,12 +38,19 @@ class GenericObjectDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);
     }
 
-
+    /**
+     * Object to string
+     *
+     * @param mixed $value
+     */
     private function objectToString($value): string
     {
         return method_exists($value, '__toString')

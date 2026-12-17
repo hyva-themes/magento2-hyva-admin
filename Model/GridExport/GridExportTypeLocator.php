@@ -17,6 +17,12 @@ class GridExportTypeLocator
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param array $gridExportTypes
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(
         array $gridExportTypes,
         ObjectManagerInterface $objectManager
@@ -25,6 +31,12 @@ class GridExportTypeLocator
         $this->objectManager   = $objectManager;
     }
 
+    /**
+     * Get export type
+     *
+     * @param HyvaGridExportInterface $grid
+     * @param string $exportType
+     */
     public function getExportType(HyvaGridExportInterface $grid, string $exportType): ExportTypeInterface
     {
         $export = $grid->getExport($exportType);

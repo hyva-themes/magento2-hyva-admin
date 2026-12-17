@@ -56,6 +56,16 @@ class HyvaFormViewModel implements HyvaFormInterface
      */
     private $formStructureBuilder;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $formName
+     * @param HyvaFormDefinitionInterfaceFactory $formDefinitionFactory
+     * @param FormNavigationInterfaceFactory $formNavigationFactory
+     * @param FormSourceFactory $formSourceFactory
+     * @param FormLoadEntityRepository $formEntityRepository
+     * @param FormStructureBuilder $formStructureBuilder
+     */
     public function __construct(
         string $formName,
         HyvaFormDefinitionInterfaceFactory $formDefinitionFactory,
@@ -72,11 +82,17 @@ class HyvaFormViewModel implements HyvaFormInterface
         $this->formStructureBuilder  = $formStructureBuilder;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFormName(): string
     {
         return $this->formName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getNavigation(): HyvaForm\FormNavigationInterface
     {
         return $this->formNavigationFactory->create([
@@ -85,16 +101,25 @@ class HyvaFormViewModel implements HyvaFormInterface
         ]);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSections(): array
     {
         $this->getFormStructure()->getSections();
     }
 
+    /**
+     * Get form structure
+     */
     private function getFormStructure(): FormStructure
     {
         return $this->formStructureBuilder->buildStructure($this->getFormDefinition(), $this->getLoadedEntity());
     }
 
+    /**
+     * Get loaded entity
+     */
     private function getLoadedEntity(): FormLoadEntity
     {
         if (!isset($this->loadedEntity)) {
@@ -107,11 +132,17 @@ class HyvaFormViewModel implements HyvaFormInterface
         return $this->loadedEntity;
     }
 
+    /**
+     * Get form definition
+     */
     private function getFormDefinition(): HyvaFormDefinitionInterface
     {
         return $this->formDefinitionFactory->create(['formName' => $this->formName]);
     }
 
+    /**
+     * Get form source
+     */
     private function getFormSource(): FormSource
     {
         return $this->formSourceFactory->create([

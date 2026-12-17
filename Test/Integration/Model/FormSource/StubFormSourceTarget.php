@@ -9,16 +9,13 @@ class StubFormSourceTarget
 {
     public function noType($arg)
     {
-
     }
 
     public function saveWithTypeParam(ProductInterface $arg1, BlockInterface $arg2)
     {
-
     }
 
     public function saveOnlyReturnType($arg): ProductInterface
     {
-
     }
 }

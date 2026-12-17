@@ -108,6 +108,22 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
      */
     private $gridJsEventFactory;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $gridName
+     * @param HyvaGridDefinitionInterfaceFactory $gridDefinitionFactory
+     * @param HyvaGridSourceFactory $gridSourceFactory
+     * @param HyvaGrid\RowInterfaceFactory $rowFactory
+     * @param HyvaGrid\CellInterfaceFactory $cellFactory
+     * @param HyvaGrid\NavigationInterfaceFactory $navigationFactory
+     * @param HyvaGrid\EntityDefinitionInterfaceFactory $entityDefinitionFactory
+     * @param HyvaGrid\GridActionInterfaceFactory $actionFactory
+     * @param HyvaGrid\MassActionInterfaceFactory $massActionFactory
+     * @param HyvaGrid\GridJsEventFactory $gridJsEventFactory
+     * @param HyvaGridEventDispatcher $hyvaPrefetchEventDispatcher
+     * @param LayoutInterface $layout
+     */
     public function __construct(
         string $gridName,
         HyvaGridDefinitionInterfaceFactory $gridDefinitionFactory,
@@ -136,6 +152,9 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         $this->gridJsEventFactory      = $gridJsEventFactory;
     }
 
+    /**
+     * Get grid definition
+     */
     private function getGridDefinition(): HyvaGridDefinitionInterface
     {
         if (!isset($this->memoizedGridDefinition)) {
@@ -144,6 +163,9 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return $this->memoizedGridDefinition;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getAllColumnDefinitions(): array
     {
         if (!isset($this->memoizedColumnDefinitions)) {
@@ -152,6 +174,9 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return $this->memoizedColumnDefinitions;
     }
 
+    /**
+     * Build column definitions
+     */
     private function buildColumnDefinitions(): array
     {
         $columns          = $this->getGridDefinition()->getIncludedColumns();
@@ -163,6 +188,11 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return $this->preprocessColumnDefinitions($allColumns);
     }
 
+    /**
+     * Preprocess column definitions
+     *
+     * @param array $columnDefinitions
+     */
     private function preprocessColumnDefinitions(array $columnDefinitions): array
     {
         return $this->hyvaEventDispatcher->dispatch(
@@ -172,11 +202,19 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         );
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnDefinitions(): array
     {
         return $this->removeHiddenColumns($this->getAllColumnDefinitions());
     }
 
+    /**
+     * Remove hidden columns
+     *
+     * @param array $columns
+     */
     private function removeHiddenColumns(array $columns): array
     {
         return filter($columns, function (ColumnDefinitionInterface $columnDefinition): bool {
@@ -184,6 +222,11 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         });
     }
 
+    /**
+     * Get column keys
+     *
+     * @param array $columnDefinitions
+     */
     private function getColumnKeys(array $columnDefinitions): array
     {
         return map(function (ColumnDefinitionInterface $columnDefinition): string {
@@ -191,11 +234,17 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         }, $columnDefinitions);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnCount(): int
     {
         return count($this->getColumnDefinitions());
     }
 
+    /**
+     * Get grid source model
+     */
     private function getGridSourceModel(): HyvaGridSourceInterface
     {
         if (!isset($this->memoizedGridSource)) {
@@ -204,11 +253,19 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return $this->memoizedGridSource;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRows(): array
     {
         return $this->getRowsForSearchCriteria($this->getNavigation()->getSearchCriteria());
     }
 
+    /**
+     * Build row
+     *
+     * @param mixed $record
+     */
     private function buildRow($record): HyvaGrid\RowInterface
     {
         $cells         = $this->buildCells($record);
@@ -217,6 +274,8 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
     }
 
     /**
+     * Build cells
+     *
      * @param mixed $record
      * @return HyvaGrid\CellInterface[]
      */
@@ -229,6 +288,11 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         }, $this->getAllColumnDefinitions());
     }
 
+    /**
+     * Add row reference to cells
+     *
+     * @param array $cells
+     */
     private function addRowReferenceToCells(array $cells): array
     {
         return map(function (HyvaGrid\CellInterface $cell) use ($cells): HyvaGrid\CellInterface {
@@ -236,6 +300,12 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         }, $cells);
     }
 
+    /**
+     * Create cell with row excluding cell
+     *
+     * @param HyvaGrid\CellInterface $cell
+     * @param array $cells
+     */
     private function createCellWithRowExcludingCell(HyvaGrid\CellInterface $cell, array $cells): HyvaGrid\CellInterface
     {
         unset($cells[$cell->getColumnDefinition()->getKey()]);
@@ -246,6 +316,9 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         ]);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getNavigation(): HyvaGrid\NavigationInterface
     {
         if (!isset($this->memoizedNavigation)) {
@@ -259,6 +332,9 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return $this->memoizedNavigation;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getEntityDefinition(): EntityDefinitionInterface
     {
         return $this->entityDefinitionFactory->create([
@@ -267,6 +343,9 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         ]);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getActions(): array
     {
         $actionsConfig = $this->getGridDefinition()->getActionsConfig();
@@ -287,6 +366,12 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return zip($actionIds, $actions);
     }
 
+    /**
+     * Validate action id column exists
+     *
+     * @param string|null $idColumn
+     * @param string $actionType
+     */
     private function validateActionIdColumnExists(?string $idColumn, string $actionType): void
     {
         if (isset($idColumn) && !isset($this->getAllColumnDefinitions()[$idColumn])) {
@@ -294,6 +379,11 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         }
     }
 
+    /**
+     * Build action js events
+     *
+     * @param array $actionConfig
+     */
     private function buildActionJsEvents(array $actionConfig): array
     {
         $eventsConfig = $actionConfig['events'] ?? [];
@@ -306,11 +396,17 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         }, keys($eventsConfig));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRowActionId(): ?string
     {
         return $this->getGridDefinition()->getRowAction() ?? null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getMassActions(): array
     {
         $massActionsConfig = $this->getGridDefinition()->getMassActionConfig();
@@ -320,11 +416,17 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         }, $massActionsConfig['actions'] ?? []);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGridName(): string
     {
         return $this->gridName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getMassActionIdColumn(): ?string
     {
         $idColumn = $this->getGridDefinition()->getMassActionConfig()['@idColumn']
@@ -335,6 +437,9 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return $idColumn;
     }
 
+    /**
+     * Get first column key
+     */
     public function getFirstColumnKey(): ?string
     {
         return isset($this->getColumnDefinitions()[0])
@@ -342,11 +447,17 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getMassActionIdsParam(): ?string
     {
         return $this->getGridDefinition()->getMassActionConfig()['@idsParam'] ?? $this->getMassActionIdColumn();
     }
 
+    /**
+     * Get column toggle html
+     */
     public function getColumnToggleHtml(): string
     {
         $renderer = $this->createRenderer();
@@ -354,6 +465,9 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return $renderer->toHtml();
     }
 
+    /**
+     * Get exports html
+     */
     public function getExportsHtml(): string
     {
         $renderer = $this->createRenderer();
@@ -367,26 +481,41 @@ class HyvaGridViewModel implements HyvaGridInterface, HyvaGridExportInterface
         return $renderer->toHtml();
     }
 
+    /**
+     * Create renderer
+     */
     private function createRenderer(): Template
     {
         return $this->layout->createBlock(Template::class);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSearchCriteria(): SearchCriteriaInterface
     {
         return $this->getNavigation()->getSearchCriteria();
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRowsForSearchCriteria(SearchCriteriaInterface $searchCriteria): array
     {
         return map([$this, 'buildRow'], $this->getGridSourceModel()->getRecords($searchCriteria));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getTotalRowsCount(): int
     {
         return $this->getNavigation()->getTotalRowsCount();
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getExport(string $exportType): ?GridExportInterface
     {
         return $this->getNavigation()->getExports()[$exportType] ?? null;

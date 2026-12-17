@@ -14,11 +14,19 @@ class DateDataType implements DataTypeInterface
      */
     private $dateTimeFormatter;
 
+    /**
+     * Initialize the instance
+     *
+     * @param DateTimeFormatterInterface $dateTimeFormatter
+     */
     public function __construct(DateTimeFormatterInterface $dateTimeFormatter)
     {
         $this->dateTimeFormatter = $dateTimeFormatter;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return is_string($value) && preg_match('/^\d{4}-\d\d-\d\d$/', $value)
@@ -26,11 +34,17 @@ class DateDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $type === self::TYPE_DATE ? self::TYPE_DATE : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return $this->valueToTypeCode($value)
@@ -41,6 +55,9 @@ class DateDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);

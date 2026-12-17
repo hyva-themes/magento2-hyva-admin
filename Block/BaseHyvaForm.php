@@ -13,6 +13,14 @@ class BaseHyvaForm extends Template
      */
     private $hyvaFormFactory;
 
+    /**
+     * Initialize the instance
+     *
+     * @param Template\Context $context
+     * @param string $formTemplate
+     * @param HyvaFormInterfaceFactory $hyvaFormFactory
+     * @param array $data
+     */
     public function __construct(
         Template\Context $context,
         string $formTemplate,
@@ -24,6 +32,9 @@ class BaseHyvaForm extends Template
         $this->hyvaFormFactory = $hyvaFormFactory;
     }
 
+    /**
+     * Get form
+     */
     public function getForm(): HyvaFormInterface
     {
         if (!$this->getData('form_name')) {

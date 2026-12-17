@@ -9,11 +9,19 @@ class FormNavigation implements FormNavigationInterface
      */
     private $formName;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $formName
+     */
     public function __construct(string $formName)
     {
         $this->formName = $formName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getButtons(): array
     {
         return [];

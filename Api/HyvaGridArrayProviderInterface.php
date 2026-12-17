@@ -9,6 +9,8 @@ namespace Hyva\Admin\Api;
 interface HyvaGridArrayProviderInterface
 {
     /**
+     * Get hyva grid data
+     *
      * @return array[]
      */
     public function getHyvaGridData(): array;

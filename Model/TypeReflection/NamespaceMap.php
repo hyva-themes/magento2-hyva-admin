@@ -16,6 +16,12 @@ class NamespaceMap
      */
     private $file;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $file
+     * @param array $namespaceMap
+     */
     private function __construct(string $file, array $namespaceMap)
     {
         $this->file         = $file;
@@ -26,6 +32,8 @@ class NamespaceMap
      * Simplified namespace resolution
      *
      * Only supports single line imports and aliases.
+     *
+     * @param string $fileName
      */
     public static function forFile(string $fileName): NamespaceMap
     {
@@ -38,6 +46,11 @@ class NamespaceMap
         return new self($fileName, $map ?? []);
     }
 
+    /**
+     * Read until cass definiton
+     *
+     * @param mixed $f
+     */
     private static function readUntilCassDefiniton($f): array
     {
         $map = [];
@@ -58,12 +71,22 @@ class NamespaceMap
         return $map;
     }
 
+    /**
+     * Last part
+     *
+     * @param string $fqcn
+     */
     private static function lastPart(string $fqcn): string
     {
         $parts = explode('\\', $fqcn);
         return end($parts);
     }
 
+    /**
+     * Qualify
+     *
+     * @param string $class
+     */
     public function qualify(string $class): string
     {
         if (substr($class, 0, 1) === '\\') {
@@ -78,6 +101,9 @@ class NamespaceMap
             : $this->qualify($base) . '\\' . $rest;
     }
 
+    /**
+     * Get file
+     */
     public function getFile(): string
     {
         return $this->file;

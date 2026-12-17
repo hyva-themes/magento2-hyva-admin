@@ -64,6 +64,17 @@ class RepositoryGridSourceType implements GridSourceTypeInterface
      */
     private $processors;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $gridName
+     * @param array $sourceConfiguration
+     * @param RawGridSourceDataAccessor $gridSourceDataAccessor
+     * @param RepositorySourceFactory $repositorySourceFactory
+     * @param ColumnDefinitionInterfaceFactory $columnDefinitionFactory
+     * @param GridTypeReflection $typeReflection
+     * @param array $processors
+     */
     public function __construct(
         string $gridName,
         array $sourceConfiguration,
@@ -82,16 +93,25 @@ class RepositoryGridSourceType implements GridSourceTypeInterface
         $this->typeReflection          = $typeReflection;
     }
 
+    /**
+     * Get source repo config
+     */
     private function getSourceRepoConfig(): string
     {
         return $this->sourceConfiguration['repositoryListMethod'] ?? '';
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnKeys(): array
     {
         return $this->typeReflection->getFieldNames($this->getRecordType());
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnDefinition(string $key): ColumnDefinitionInterface
     {
         if (!isset($this->memoizedColumnDefinitions[$key])) {
@@ -100,6 +120,11 @@ class RepositoryGridSourceType implements GridSourceTypeInterface
         return $this->memoizedColumnDefinitions[$key];
     }
 
+    /**
+     * Build column definition
+     *
+     * @param string $key
+     */
     private function buildColumnDefinition(string $key): ColumnDefinitionInterface
     {
         $recordType = $this->getRecordType();
@@ -122,6 +147,9 @@ class RepositoryGridSourceType implements GridSourceTypeInterface
         return $this->columnDefinitionFactory->create($constructorArguments);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRecordType(): string
     {
         if (!isset($this->memoizedRecordType)) {
@@ -131,6 +159,9 @@ class RepositoryGridSourceType implements GridSourceTypeInterface
         return $this->memoizedRecordType;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function fetchData(SearchCriteriaInterface $searchCriteria): RawGridSourceContainer
     {
         $repositoryGetList = $this->repositorySourceFactory->create($this->getSourceRepoConfig());
@@ -151,11 +182,17 @@ class RepositoryGridSourceType implements GridSourceTypeInterface
         return RawGridSourceContainer::forData($result);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractRecords(RawGridSourceContainer $rawGridData): array
     {
         return $this->unboxRawGridSourceContainer($rawGridData)->getItems();
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractValue($record, string $key)
     {
         return $this->typeReflection->extractValue($this->getRecordType(), $key, $record);
@@ -172,11 +209,21 @@ class RepositoryGridSourceType implements GridSourceTypeInterface
         return $this->gridSourceDataAccessor->unbox($rawGridData);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractTotalRowCount(RawGridSourceContainer $rawGridData): int
     {
         return $this->unboxRawGridSourceContainer($rawGridData)->getTotalCount();
     }
 
+    /**
+     * Is non sortable column
+     *
+     * @param string $key
+     * @param string $recordType
+     * @param string $columnType
+     */
     private function isNonSortableColumn(string $key, string $recordType, string $columnType): bool
     {
         if ($this->isExtensionAttribute($key)) {
@@ -200,11 +247,19 @@ class RepositoryGridSourceType implements GridSourceTypeInterface
         return false;
     }
 
+    /**
+     * Is extension attribute
+     *
+     * @param string $key
+     */
     private function isExtensionAttribute(string $key): bool
     {
         return $this->typeReflection->isExtensionAttribute($this->getRecordType(), $key);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGridName(): string
     {
         return $this->gridName;

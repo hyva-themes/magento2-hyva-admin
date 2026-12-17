@@ -12,13 +12,18 @@ class Row implements RowInterface
     private $cells;
 
     /**
-     * @param CellInterface[]
+     * Initialize the instance
+     *
+     * @param CellInterface[] $cells
      */
     public function __construct(array $cells)
     {
         $this->cells = $cells;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getCells(): array
     {
         return filter($this->cells, function (CellInterface $cell): bool {
@@ -26,6 +31,9 @@ class Row implements RowInterface
         });
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getCell(string $key): ?CellInterface
     {
         return $this->cells[$key] ?? null;

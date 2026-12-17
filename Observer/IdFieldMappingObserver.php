@@ -15,11 +15,21 @@ class IdFieldMappingObserver implements ObserverInterface
      */
     private $typeReflection;
 
+    /**
+     * Initialize the instance
+     *
+     * @param GridTypeReflection $typeReflection
+     */
     public function __construct(GridTypeReflection $typeReflection)
     {
         $this->typeReflection = $typeReflection;
     }
 
+    /**
+     * Execute
+     *
+     * @param Event $event
+     */
     public function execute(Event $event)
     {
         /** @var SearchCriteriaEventContainer $searchCriteriaContainer */
@@ -31,6 +41,12 @@ class IdFieldMappingObserver implements ObserverInterface
         $searchCriteriaContainer->replaceSearchCriteria($updatedSearchCriteria);
     }
 
+    /**
+     * Map id to entity id field
+     *
+     * @param string $type
+     * @param SearchCriteriaInterface $criteria
+     */
     private function mapIdToEntityIdField(string $type, SearchCriteriaInterface $criteria): SearchCriteriaInterface
     {
         // preprocess $criteria to map ìd to entity_id when applicable

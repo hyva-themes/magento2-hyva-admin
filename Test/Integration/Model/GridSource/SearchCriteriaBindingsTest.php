@@ -80,7 +80,12 @@ class SearchCriteriaBindingsTest extends TestCase
 
         $sut = $this->createSearchCriteriaBindings([$bindingsConfig]);
         $sut->apply($searchCriteria);
-        $this->assertHasFilter($field, (new SearchCriteriaBindingsTestClass)->getTestMethodValue(), 'eq', $searchCriteria);
+        $this->assertHasFilter(
+            $field,
+            (new SearchCriteriaBindingsTestClass)->getTestMethodValue(),
+            'eq',
+            $searchCriteria
+        );
     }
 
     public function testGetterWithArgument(): void
@@ -95,7 +100,12 @@ class SearchCriteriaBindingsTest extends TestCase
 
         $sut = $this->createSearchCriteriaBindings([$bindingsConfig]);
         $sut->apply($searchCriteria);
-        $this->assertHasFilter($field, (new SearchCriteriaBindingsTestClass)->getTestMethodValue(123), 'eq', $searchCriteria);
+        $this->assertHasFilter(
+            $field,
+            (new SearchCriteriaBindingsTestClass)->getTestMethodValue(123),
+            'eq',
+            $searchCriteria
+        );
     }
 
     public function testGetterWithArgumentAndProperty(): void
@@ -168,7 +178,12 @@ class SearchCriteriaBindingsTest extends TestCase
 
         $sut = $this->createSearchCriteriaBindings([$bindingsConfig]);
         $sut->apply($searchCriteria);
-        $this->assertHasFilter($field, (new SearchCriteriaBindingsTestClass)->getTestMethodValue(), 'finset', $searchCriteria);
+        $this->assertHasFilter(
+            $field,
+            (new SearchCriteriaBindingsTestClass)->getTestMethodValue(),
+            'finset',
+            $searchCriteria
+        );
     }
 
     public function testAppliesMultipleFieldBindings(): void
@@ -297,8 +312,10 @@ class SearchCriteriaBindingsTest extends TestCase
                         return $offset === 'prop';
                     }
 
+                    // ArrayAccess::offsetGet() 8.1 return type is `mixed`
+                    // (the `mixed` type is available since 8.0)
                     #[\ReturnTypeWillChange]
-                    public function offsetGet($offset) // ArrayAccess::offsetGet() 8.1 return type is `mixed` (the `mixed` type is available since 8.0)
+                    public function offsetGet($offset)
                     {
                         return $offset === 'prop' ? 'ok' : 'not ok';
                     }
@@ -331,6 +348,9 @@ class SearchCriteriaBindingsTest extends TestCase
                 'field'    => $field,
                 'method'   => __CLASS__ . 'Class::getTestMethodValue',
                 'param'    => new class() {
+                    /**
+                     * @var string
+                     */
                     public $prop = 'fine :)';
                 },
                 'property' => 'prop',
@@ -341,16 +361,5 @@ class SearchCriteriaBindingsTest extends TestCase
         $sut = $this->createSearchCriteriaBindings($bindingsConfigs);
         $sut->apply($searchCriteria);
         $this->assertHasFilter($field, 'fine :)', 'eq', $searchCriteria);
-    }
-}
-
-class SearchCriteriaBindingsTestClass
-{
-    /**
-     * This method is used as a getter in tests
-     */
-    public function getTestMethodValue($arg = 'no argument')
-    {
-        return $arg;
     }
 }

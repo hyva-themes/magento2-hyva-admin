@@ -15,17 +15,28 @@ class TextFilter implements ColumnDefinitionMatchingFilterInterface
      */
     private $layout;
 
+    /**
+     * Initialize the instance
+     *
+     * @param LayoutInterface $layout
+     */
     public function __construct(LayoutInterface $layout)
     {
         $this->layout = $layout;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isMatchingFilter(GridFilterInterface $filter): bool
     {
         // default filter type
         return true;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRenderer(ColumnDefinitionInterface $columnDefinition): Template
     {
         /** @var Template $templateBlock */
@@ -35,6 +46,9 @@ class TextFilter implements ColumnDefinitionMatchingFilterInterface
         return $templateBlock;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function apply(
         SearchCriteriaBuilder $searchCriteriaBuilder,
         GridFilterInterface $gridFilter,
@@ -49,6 +63,11 @@ class TextFilter implements ColumnDefinitionMatchingFilterInterface
         }
     }
 
+    /**
+     * Is value
+     *
+     * @param mixed $value
+     */
     private function isValue($value): bool
     {
         return isset($value) && '' !== $value;

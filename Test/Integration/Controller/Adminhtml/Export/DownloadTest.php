@@ -16,8 +16,14 @@ use Magento\TestFramework\TestCase\AbstractBackendController;
  */
 class DownloadTest extends AbstractBackendController
 {
+    /**
+     * @var string
+     */
     protected $resource = 'Magento_Backend::admin';
 
+    /**
+     * @var string
+     */
     protected $uri = 'backend/hyva-admin/export/download/gridName/' . TestingGridConfig::GRID . '/exportType/csv';
 
     protected function setUp(): void

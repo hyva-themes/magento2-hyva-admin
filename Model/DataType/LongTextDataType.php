@@ -12,11 +12,17 @@ class LongTextDataType implements DataTypeValueToStringConverterInterface
 {
     public const TYPE_TEXT = 'long_text';
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return (string) $value;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);

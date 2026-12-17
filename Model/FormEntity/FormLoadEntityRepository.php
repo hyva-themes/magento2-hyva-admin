@@ -17,18 +17,39 @@ class FormLoadEntityRepository
      */
     private $objectManager;
 
+    /**
+     * Initialize the instance
+     *
+     * @param TypeMethod $typeMethod
+     * @param ObjectManagerInterface $objectManager
+     */
     public function __construct(TypeMethod $typeMethod, ObjectManagerInterface $objectManager)
     {
         $this->typeMethod    = $typeMethod;
         $this->objectManager = $objectManager;
     }
 
+    /**
+     * Fetch type and method
+     *
+     * @param string $typeAndMethod
+     * @param array $bindArguments
+     * @param string $valueType
+     */
     public function fetchTypeAndMethod(string $typeAndMethod, array $bindArguments, string $valueType): FormLoadEntity
     {
         [$type, $method] = $this->typeMethod->split($typeAndMethod);
         return $this->fetch($type, $method, $bindArguments, $valueType);
     }
 
+    /**
+     * Fetch
+     *
+     * @param string $type
+     * @param string $method
+     * @param array $bindArguments
+     * @param string $valueType
+     */
     private function fetch(string $type, string $method, array $bindArguments, string $valueType): FormLoadEntity
     {
         $value = $this->typeMethod->invoke($type, $method, $bindArguments);
@@ -44,6 +65,11 @@ class FormLoadEntityRepository
         ]);
     }
 
+    /**
+     * Type str
+     *
+     * @param mixed $value
+     */
     private function typeStr($value): string
     {
         if (is_array($value)) {
@@ -52,7 +78,7 @@ class FormLoadEntityRepository
         if (is_scalar($value)) {
             return gettype($value);
         }
-        if (is_null($value)) {
+        if ($value === null) {
             return 'NULL';
         }
         if (is_object($value)) {

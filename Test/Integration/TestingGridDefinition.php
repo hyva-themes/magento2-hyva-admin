@@ -7,16 +7,28 @@ use Hyva\Admin\Model\HyvaGridDefinitionInterfaceFactory;
 
 class TestingGridDefinition implements HyvaGridDefinitionInterface
 {
+    /**
+     * @var array
+     */
     private $gridDefinition;
 
+    /**
+     * @var string
+     */
     private $gridName;
 
     public static function makeFactory(string $name, array $testingGridDefinition): HyvaGridDefinitionInterfaceFactory
     {
         return new class($name, $testingGridDefinition) extends HyvaGridDefinitionInterfaceFactory
         {
+            /**
+             * @var array
+             */
             private $gridDefinition;
 
+            /**
+             * @var string
+             */
             private $gridName;
 
             public function __construct(string $gridName, array $gridDefinition)

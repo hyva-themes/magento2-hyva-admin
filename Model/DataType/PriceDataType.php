@@ -17,11 +17,19 @@ class PriceDataType implements DataTypeValueToStringConverterInterface
      */
     private $priceCurrency;
 
+    /**
+     * Initialize the instance
+     *
+     * @param PriceCurrencyInterface $priceCurrency
+     */
     public function __construct(PriceCurrencyInterface $priceCurrency)
     {
         $this->priceCurrency = $priceCurrency;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return is_scalar($value)
@@ -29,6 +37,9 @@ class PriceDataType implements DataTypeValueToStringConverterInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);

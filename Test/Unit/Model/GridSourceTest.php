@@ -136,7 +136,10 @@ class GridSourceTest extends TestCase
             $expectedCriteria->setFilterGroups(array_merge($expectedCriteria->getFilterGroups(), [$prefetchGroup]));
         }
         $eventManager = $this->createMock(ManagerInterface::class);
-        $eventManager->method('dispatch')->willReturnCallback(function (string $event, array $data) use (
+        $eventManager->method('dispatch')->willReturnCallback(function (
+            string $event,
+            array $data
+        ) use (
             $addPrefetchFilter,
             $prefetchGroup
         ) {

@@ -28,6 +28,9 @@ class GridSource implements HyvaGridSourceInterface
      */
     private $rawGridData;
 
+    /**
+     * @var string
+     */
     private $rawGridDataSearchCriteriaHash = '';
 
     /**
@@ -50,6 +53,15 @@ class GridSource implements HyvaGridSourceInterface
      */
     private $searchCriteriaIdentity;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $gridName
+     * @param GridSourceType\GridSourceTypeInterface $gridSourceType
+     * @param GridSourcePrefetchEventDispatcher $gridSourcePrefetchEventDispatcher
+     * @param SearchCriteriaBindings $searchCriteriaBindings
+     * @param SearchCriteriaIdentity $searchCriteriaIdentity
+     */
     public function __construct(
         string $gridName,
         GridSourceType\GridSourceTypeInterface $gridSourceType,
@@ -64,6 +76,9 @@ class GridSource implements HyvaGridSourceInterface
         $this->searchCriteriaIdentity            = $searchCriteriaIdentity;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractColumnDefinitions(array $configuredColumns, array $hiddenKeys, bool $keepAll): array
     {
         // Algorithm defining the sortOrder on grids:
@@ -92,6 +107,12 @@ class GridSource implements HyvaGridSourceInterface
         return $this->sortColumns($extractedColumnsWithSortOrder);
     }
 
+    /**
+     * Validate configured keys
+     *
+     * @param array $configuredKeys
+     * @param array $availableColumnKeysFromSource
+     */
     private function validateConfiguredKeys(array $configuredKeys, array $availableColumnKeysFromSource): void
     {
         if ($missing = array_diff($configuredKeys, $availableColumnKeysFromSource)) {
@@ -99,6 +120,13 @@ class GridSource implements HyvaGridSourceInterface
         }
     }
 
+    /**
+     * Merge column definitions
+     *
+     * @param ColumnDefinitionInterface $extracted
+     * @param ColumnDefinitionInterface|null $configured
+     * @param bool $isVisible
+     */
     private function mergeColumnDefinitions(
         ColumnDefinitionInterface $extracted,
         ?ColumnDefinitionInterface $configured,
@@ -110,16 +138,27 @@ class GridSource implements HyvaGridSourceInterface
         return $extracted->merge(merge($configuredArray, $isVisibleArray));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRecords(SearchCriteriaInterface $searchCriteria): array
     {
         return $this->gridSourceType->extractRecords($this->getRawGridData($searchCriteria));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractValue($record, string $key)
     {
         return $this->gridSourceType->extractValue($record, $key);
     }
 
+    /**
+     * Get raw grid data
+     *
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function getRawGridData(SearchCriteriaInterface $searchCriteria): RawGridSourceContainer
     {
         $preprocessedSearchCriteria = $this->preprocessSearchCriteria($searchCriteria);
@@ -131,6 +170,11 @@ class GridSource implements HyvaGridSourceInterface
         return $this->rawGridData;
     }
 
+    /**
+     * Preprocess search criteria
+     *
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function preprocessSearchCriteria(SearchCriteriaInterface $searchCriteria): SearchCriteriaInterface
     {
         return $this->gridSourcePrefetchEventDispatcher->dispatch(
@@ -140,12 +184,17 @@ class GridSource implements HyvaGridSourceInterface
         );
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getTotalCount(SearchCriteriaInterface $searchCriteria): int
     {
         return $this->gridSourceType->extractTotalRowCount($this->getRawGridData($searchCriteria));
     }
 
     /**
+     * Get max sort order
+     *
      * @param ColumnDefinitionInterface[] $includeConfig
      * @return int
      */
@@ -180,6 +229,8 @@ class GridSource implements HyvaGridSourceInterface
     }
 
     /**
+     * Sort columns
+     *
      * @param ColumnDefinitionInterface[] $columns
      * @return ColumnDefinitionInterface[]
      */

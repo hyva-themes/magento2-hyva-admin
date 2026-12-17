@@ -17,6 +17,8 @@ class FormStructure
     private $sections;
 
     /**
+     * Initialize the instance
+     *
      * @param string $formName
      * @param FormSectionInterface[] $sections
      */
@@ -26,6 +28,9 @@ class FormStructure
         $this->sections = $sections;
     }
 
+    /**
+     * Get sections
+     */
     public function getSections(): array
     {
         return $this->sections;

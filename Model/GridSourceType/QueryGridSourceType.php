@@ -66,6 +66,18 @@ class QueryGridSourceType implements GridSourceTypeInterface
      */
     private $processors;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $gridName
+     * @param array $sourceConfiguration
+     * @param RawGridSourceDataAccessor $gridSourceDataAccessor
+     * @param ColumnDefinitionInterfaceFactory $columnDefinitionFactory
+     * @param DbSelectColumnExtractor $dbSelectColumnExtractor
+     * @param DbSelectBuilder $dbSelectBuilder
+     * @param EventManager $eventManager
+     * @param array $processors
+     */
     public function __construct(
         string $gridName,
         array $sourceConfiguration,
@@ -86,11 +98,17 @@ class QueryGridSourceType implements GridSourceTypeInterface
         $this->eventManager            = $eventManager;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnKeys(): array
     {
         return $this->dbSelectColumnExtractor->getSelectColumns($this->getSelect());
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnDefinition(string $key): ColumnDefinitionInterface
     {
         return $this->columnDefinitionFactory->create([
@@ -102,6 +120,11 @@ class QueryGridSourceType implements GridSourceTypeInterface
         ]);
     }
 
+    /**
+     * Map db type to column type
+     *
+     * @param string $dbType
+     */
     private function mapDbTypeToColumnType(string $dbType): string
     {
         /**
@@ -131,6 +154,9 @@ class QueryGridSourceType implements GridSourceTypeInterface
         return $dbTypeToColumnTypeMap[$dbType] ?? $dbType;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function fetchData(SearchCriteriaInterface $searchCriteria): RawGridSourceContainer
     {
         $select = $this->prepareSelect($searchCriteria);
@@ -152,32 +178,50 @@ class QueryGridSourceType implements GridSourceTypeInterface
         return RawGridSourceContainer::forData($rawGridSourceData);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRecordType(): string
     {
         return 'array';
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractRecords(RawGridSourceContainer $rawGridData): array
     {
         return $this->gridSourceDataAccessor->unbox($rawGridData)['data'];
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractValue($record, string $key)
     {
         return $record[$key] ?? null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractTotalRowCount(RawGridSourceContainer $rawGridData): int
     {
         return $this->gridSourceDataAccessor->unbox($rawGridData)['count'];
     }
 
+    /**
+     * Get select
+     */
     private function getSelect(): Select
     {
         return $this->dbSelectBuilder->forConfig($this->sourceConfiguration);
     }
 
     /**
+     * Get select count sql
+     *
+     * @param Select $select
      * @see \Magento\Framework\Data\Collection\AbstractDb::getSelectCountSql
      */
     private function getSelectCountSql(Select $select): Select
@@ -198,6 +242,11 @@ class QueryGridSourceType implements GridSourceTypeInterface
         return $this->buildCountSelect($select);
     }
 
+    /**
+     * Build count select
+     *
+     * @param Select $select
+     */
     private function buildCountSelect(Select $select): Select
     {
         $countSelect = clone $select;
@@ -219,6 +268,12 @@ class QueryGridSourceType implements GridSourceTypeInterface
         return $countSelect;
     }
 
+    /**
+     * Apply filters
+     *
+     * @param Select $select
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function applyFilters(Select $select, SearchCriteriaInterface $searchCriteria): void
     {
         $filterGroupsSql = map(function (FilterGroup $group) use ($select): string {
@@ -233,6 +288,12 @@ class QueryGridSourceType implements GridSourceTypeInterface
         map([$select, 'where'], $filterGroupsSql);
     }
 
+    /**
+     * Apply sort order
+     *
+     * @param Select $select
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function applySortOrder(Select $select, SearchCriteriaInterface $searchCriteria): void
     {
         $orderSpecs = filter(map(function (SortOrder $sortOrder) use ($select): string {
@@ -245,6 +306,12 @@ class QueryGridSourceType implements GridSourceTypeInterface
         $select->order($orderSpecs);
     }
 
+    /**
+     * Apply pagination
+     *
+     * @param Select $select
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function applyPagination(Select $select, SearchCriteriaInterface $searchCriteria): void
     {
         if ($pageSize = $searchCriteria->getPageSize()) {
@@ -253,6 +320,11 @@ class QueryGridSourceType implements GridSourceTypeInterface
         }
     }
 
+    /**
+     * Dispatch query before event
+     *
+     * @param Select $select
+     */
     private function dispatchQueryBeforeEvent(Select $select): Select
     {
         $event           = 'hyva_grid_query_before_' . $this->getGridNameEventSuffix($this->gridName);
@@ -265,11 +337,21 @@ class QueryGridSourceType implements GridSourceTypeInterface
         return $selectContainer->getSelect();
     }
 
+    /**
+     * Get grid name event suffix
+     *
+     * @param string $gridName
+     */
     private function getGridNameEventSuffix(string $gridName): string
     {
         return strtolower(preg_replace('/[^[:alpha:]]+/', '_', $gridName));
     }
 
+    /**
+     * Prepare select
+     *
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function prepareSelect(SearchCriteriaInterface $searchCriteria): Select
     {
         $select = $this->getSelect();
@@ -288,6 +370,12 @@ class QueryGridSourceType implements GridSourceTypeInterface
         ));
     }
 
+    /**
+     * Extract real column name for alias
+     *
+     * @param Select $select
+     * @param string|null $maybeAlias
+     */
     private function extractRealColumnNameForAlias(Select $select, ?string $maybeAlias): ?string
     {
         if (!$maybeAlias) {
@@ -300,9 +388,12 @@ class QueryGridSourceType implements GridSourceTypeInterface
             $schema . '.' . $column
             : (string) $column;
 
-        return $idx !== false  && is_string($column) ? $expression : $maybeAlias;
+        return $idx !== false && is_string($column) ? $expression : $maybeAlias;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGridName(): string
     {
         return $this->gridName;

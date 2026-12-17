@@ -20,8 +20,14 @@ use Magento\TestFramework\TestCase\AbstractBackendController;
  */
 class PagingTest extends AbstractBackendController
 {
+    /**
+     * @var string
+     */
     protected $resource = 'Magento_Backend::admin';
 
+    /**
+     * @var string
+     */
     protected $uri = 'backend/hyva-admin/ajax/paging/gridName/' . TestingGridConfig::GRID;
 
     protected function setUp(): void
@@ -83,7 +89,8 @@ class PagingTest extends AbstractBackendController
     public function testTemplateDirectivesInTheCmsWysiwygEditorDoNotUnlockGrids(): void
     {
         // The CMS WYSIWYG directive controller processes directives in the admin area without area emulation.
-        $directive = '{{block class="Hyva\\Admin\\Block\\Adminhtml\\HyvaGrid" grid_name="' . TestingGridConfig::GRID . '"}}';
+        $directive = '{{block class="Hyva\\Admin\\Block\\Adminhtml\\HyvaGrid" grid_name="'
+            . TestingGridConfig::GRID . '"}}';
         $encoded   = $this->_objectManager->get(UrlEncoderInterface::class)->encode($directive);
         try {
             $this->dispatch('backend/cms/wysiwyg/directive/___directive/' . $encoded);
@@ -98,7 +105,8 @@ class PagingTest extends AbstractBackendController
 
     public function testTemplateDirectivesInEmailPreviewsDoNotUnlockGrids(): void
     {
-        $directive = '{{block class="Hyva\\Admin\\Block\\Adminhtml\\HyvaGrid" grid_name="' . TestingGridConfig::GRID . '"}}';
+        $directive = '{{block class="Hyva\\Admin\\Block\\Adminhtml\\HyvaGrid" grid_name="'
+            . TestingGridConfig::GRID . '"}}';
         $this->getRequest()->setMethod(HttpRequest::METHOD_POST);
         $this->getRequest()->setPostValue([
             'text'     => $directive,

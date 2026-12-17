@@ -7,5 +7,10 @@ use Hyva\Admin\ViewModel\HyvaGrid\GridFilterInterface;
 
 interface ColumnDefinitionMatchingFilterInterface extends HyvaGridFilterTypeInterface
 {
+    /**
+     * Is matching filter
+     *
+     * @param GridFilterInterface $filter
+     */
     public function isMatchingFilter(GridFilterInterface $filter): bool;
 }

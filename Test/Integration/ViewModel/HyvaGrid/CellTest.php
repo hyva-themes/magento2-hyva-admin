@@ -199,5 +199,4 @@ class CellTest extends TestCase
         $cell = ObjectManager::getInstance()->create(CellInterface::class, $arguments);
         $this->assertSame('none, eleven', $cell->getTextValue());
     }
-
 }

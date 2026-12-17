@@ -16,16 +16,25 @@ class TemplateDirectiveState
      */
     private $depth = 0;
 
+    /**
+     * Start
+     */
     public function start(): void
     {
         $this->depth++;
     }
 
+    /**
+     * End
+     */
     public function end(): void
     {
         $this->depth = max(0, $this->depth - 1);
     }
 
+    /**
+     * Is processing directives
+     */
     public function isProcessingDirectives(): bool
     {
         return $this->depth > 0;

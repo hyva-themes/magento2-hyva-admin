@@ -19,11 +19,21 @@ class DbSelectBuilder
      */
     private $resourceConnection;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ResourceConnection $resourceConnection
+     */
     public function __construct(ResourceConnection $resourceConnection)
     {
         $this->resourceConnection = $resourceConnection;
     }
 
+    /**
+     * For config
+     *
+     * @param array $queryConfig
+     */
     public function forConfig(array $queryConfig): Select
     {
         $select = $this->buildSelect($queryConfig['select'] ?? []);
@@ -32,6 +42,11 @@ class DbSelectBuilder
         return $this->applyUnionSelects($select, $queryConfig['unions'] ?? [], $type);
     }
 
+    /**
+     * Build select
+     *
+     * @param array $selectConfig
+     */
     private function buildSelect(array $selectConfig): Select
     {
         $select  = $this->resourceConnection->getConnection()->select();
@@ -43,6 +58,12 @@ class DbSelectBuilder
         return reduce($selectConfig['joins'] ?? [], [$this, 'applyJoinConfig'], $select);
     }
 
+    /**
+     * Apply join config
+     *
+     * @param Select $select
+     * @param array $joinConfig
+     */
     private function applyJoinConfig(Select $select, array $joinConfig): Select
     {
         $joinMethod = 'join' . ucfirst($joinConfig['type'] ?? 'left');
@@ -53,12 +74,19 @@ class DbSelectBuilder
         return $select;
     }
 
+    /**
+     * Build columns arg
+     *
+     * @param array $columnsConfig
+     */
     private function buildColumnsArg(array $columnsConfig): array
     {
         return merge([], ...values(map([$this, 'buildColumnArg'], $columnsConfig)));
     }
 
     /**
+     * Build column arg
+     *
      * @param array $columnConfig
      * @return string|string[]
      */
@@ -73,6 +101,8 @@ class DbSelectBuilder
     }
 
     /**
+     * Build table arg
+     *
      * @param array $fromConfig
      * @return string|string[]
      */
@@ -85,6 +115,13 @@ class DbSelectBuilder
             : $table;
     }
 
+    /**
+     * Apply union selects
+     *
+     * @param Select $select
+     * @param array $unionSelectsConfig
+     * @param string $unionSelectType
+     */
     private function applyUnionSelects(Select $select, array $unionSelectsConfig, string $unionSelectType): Select
     {
         $selects = map([$this, 'buildSelect'], $unionSelectsConfig);

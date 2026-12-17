@@ -24,6 +24,12 @@ class ArrayDataType implements DataTypeInterface
      */
     private $dataTypeGuesser;
 
+    /**
+     * Initialize the instance
+     *
+     * @param DataTypeToStringConverterLocatorInterface $toStringConverterLocator
+     * @param DataTypeGuesserInterface $dataTypeGuesser
+     */
     public function __construct(
         DataTypeToStringConverterLocatorInterface $toStringConverterLocator,
         DataTypeGuesserInterface $dataTypeGuesser
@@ -32,16 +38,25 @@ class ArrayDataType implements DataTypeInterface
         $this->dataTypeGuesser          = $dataTypeGuesser;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return is_array($value) ? self::TYPE_ARRAY : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return $type === self::TYPE_ARRAY ? $type : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return $this->valueToTypeCode($value)
@@ -49,6 +64,9 @@ class ArrayDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = 1): ?string
     {
         return $this->valueToTypeCode($value)
@@ -56,11 +74,22 @@ class ArrayDataType implements DataTypeInterface
             : $this->toString($value);
     }
 
+    /**
+     * May recurse
+     *
+     * @param int $depth
+     */
     private function mayRecurse(int $depth): bool
     {
         return $depth <= self::UNLIMITED_RECURSION || $depth > 0;
     }
 
+    /**
+     * Implode
+     *
+     * @param array $value
+     * @param mixed $maxRecursionDepth
+     */
     private function implode(array $value, $maxRecursionDepth): string
     {
         return empty($value)
@@ -70,6 +99,12 @@ class ArrayDataType implements DataTypeInterface
                 : '...') . ']';
     }
 
+    /**
+     * Recur
+     *
+     * @param array $value
+     * @param int $maxRecursionDepth
+     */
     private function recur(array $value, int $maxRecursionDepth): array
     {
         $overLimit   = count($value) > self::LIMIT;

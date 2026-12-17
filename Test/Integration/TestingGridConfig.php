@@ -45,8 +45,6 @@ class TestingGridConfig
 
     private static function getObjectManager(): ObjectManager
     {
-        /** @var ObjectManager $objectManager */
-        $objectManager = ObjectManager::getInstance();
-        return $objectManager;
+        return ObjectManager::getInstance();
     }
 }

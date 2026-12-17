@@ -19,12 +19,23 @@ class RepositorySourceFactory
      */
     private $reflectionMethodsMap;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     * @param MethodsMap $reflectionMethodsMap
+     */
     public function __construct(ObjectManagerInterface $objectManager, MethodsMap $reflectionMethodsMap)
     {
         $this->objectManager        = $objectManager;
         $this->reflectionMethodsMap = $reflectionMethodsMap;
     }
 
+    /**
+     * Get source repo class and method
+     *
+     * @param string $config
+     */
     private function getSourceRepoClassAndMethod(string $config): array
     {
         $parts = explode('::', $config);
@@ -35,16 +46,31 @@ class RepositorySourceFactory
         return $parts;
     }
 
+    /**
+     * Get source repo class
+     *
+     * @param string $config
+     */
     private function getSourceRepoClass(string $config): string
     {
         return $this->getSourceRepoClassAndMethod($config)[0];
     }
 
+    /**
+     * Get source repo method
+     *
+     * @param string $config
+     */
     private function getSourceRepoMethod(string $config): string
     {
         return $this->getSourceRepoClassAndMethod($config)[1];
     }
 
+    /**
+     * Get repository entity type
+     *
+     * @param string $sourceConfig
+     */
     public function getRepositoryEntityType(string $sourceConfig): string
     {
         $this->validateSourceConfig($sourceConfig);
@@ -58,6 +84,11 @@ class RepositorySourceFactory
             : $resultItemsType;
     }
 
+    /**
+     * Create
+     *
+     * @param string $sourceConfig
+     */
     public function create(string $sourceConfig): RepositoryGetListInterface
     {
         $this->validateSourceConfig($sourceConfig);
@@ -66,21 +97,41 @@ class RepositorySourceFactory
         $repo   = $this->objectManager->create($class);
 
         return new class($repo, $method) implements RepositoryGetListInterface {
+            /**
+             * @var object
+             */
             private $repo;
 
+            /**
+             * @var string
+             */
             private $method;
 
+            /**
+             * Initialize the instance
+             *
+             * @param mixed $repo
+             * @param string $method
+             */
             public function __construct($repo, string $method)
             {
                 $this->repo   = $repo;
                 $this->method = $method;
             }
 
+            /**
+             * Invoke
+             *
+             * @param SearchCriteriaInterface $searchCriteria
+             */
             public function __invoke(SearchCriteriaInterface $searchCriteria): SearchResultsInterface
             {
                 return $this->repo->{$this->method}($searchCriteria);
             }
 
+            /**
+             * Peek
+             */
             public function peek()
             {
                 return $this->repo;
@@ -88,6 +139,11 @@ class RepositorySourceFactory
         };
     }
 
+    /**
+     * Validate source config
+     *
+     * @param string $sourceConfig
+     */
     private function validateSourceConfig(string $sourceConfig): void
     {
         $this->validateExists($sourceConfig);
@@ -95,6 +151,11 @@ class RepositorySourceFactory
         $this->validateReturnType($sourceConfig);
     }
 
+    /**
+     * Validate exists
+     *
+     * @param string $sourceConfig
+     */
     private function validateExists(string $sourceConfig): void
     {
         $class = $this->getSourceRepoClass($sourceConfig);
@@ -107,6 +168,11 @@ class RepositorySourceFactory
         }
     }
 
+    /**
+     * Validate input type
+     *
+     * @param string $sourceConfig
+     */
     private function validateInputType(string $sourceConfig): void
     {
         $class  = $this->getSourceRepoClass($sourceConfig);
@@ -124,6 +190,11 @@ class RepositorySourceFactory
         }
     }
 
+    /**
+     * Validate return type
+     *
+     * @param string $sourceConfig
+     */
     private function validateReturnType(string $sourceConfig): void
     {
         $class  = $this->getSourceRepoClass($sourceConfig);

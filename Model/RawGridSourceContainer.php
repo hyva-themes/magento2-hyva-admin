@@ -12,6 +12,11 @@ class RawGridSourceContainer
      */
     private $rawGridSourceData;
 
+    /**
+     * For data
+     *
+     * @param mixed $rawGridSourceData
+     */
     public static function forData($rawGridSourceData): self
     {
         $container = new self();
@@ -20,9 +25,11 @@ class RawGridSourceContainer
     }
 
     /**
+     * Get raw grid source data
+     *
      * @return mixed
      */
-    final protected function getRawGridSourceData()
+    protected function getRawGridSourceData()
     {
         return $this->rawGridSourceData;
     }

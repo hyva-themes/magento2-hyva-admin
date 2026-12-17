@@ -72,6 +72,22 @@ class GridFilter implements GridFilterInterface
      */
     private $source;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $gridName
+     * @param string $filterFormId
+     * @param ColumnDefinitionInterface $columnDefinition
+     * @param GridFilterTypeLocator $gridFilterTypeLocator
+     * @param FilterOptionInterfaceFactory $filterOptionFactory
+     * @param FilterSourceModelFactory $filterSourceModelFactory
+     * @param RequestInterface $request
+     * @param string|null $enabled
+     * @param string|null $filterType
+     * @param string|null $template
+     * @param array|null $options
+     * @param string|null $source
+     */
     public function __construct(
         string $gridName,
         string $filterFormId,
@@ -100,6 +116,9 @@ class GridFilter implements GridFilterInterface
         $this->filterSourceModelFactory = $filterSourceModelFactory;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getHtml(): string
     {
         return $this->isDisabled()
@@ -107,6 +126,9 @@ class GridFilter implements GridFilterInterface
             : $this->renderFilter();
     }
 
+    /**
+     * Render filter
+     */
     private function renderFilter(): string
     {
         $renderer = $this->getFilterType()->getRenderer($this->getColumnDefinition());
@@ -118,6 +140,9 @@ class GridFilter implements GridFilterInterface
         return $renderer->toHtml();
     }
 
+    /**
+     * Get filter type
+     */
     private function getFilterType(): HyvaGridFilterTypeInterface
     {
         return $this->filterType
@@ -125,16 +150,25 @@ class GridFilter implements GridFilterInterface
             : $this->gridFilterTypeLocator->findFilterForColumn($this, $this->getColumnDefinition());
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnDefinition(): ColumnDefinitionInterface
     {
         return $this->columnDefinition;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isDisabled(): bool
     {
         return $this->enabled === 'false';
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getOptions(): ?array
     {
         $options = $this->options ?? $this->getSourceOptions() ?? $this->getColumnDefinitonOptions() ?? null;
@@ -143,11 +177,17 @@ class GridFilter implements GridFilterInterface
             : null;
     }
 
+    /**
+     * Get column definiton options
+     */
     private function getColumnDefinitonOptions(): ?array
     {
         return $this->getColumnDefinition()->getOptionArray();
     }
 
+    /**
+     * Get source options
+     */
     private function getSourceOptions(): ?array
     {
         return $this->source
@@ -155,6 +195,11 @@ class GridFilter implements GridFilterInterface
             : null;
     }
 
+    /**
+     * Build filter option
+     *
+     * @param array $optionConfig
+     */
     private function buildFilterOption(array $optionConfig): FilterOptionInterface
     {
         $arguments = [
@@ -164,6 +209,9 @@ class GridFilter implements GridFilterInterface
         return $this->filterOptionFactory->create($arguments);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getInputName(?string $aspect = null): string
     {
         $key = $this->getColumnDefinition()->getKey();
@@ -172,6 +220,9 @@ class GridFilter implements GridFilterInterface
             : sprintf('%s[_filter][%s]', $this->gridName, $key);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getValue(?string $aspect = null)
     {
         $gridQueryParams = $this->request->getParam($this->gridName);
@@ -181,6 +232,12 @@ class GridFilter implements GridFilterInterface
             : $value;
     }
 
+    /**
+     * Extract value aspect
+     *
+     * @param string $aspect
+     * @param mixed $value
+     */
     private function extractValueAspect(string $aspect, $value)
     {
         if (!is_array($value)) {
@@ -195,11 +252,17 @@ class GridFilter implements GridFilterInterface
         return $value[$aspect] ?? null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFormId(): string
     {
         return $this->filterFormId;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function apply(SearchCriteriaBuilder $searchCriteriaBuilder): void
     {
         if (!$this->isDisabled()) {

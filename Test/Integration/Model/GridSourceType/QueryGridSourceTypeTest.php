@@ -28,6 +28,9 @@ use function array_values as values;
  */
 class QueryGridSourceTypeTest extends TestCase
 {
+    /**
+     * @var array
+     */
     private $fixtureTables = [];
 
     /**
@@ -67,7 +70,6 @@ class QueryGridSourceTypeTest extends TestCase
 
         $this->getConnection()->createTable($table);
         $this->getConnection()->insertMultiple($tableName, $tableData);
-
     }
 
     private function getConnection(): DbAdapter

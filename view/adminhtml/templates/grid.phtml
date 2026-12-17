@@ -7,10 +7,12 @@ $escaper = $escaper ?? $block;
 
 $grid       = $block->getGrid();
 $navigation = $grid->getNavigation();
-$uniqueId   = '_' . md5($grid->getGridName());
+$uniqueId   = '_' . hash('sha256', $grid->getGridName());
 $rows       = $grid->getRows();
 $cols       = [];
 $hiddenCols = [];
+
+$noSelectionMessage = __('Please select the records to apply the mass action to.');
 foreach ($grid->getColumnDefinitions() as $column) {
     $cols[] = ['key' => 'col-' . $column->getKey(), 'value' => (string) __($column->getLabel())];
     if ($column->isInitiallyHidden()) {
@@ -26,7 +28,7 @@ foreach ($grid->getColumnDefinitions() as $column) {
      data-filter-form-id="<?= $escaper->escapeHtmlAttr($navigation->getFilterFormId()) ?>"
      data-has-filters="<?= $navigation->hasFilters() ? 'true' : 'false' ?>"
      data-hidden-cols="<?= $escaper->escapeHtmlAttr(json_encode($hiddenCols, JSON_INVALID_UTF8_SUBSTITUTE)) ?>"
-     data-msg-no-selection="<?= $escaper->escapeHtmlAttr(__('Please select the records to apply the mass action to.')) ?>"
+     data-msg-no-selection="<?= $escaper->escapeHtmlAttr($noSelectionMessage) ?>"
      data-msg-confirm="<?= $escaper->escapeHtmlAttr(__('Are you sure?')) ?>"
 >
     <div class="max-w-full px-0 py-6 mx-auto">
@@ -36,7 +38,8 @@ foreach ($grid->getColumnDefinitions() as $column) {
                      viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="red" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962
+                             7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
             </div>
             <div class="flex-1 pr-4">
@@ -79,8 +82,9 @@ foreach ($grid->getColumnDefinitions() as $column) {
                     </option>
                     <?php foreach ($massActions as $massAction): ?>
                         <?php $massActionUrl = $block->getUrl($massAction->getUrl()) ?>
+                        <?php /* refactor: don't use the mass action id as css class */ ?>
                         <option data-require-confirm="<?= $massAction->requireConfirmation() ? 'true' : 'false' ?>"
-                                class="<?= $escaper->escapeHtmlAttr($massAction->getId()) /* refactor: don't use the mass action id as css class*/ ?>"
+                                class="<?= $escaper->escapeHtmlAttr($massAction->getId()) ?>"
                                 value="<?= $escaper->escapeUrl($massActionUrl) ?>">
                             <?= $escaper->escapeHtml(__($massAction->getLabel())) ?>
                         </option>
@@ -137,8 +141,11 @@ foreach ($grid->getColumnDefinitions() as $column) {
                                     x-show="isColumnVisible"
                                     data-col-key="col-<?= $escaper->escapeHtmlAttr($column->getKey()) ?>"
                                     <?php if ($column->isSortable()): ?>
+                                        <?php
+                                        $sortByUrl = $navigation->getSortByUrl($column->getKey(), $newDirection);
+                                        ?>
                                         @click="updateGrid"
-                                        data-grid-update-url="<?= $escaper->escapeUrl($navigation->getSortByUrl($column->getKey(), $newDirection)) ?>"
+                                        data-grid-update-url="<?= $escaper->escapeUrl($sortByUrl) ?>"
                                     <?php endif; ?>>
                                     <?= $escaper->escapeHtml(__($column->getLabel())) ?>
                                     <?php if ($isSortedByColumn && $navigation->isSortOrderAscending()): ?>
@@ -186,8 +193,9 @@ foreach ($grid->getColumnDefinitions() as $column) {
                                     <th class="sticky top-0 px-3 py-2 border border-gray-200"></th>
                                 <?php endif; ?>
                                 <?php foreach ($grid->getColumnDefinitions() as $column): ?>
-                                    <th class="col-<?= $escaper->escapeHtmlAttr($column->getKey()) ?> sticky top-0 border
-                                border-gray-200 px-6 py-2 text-gray-600 tracking-wider text-xl table-cell align-left"
+                                    <th class="col-<?= $escaper->escapeHtmlAttr($column->getKey()) ?> sticky top-0
+                                border border-gray-200 px-6 py-2 text-gray-600 tracking-wider text-xl
+                                table-cell align-left"
                                         x-show="isColumnVisible"
                                         data-col-key="col-<?= $escaper->escapeHtmlAttr($column->getKey()) ?>">
                                         <?php $filter = $navigation->getFilter($column->getKey()) ?>
@@ -213,28 +221,32 @@ foreach ($grid->getColumnDefinitions() as $column) {
                             } ?>
                             <tr class="table-content">
                                 <?php if ($massActions): ?>
+                                    <?php
+                                    $massActionId = $row->getCell($grid->getMassActionIdColumn())->getRawValue();
+                                    $massActionIdsParam = $grid->getMassActionIdsParam();
+                                    ?>
                                     <td class="px-3 border border-gray-100">
                                         <label
                                                 class="inline-flex items-center justify-between px-2 py-2 text-teal-500
                                             rounded-lg cursor-pointer hover:bg-gray-200">
                                             <input form="<?= $escaper->escapeHtmlAttr($massActionFormId) ?>"
                                                    type="checkbox"
-                                                   value="<?= $escaper->escapeHtmlAttr(
-                                                       $row->getCell($grid->getMassActionIdColumn())->getRawValue()
-                                                   ) ?>"
-                                                   name="<?= $escaper->escapeHtmlAttr($grid->getMassActionIdsParam()) ?>[]"
-                                                   class="form-checkbox rowCheckbox focus:outline-none focus:shadow-outline"
+                                                   value="<?= $escaper->escapeHtmlAttr($massActionId) ?>"
+                                                   name="<?= $escaper->escapeHtmlAttr($massActionIdsParam) ?>[]"
+                                                   class="form-checkbox rowCheckbox focus:outline-none
+                                                          focus:shadow-outline"
                                                    :checked="isRowSelected"
                                                    @change="toggleRow"
                                             />
                                     </td>
                                 <?php endif; ?>
                                 <?php foreach ($row->getCells() as $cell): ?>
-                                    <td class="col-<?= $escaper->escapeHtmlAttr($cell->getColumnDefinition()->getKey()); ?>"
+                                    <?php $columnKey = $cell->getColumnDefinition()->getKey() ?>
+                                    <td class="col-<?= $escaper->escapeHtmlAttr($columnKey) ?>"
                                         <?= /** @noEscape */
                                         $rowActionAttribute ?>
                                         x-show="isColumnVisible"
-                                        data-col-key="col-<?= $escaper->escapeHtmlAttr($cell->getColumnDefinition()->getKey()) ?>"
+                                        data-col-key="col-<?= $escaper->escapeHtmlAttr($columnKey) ?>"
                                     >
                                         <?= $cell->getHtml() ?>
                                     </td>
@@ -268,7 +280,13 @@ foreach ($grid->getColumnDefinitions() as $column) {
                                                     x-on:<?= /* @noEscape */ $eventTrigger ?>="dispatchRowEvent"
                                                 <?php endforeach; ?>
                                                 <?php if ($rowEvents): ?>
-                                                    data-row-events="<?= $escaper->escapeHtmlAttr(json_encode($rowEvents, JSON_INVALID_UTF8_SUBSTITUTE)) ?>"
+                                                    <?php
+                                                    $rowEventsJson = json_encode(
+                                                        $rowEvents,
+                                                        JSON_INVALID_UTF8_SUBSTITUTE
+                                                    );
+                                                    ?>
+                                                    data-row-events="<?= $escaper->escapeHtmlAttr($rowEventsJson) ?>"
                                                 <?php endif; ?>
                                             >
                                                 <?= $escaper->escapeHtml(__($action->getLabel())) ?>

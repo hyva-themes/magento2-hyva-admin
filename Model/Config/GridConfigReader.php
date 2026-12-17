@@ -31,6 +31,9 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
      */
     private $moduleDirReader;
 
+    /**
+     * @var array
+     */
     private $idAttributes = [
         '/grid/source/defaultSearchCriteriaBindings/field' => 'name',
         '/grid/source/processors/processor' => 'class',
@@ -54,6 +57,14 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
      */
     private $mergedSchema;
 
+    /**
+     * Initialize the instance
+     *
+     * @param GridDefinitionConfigFiles $gridDefinitionConfigFiles
+     * @param GridXmlToArrayConverter $gridXmlToArrayConverter
+     * @param ValidationStateInterface $appValidationState
+     * @param ModuleDirReader $moduleDirReader
+     */
     public function __construct(
         GridDefinitionConfigFiles $gridDefinitionConfigFiles,
         GridXmlToArrayConverter $gridXmlToArrayConverter,
@@ -68,11 +79,19 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
         $this->mergedSchema            = null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGridConfiguration(string $gridName): array
     {
         return $this->readGridConfig($gridName);
     }
 
+    /**
+     * Read grid config
+     *
+     * @param string $gridName
+     */
     private function readGridConfig(string $gridName): array
     {
         $files = $this->definitionConfigFiles->getConfigDefinitionFiles($gridName);
@@ -81,6 +100,11 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
             : [];
     }
 
+    /**
+     * Merge grid configs
+     *
+     * @param array $files
+     */
     private function mergeGridConfigs(array $files): array
     {
         $first        = array_shift($files);
@@ -89,6 +113,12 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
         return $this->gridXmlToArrayConverter->convert($mergedConfig->getDom());
     }
 
+    /**
+     * Merge file
+     *
+     * @param XmlDom $merged
+     * @param string $file
+     */
     private function mergeFile(XmlDom $merged, string $file): XmlDom
     {
         $merged->merge(file_get_contents($file));
@@ -97,6 +127,11 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
         return $merged;
     }
 
+    /**
+     * Create dom
+     *
+     * @param string $content
+     */
     private function createDom(string $content): XmlDom
     {
         return new XmlDom(
@@ -108,6 +143,11 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
         );
     }
 
+    /**
+     * Validate merged
+     *
+     * @param XmlDom $merged
+     */
     private function validateMerged(XmlDom $merged): void
     {
         if ($this->mergedSchema && $this->appValidationState->isValidationRequired()) {
@@ -118,6 +158,9 @@ class GridConfigReader implements HyvaGridConfigReaderInterface
         }
     }
 
+    /**
+     * Get per file schema
+     */
     public function getPerFileSchema(): string
     {
         return $this->moduleDirReader->getModuleDir(Dir::MODULE_ETC_DIR, 'Hyva_Admin') . '/' . $this->perFileSchema;

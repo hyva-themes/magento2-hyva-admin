@@ -19,6 +19,9 @@ class TextDataType implements DataTypeInterface
         'varchar'
     ];
 
+    /**
+     * @inheritdoc
+     */
     public function valueToTypeCode($value): ?string
     {
         return is_string($value)
@@ -26,11 +29,17 @@ class TextDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function typeToTypeCode(string $type): ?string
     {
         return in_array($type, self::TEXT_TYPES, true) ? self::TYPE_TRUNCATED_TEXT : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toString($value): ?string
     {
         return $this->valueToTypeCode($value)
@@ -38,11 +47,19 @@ class TextDataType implements DataTypeInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function toHtmlRecursive($value, $maxRecursionDepth = self::UNLIMITED_RECURSION): ?string
     {
         return $this->toString($value);
     }
 
+    /**
+     * Format long text
+     *
+     * @param string $value
+     */
     private function formatLongText(string $value): string
     {
         return mb_strlen($value) > (self::MAX_LENGTH - 3)

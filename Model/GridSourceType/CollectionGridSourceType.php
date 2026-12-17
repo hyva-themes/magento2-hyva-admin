@@ -84,6 +84,20 @@ class CollectionGridSourceType implements GridSourceTypeInterface
      */
     private $processors;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $gridName
+     * @param array $sourceConfiguration
+     * @param GridTypeReflection $typeReflection
+     * @param DbSelectColumnExtractor $dbSelectColumnExtractor
+     * @param RawGridSourceDataAccessor $gridSourceDataAccessor
+     * @param ColumnDefinitionInterfaceFactory $columnDefinitionFactory
+     * @param GridSourceCollectionFactory $gridSourceCollectionFactory
+     * @param CollectionProcessorInterface $defaultCollectionProcessor
+     * @param CollectionProcessorInterface $eavCollectionProcessor
+     * @param array $processors
+     */
     public function __construct(
         string $gridName,
         array $sourceConfiguration,
@@ -108,28 +122,45 @@ class CollectionGridSourceType implements GridSourceTypeInterface
         $this->eavCollectionProcessor      = $eavCollectionProcessor;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getRecordType(): string
     {
         return $this->getCollectionInstance()->getItemObjectClass();
     }
 
+    /**
+     * Get collection config
+     */
     private function getCollectionConfig(): string
     {
         return $this->sourceConfiguration['collection'] ?? '';
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnKeys(): array
     {
         $this->memoizeFieldNames();
         return unique(merge($this->memoizedTypeReflectionFields, $this->memoizedSelectInspectionFields));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getColumnDefinition(string $key): ColumnDefinitionInterface
     {
         $this->memoizeFieldNames();
         return $this->buildColumnDefinition($key);
     }
 
+    /**
+     * Build column definition
+     *
+     * @param string $key
+     */
     private function buildColumnDefinition(string $key): ColumnDefinitionInterface
     {
         $recordType = $this->getRecordType();
@@ -154,12 +185,22 @@ class CollectionGridSourceType implements GridSourceTypeInterface
         return $this->columnDefinitionFactory->create($constructorArguments);
     }
 
+    /**
+     * Is non sortable column
+     *
+     * @param string $key
+     * @param string $recordType
+     * @param string $columnType
+     */
     private function isNonSortableColumn(string $key, string $recordType, string $columnType): bool
     {
         // Implement this as needed
         return false;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function fetchData(SearchCriteriaInterface $searchCriteria): RawGridSourceContainer
     {
         $collection = $this->getCollectionInstance();
@@ -198,11 +239,17 @@ class CollectionGridSourceType implements GridSourceTypeInterface
         return RawGridSourceContainer::forData($afterProcessdCollection);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractRecords(RawGridSourceContainer $rawGridData): array
     {
         return values($this->gridSourceDataAccessor->unbox($rawGridData)->getItems());
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractValue($record, string $key)
     {
         $this->memoizeFieldNames();
@@ -211,11 +258,17 @@ class CollectionGridSourceType implements GridSourceTypeInterface
             : $this->dbSelectColumnExtractor->extractColumnValue($key, $record);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function extractTotalRowCount(RawGridSourceContainer $rawGridData): int
     {
         return $this->gridSourceDataAccessor->unbox($rawGridData)->getSize();
     }
 
+    /**
+     * Get collection instance
+     */
     private function getCollectionInstance(): AbstractDb
     {
         return reduce(
@@ -226,14 +279,23 @@ class CollectionGridSourceType implements GridSourceTypeInterface
                 }
                 return $collection;
             },
-            $this->gridSourceCollectionFactory->create($this->getCollectionConfig()));
+            $this->gridSourceCollectionFactory->create($this->getCollectionConfig())
+        );
     }
 
+    /**
+     * Is type reflection field
+     *
+     * @param string $key
+     */
     private function isTypeReflectionField(string $key): bool
     {
         return in_array($key, $this->memoizedTypeReflectionFields, true);
     }
 
+    /**
+     * Memoize field names
+     */
     private function memoizeFieldNames(): void
     {
         if (!isset($this->memoizedTypeReflectionFields)) {
@@ -245,6 +307,9 @@ class CollectionGridSourceType implements GridSourceTypeInterface
         }
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getGridName(): string
     {
         return $this->gridName;

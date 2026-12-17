@@ -173,11 +173,3 @@ class FormLoadEntityRepositoryTest extends TestCase
         $this->assertContainsField('store_group_id', $fields);
     }
 }
-
-class FormLoadEntityRepositoryTestClass
-{
-    public function aTestMethod()
-    {
-        return 0;
-    }
-}

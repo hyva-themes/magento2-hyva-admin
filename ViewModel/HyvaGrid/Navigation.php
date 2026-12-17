@@ -101,6 +101,23 @@ class Navigation implements NavigationInterface
      */
     private $layout;
 
+    /**
+     * Initialize the instance
+     *
+     * @param string $gridName
+     * @param LayoutInterface $layout
+     * @param HyvaGridSourceInterface $gridSource
+     * @param GridFilterInterfaceFactory $gridFilterFactory
+     * @param array $navigationConfig
+     * @param array $columnDefinitions
+     * @param SearchCriteriaBuilder $searchCriteriaBuilder
+     * @param SortOrderBuilder $sortOrderBuilder
+     * @param RequestInterface $request
+     * @param UrlBuilder $urlBuilder
+     * @param GridButtonInterfaceFactory $gridButtonFactory
+     * @param GridExportInterfaceFactory $gridExportFactory
+     * @param AppState|null $appState
+     */
     public function __construct(
         string $gridName,
         LayoutInterface $layout,
@@ -143,16 +160,25 @@ class Navigation implements NavigationInterface
         }
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getTotalRowsCount(): int
     {
         return $this->gridSource->getTotalCount($this->getSearchCriteria());
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isPagerEnabled(): bool
     {
         return ($this->navigationConfig['pager']['@enabled'] ?? '') !== 'false';
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getPageCount(): int
     {
         $totalRowsCount = $this->getTotalRowsCount();
@@ -161,6 +187,9 @@ class Navigation implements NavigationInterface
             : 1;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getPageSize(): int
     {
         $requestedPageSize = (int) $this->getQueryParam('pageSize');
@@ -169,11 +198,17 @@ class Navigation implements NavigationInterface
             : $this->getDefaultPageSize();
     }
 
+    /**
+     * Get default page size
+     */
     private function getDefaultPageSize(): int
     {
         return (int) ($this->navigationConfig['pager']['defaultPageSize'] ?? self::DEFAULT_PAGE_SIZE);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getCurrentPageNumber(): int
     {
         $requestedPageNumber = $this->getRequestedPageNumber();
@@ -181,11 +216,17 @@ class Navigation implements NavigationInterface
         return min(max($requestedPageNumber, 1), $this->getPageCount());
     }
 
+    /**
+     * @inheritdoc
+     */
     public function hasPreviousPage(): bool
     {
         return $this->getCurrentPageNumber() > 1;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getPreviousPageUrl(): string
     {
         $prevPage = $this->hasPreviousPage()
@@ -195,16 +236,25 @@ class Navigation implements NavigationInterface
         return $this->getUrlForPage($prevPage);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFirstPageUrl(): string
     {
         return $this->getUrlForPage(1);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function hasNextPage(): bool
     {
         return $this->getCurrentPageNumber() < $this->getPageCount();
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getNextPageUrl(): string
     {
         $nextPage = $this->hasNextPage()
@@ -214,6 +264,9 @@ class Navigation implements NavigationInterface
         return $this->getUrlForPage($nextPage);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isAjaxEnabled(): bool
     {
         if (!$this->isAdminArea()) {
@@ -231,6 +284,9 @@ class Navigation implements NavigationInterface
         );
     }
 
+    /**
+     * Get navigation route
+     */
     private function getNavigationRoute(): string
     {
         return $this->isAjaxEnabled()
@@ -238,11 +294,17 @@ class Navigation implements NavigationInterface
             : '*/*/*';
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getLastPageUrl(): string
     {
         return $this->getUrlForPage($this->getPageCount());
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getUrlForPage(int $pageNum): string
     {
         $p      = min(max($pageNum, 1), $this->getPageCount());
@@ -250,6 +312,12 @@ class Navigation implements NavigationInterface
         return $this->buildAjaxUrl($this->getNavigationRoute(), $params);
     }
 
+    /**
+     * Build ajax url
+     *
+     * @param string $route
+     * @param array $params
+     */
     private function buildAjaxUrl(string $route, array $params): string
     {
         $nonNsQueryParams = filter([
@@ -260,12 +328,24 @@ class Navigation implements NavigationInterface
         return $this->buildUrl($route, $params, $nonNsQueryParams);
     }
 
+    /**
+     * Build url
+     *
+     * @param string $route
+     * @param array $params
+     * @param array $nonNsParams
+     */
     private function buildUrl(string $route, array $params, array $nonNsParams = []): string
     {
         $namespacedQuery = merge($this->qualifyQueryParamsWithGridNamespace($params['_query'] ?? []), $nonNsParams);
         return $this->urlBuilder->getUrl($route, merge($params, ['_query' => $namespacedQuery]));
     }
 
+    /**
+     * Qualify query params with grid namespace
+     *
+     * @param array $query
+     */
     private function qualifyQueryParamsWithGridNamespace(array $query): array
     {
         return reduce(keys($query), function (array $acc, string $key) use ($query): array {
@@ -275,11 +355,19 @@ class Navigation implements NavigationInterface
         }, []);
     }
 
+    /**
+     * Get query param
+     *
+     * @param string $param
+     */
     private function getQueryParam(string $param)
     {
         return $this->request->getParam($this->getQueryNamespace())[$param] ?? null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSearchCriteria(): SearchCriteriaInterface
     {
         // refactor: get rid of this memoization
@@ -303,6 +391,9 @@ class Navigation implements NavigationInterface
         return $this->memoizedSearchCriteria;
     }
 
+    /**
+     * Create sort order
+     */
     private function createSortOrder(): SortOrder
     {
         $key = $this->getRequestedSortByColumn() ?? $this->getDefaultSortByColumn();
@@ -315,6 +406,9 @@ class Navigation implements NavigationInterface
         return $this->sortOrderBuilder->create();
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getPageSizes(): array
     {
         $pageSizeConfig = $this->navigationConfig['pager']['pageSizes'] ?? '';
@@ -324,6 +418,11 @@ class Navigation implements NavigationInterface
         return $pageSizes ? $pageSizes : $this->pageSizeConfigToArray(self::DEFAULT_PAGE_SIZES);
     }
 
+    /**
+     * Page size config to array
+     *
+     * @param string $pageSizeConfig
+     */
     public function pageSizeConfigToArray(string $pageSizeConfig): array
     {
         return values(filter(map(function (string $s): int {
@@ -331,11 +430,19 @@ class Navigation implements NavigationInterface
         }, explode(',', $pageSizeConfig))));
     }
 
+    /**
+     * Is valid page size
+     *
+     * @param int $pageSize
+     */
     public function isValidPageSize(int $pageSize): bool
     {
         return in_array($pageSize, $this->getPageSizes(), true);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getUrlForPageSize(int $requestedPageSize): string
     {
         $targetPageSize = $this->isValidPageSize($requestedPageSize)
@@ -346,33 +453,51 @@ class Navigation implements NavigationInterface
         return $this->buildAjaxUrl($route, ['_current' => true, '_query' => ['p' => 1, 'pageSize' => $targetPageSize]]);
     }
 
+    /**
+     * Get requested page number
+     */
     private function getRequestedPageNumber(): int
     {
         return (int) ($this->getQueryParam('p') ?? 1);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSortByColumn(): ?string
     {
         return $this->getRequestedSortByColumn() ?? $this->getDefaultSortByColumn() ?? $this->getFirstColumnKey();
     }
 
+    /**
+     * Get default sort by column
+     */
     private function getDefaultSortByColumn(): ?string
     {
         return $this->navigationConfig['sorting']['defaultSortByColumn'] ?? null;
     }
 
+    /**
+     * Get first column key
+     */
     private function getFirstColumnKey(): ?string
     {
         $firstColumn = values($this->columnDefinitions)[0] ?? null;
         return $firstColumn ? $firstColumn->getKey() : null;
     }
 
+    /**
+     * Get requested sort by column
+     */
     private function getRequestedSortByColumn(): ?string
     {
         $sortBy = $this->getQueryParam('sortBy');
         return is_string($sortBy) && isset($this->columnDefinitions[$sortBy]) ? $sortBy : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSortDirection(): ?string
     {
         return $this->getRequestedSortDirection()
@@ -380,21 +505,33 @@ class Navigation implements NavigationInterface
             ?? $this->getDefaultSortDirection();
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isSortOrderAscending(): bool
     {
         return $this->getSortDirection() === self::ASC;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function isSortOrderDescending(): bool
     {
         return !$this->isSortOrderAscending();
     }
 
+    /**
+     * Get default sort direction
+     */
     private function getDefaultSortDirection(): string
     {
         return $this->navigationConfig['sorting']['defaultSortDirection'] ?? self::ASC;
     }
 
+    /**
+     * Get requested sort direction
+     */
     private function getRequestedSortDirection(): ?string
     {
         $direction = $this->getQueryParam('sortDirection');
@@ -403,6 +540,9 @@ class Navigation implements NavigationInterface
             : null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getSortByUrl(string $columnKey, string $direction): string
     {
         if (!in_array($direction, [self::ASC, self::DESC], true)) {
@@ -418,11 +558,17 @@ class Navigation implements NavigationInterface
         ]);
     }
 
+    /**
+     * Get query namespace
+     */
     private function getQueryNamespace(): string
     {
         return $this->gridName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function hasFilters(): bool
     {
         return reduce(keys($this->columnDefinitions), function (bool $hasFilters, string $key) {
@@ -430,6 +576,9 @@ class Navigation implements NavigationInterface
         }, false);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFilter(string $key): ?GridFilterInterface
     {
         $filterConfig = $this->getFilterConfig($key);
@@ -447,44 +596,74 @@ class Navigation implements NavigationInterface
             : null;
     }
 
+    /**
+     * Get filter config
+     *
+     * @param string $key
+     */
     private function getFilterConfig(string $key): ?array
     {
         return values(filter($this->navigationConfig['filters'] ?? [], function (array $filterConfig) use ($key) {
                 return ($filterConfig['key'] ?? null) === $key;
-            }))[0] ?? null;
+        }))[0] ?? null;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFilterFormUrl(): string
     {
         return $this->buildAjaxUrl($this->getNavigationRoute(), ['_current' => true]);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getResetFiltersUrl(): string
     {
         $route = $this->getNavigationRoute();
         return $this->buildAjaxUrl($route, ['_current' => true, '_query' => ['_filter' => '', 'p' => 1]]);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function hasAppliedFilters(): bool
     {
         return (bool) $this->getQueryParam('_filter');
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getFilterFormId(): string
     {
         return 'hyva-grid-filters-' . $this->gridName;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getButtons(): array
     {
         return map([$this, 'buildButton'], $this->sortElements($this->navigationConfig['buttons'] ?? []));
     }
 
+    /**
+     * Build button
+     *
+     * @param array $buttonConfig
+     */
     private function buildButton(array $buttonConfig): GridButtonInterface
     {
         return $this->gridButtonFactory->create(merge([], $buttonConfig));
     }
 
+    /**
+     * Sort elements
+     *
+     * @param array $elementsConfig
+     */
     private function sortElements(array $elementsConfig): array
     {
         // Sort elements with a sortOrder before the ones without a sortOrder.
@@ -505,6 +684,8 @@ class Navigation implements NavigationInterface
     }
 
     /**
+     * Get exports
+     *
      * @return GridExportInterface[]
      */
     public function getExports(): array
@@ -518,6 +699,9 @@ class Navigation implements NavigationInterface
         return zip($ids, map([$this->gridExportFactory, 'create'], $sortedConfigs));
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getExportUrl(string $type): string
     {
         return $this->buildUrl('hyva_admin/export/download', [
@@ -528,6 +712,9 @@ class Navigation implements NavigationInterface
         ]);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getHtml(): string
     {
         $renderer = $this->layout->createBlock(Template::class);
@@ -537,14 +724,23 @@ class Navigation implements NavigationInterface
         return $renderer->toHtml();
     }
 
+    /**
+     * Get current route
+     *
+     * @param RequestInterface $request
+     */
     private function getCurrentRoute(RequestInterface $request): string
     {
         return $request instanceof HttpRequest
             ? $this->buildCurrentRoute($request)
             : '';
-
     }
 
+    /**
+     * Build current route
+     *
+     * @param HttpRequest $request
+     */
     private function buildCurrentRoute(HttpRequest $request): string
     {
         return $request->getRouteName() . '/' . $request->getControllerName() . '/' . $request->getActionName();

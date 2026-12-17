@@ -37,6 +37,15 @@ class SearchCriteriaBindings
      */
     private $combineConditionsWith;
 
+    /**
+     * Initialize the instance
+     *
+     * @param MethodValueBindings $methodValueBindings
+     * @param FilterBuilder $filterBuilder
+     * @param FilterGroupBuilder $filterGroupBuilder
+     * @param string $combineConditionsWith
+     * @param array $bindingsConfig
+     */
     public function __construct(
         MethodValueBindings $methodValueBindings,
         FilterBuilder $filterBuilder,
@@ -51,6 +60,11 @@ class SearchCriteriaBindings
         $this->combineConditionsWith = $combineConditionsWith;
     }
 
+    /**
+     * Apply
+     *
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     public function apply(SearchCriteriaInterface $searchCriteria): SearchCriteriaInterface
     {
         return 'and' === $this->combineConditionsWith
@@ -58,6 +72,11 @@ class SearchCriteriaBindings
             : $this->applyAsAlternatives($searchCriteria);
     }
 
+    /**
+     * Apply all have to match
+     *
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function applyAllHaveToMatch(SearchCriteriaInterface $searchCriteria): SearchCriteriaInterface
     {
         $initialFilterGroups   = $searchCriteria->getFilterGroups();
@@ -66,6 +85,12 @@ class SearchCriteriaBindings
         return $searchCriteria->setFilterGroups($processedFilterGroups);
     }
 
+    /**
+     * Apply binding using and
+     *
+     * @param array $filterGroups
+     * @param array $binding
+     */
     private function applyBindingUsingAnd(array $filterGroups, array $binding): array
     {
         $filterGroups[] = $this->filterGroupBuilder->addFilter($this->createField($binding))->create();
@@ -73,14 +98,29 @@ class SearchCriteriaBindings
         return $filterGroups;
     }
 
+    /**
+     * Apply as alternatives
+     *
+     * @param SearchCriteriaInterface $searchCriteria
+     */
     private function applyAsAlternatives(SearchCriteriaInterface $searchCriteria): SearchCriteriaInterface
     {
         $filterGroups   = $searchCriteria->getFilterGroups();
-        $filterGroups[] = reduce($this->bindingsConfig, [$this, 'applyBindingUsingOr'], $this->filterGroupBuilder)->create();
+        $filterGroups[] = reduce(
+            $this->bindingsConfig,
+            [$this, 'applyBindingUsingOr'],
+            $this->filterGroupBuilder
+        )->create();
 
         return $searchCriteria->setFilterGroups($filterGroups);
     }
 
+    /**
+     * Apply binding using or
+     *
+     * @param FilterGroupBuilder $filterGroupBuilder
+     * @param array $binding
+     */
     private function applyBindingUsingOr(FilterGroupBuilder $filterGroupBuilder, array $binding): FilterGroupBuilder
     {
         $filterGroupBuilder->addFilter($this->createField($binding));
@@ -88,6 +128,11 @@ class SearchCriteriaBindings
         return $filterGroupBuilder;
     }
 
+    /**
+     * Create field
+     *
+     * @param array $binding
+     */
     private function createField(array $binding): Filter
     {
         return $this->filterBuilder->setField($binding['field'] ?? '')

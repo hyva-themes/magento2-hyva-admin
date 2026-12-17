@@ -10,7 +10,6 @@ use Magento\Framework\ObjectManagerInterface;
 use function array_filter as filter;
 use function array_merge as merge;
 
-
 class HyvaGridSourceFactory
 {
     /**
@@ -28,6 +27,13 @@ class HyvaGridSourceFactory
      */
     private $gridSourceProcessorBuilder;
 
+    /**
+     * Initialize the instance
+     *
+     * @param ObjectManagerInterface $objectManager
+     * @param SourceTypeClassLocator $sourceTypeClassLocator
+     * @param GridSourceProcessorBuilder $gridSourceProcessorBuilder
+     */
     public function __construct(
         ObjectManagerInterface $objectManager,
         SourceTypeClassLocator $sourceTypeClassLocator,
@@ -38,6 +44,11 @@ class HyvaGridSourceFactory
         $this->gridSourceProcessorBuilder = $gridSourceProcessorBuilder;
     }
 
+    /**
+     * Create for
+     *
+     * @param HyvaGridDefinitionInterface $gridDefinition
+     */
     public function createFor(HyvaGridDefinitionInterface $gridDefinition): HyvaGridSourceInterface
     {
         $gridSourceConfiguration = $gridDefinition->getSourceConfig();
@@ -59,7 +70,10 @@ class HyvaGridSourceFactory
         $andOr = $gridSourceConfiguration['defaultSearchCriteriaBindings']['combineConditionsWith'] ?? null;
         $searchCriteriaBindings     = $this->objectManager->create(
             SearchCriteriaBindings::class,
-            filter(merge(['bindingsConfig' => $defaultBindingsConfig, 'combineConditionsWith' => $andOr], $sharedConstructorArguments))
+            filter(merge(
+                ['bindingsConfig' => $defaultBindingsConfig, 'combineConditionsWith' => $andOr],
+                $sharedConstructorArguments
+            ))
         );
 
         $dependencies = ['gridSourceType' => $gridSourceType, 'searchCriteriaBindings' => $searchCriteriaBindings];
@@ -70,7 +84,9 @@ class HyvaGridSourceFactory
     }
 
     /**
-     * @param array[] $gridSourceProcessorsConfig
+     * Build processors
+     *
+     * @param array[] $gridSourceConfiguration
      * @return HyvaGridSourceProcessorInterface[]
      */
     private function buildProcessors(array $gridSourceConfiguration): array
